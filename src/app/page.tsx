@@ -165,6 +165,33 @@ export default function HomePage() {
 
       <MeetThePack />
 
+      <section className="bg-charcoal text-cream">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 md:grid-cols-[0.9fr_1.1fr]">
+          <Image
+            src="/images/badges/angi-super-service-2026.jpg"
+            alt="Ruff Removal Co. 2026 Angi Super Service Award winner, with the wrapped dump truck in the snow"
+            width={1080}
+            height={1080}
+            className="w-full rounded-3xl border-4 border-sand"
+          />
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand">Award winner</p>
+            <h2 className="mt-2 font-display text-4xl sm:text-5xl">2026 Angi Super Service Award</h2>
+            <p className="mt-4 text-lg leading-8 text-cream/85">
+              Angi gives the Super Service Award to pros who keep earning top ratings from
+              real customers. Thank you to our Snohomish &amp; King County neighbors for
+              trusting our crew this year.
+            </p>
+            <ul className="mt-6 grid gap-2 text-sm font-bold uppercase tracking-wide text-sand sm:grid-cols-2">
+              <li>★ 5.0 from 193 Google reviews</li>
+              <li>★ Licensed &amp; insured</li>
+              <li>★ Veteran owned &amp; family run</li>
+              <li>★ Upfront pricing, no surprises</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-14">
         <h2 className="font-display text-4xl text-charcoal">Real Google reviews</h2>
         <p className="mt-2 text-ink/70">Rated 5.0 stars from 193 Google reviews.</p>

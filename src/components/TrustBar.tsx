@@ -1,5 +1,7 @@
 const ITEMS = [
+  "2026 Angi Super Service Award",
   "Veteran Owned & Family Operated",
+  "Licensed & Insured",
   "Open 24/7",
   "Free Estimates",
   "10% Off Military & First Responders",
