@@ -86,6 +86,22 @@ export default function HomePage() {
       </section>
       <TrustBar />
 
+      <section className="mx-auto max-w-6xl px-4 pt-12 pb-4">
+        <h2 className="font-display text-4xl text-charcoal">Real Google reviews</h2>
+        <p className="mt-2 text-ink/70">Rated 5.0 stars from 193 Google reviews.</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {REVIEWS.map((review) => (
+            <blockquote key={review.name} className="border-2 border-charcoal bg-cream p-5 shadow-[4px_4px_0_#141413]">
+              <p className="text-sm leading-6 text-ink/80">“<HighlightedText text={review.text} highlights={review.highlights} />”</p>
+              <footer className="mt-4 text-sm font-bold text-charcoal">
+                {review.name}
+                <span className="block font-normal text-ink/60">{review.date}</span>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-12">
         <LoadCalculator />
       </section>
@@ -201,21 +217,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="font-display text-4xl text-charcoal">Real Google reviews</h2>
-        <p className="mt-2 text-ink/70">Rated 5.0 stars from 193 Google reviews.</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {REVIEWS.map((review) => (
-            <blockquote key={review.name} className="border-2 border-charcoal bg-cream p-5 shadow-[4px_4px_0_#141413]">
-              <p className="text-sm leading-6 text-ink/80">“<HighlightedText text={review.text} highlights={review.highlights} />”</p>
-              <footer className="mt-4 text-sm font-bold text-charcoal">
-                {review.name}
-                <span className="block font-normal text-ink/60">{review.date}</span>
-              </footer>
-            </blockquote>
-          ))}
-        </div>
-      </section>
 
       <section className="bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-14">

@@ -5,14 +5,15 @@ import { HAUL_CATEGORIES, HAUL_ITEMS, SITE } from "@/lib/site";
 
 export function ItemChecker() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<(typeof HAUL_CATEGORIES)[number] | "All">(
-    "All",
-  );
+  const [category, setCategory] = useState<(typeof HAUL_CATEGORIES)[number] | null>(null);
+  const searching = query.trim().length > 0 || category !== null;
 
   const results = useMemo(() => {
     const needle = query.trim().toLowerCase();
+    // Nothing is listed until someone searches or taps a category.
+    if (!needle && !category) return [];
     return HAUL_ITEMS.filter((item) => {
-      const matchesCategory = category === "All" || item.category === category;
+      const matchesCategory = needle ? true : item.category === category;
       const matchesQuery =
         !needle ||
         item.name.toLowerCase().includes(needle) ||
@@ -39,18 +40,24 @@ export function ItemChecker() {
         <input
           type="search"
           value={query}
-          onChange={(event) => setQuery(event.target.value)}
+          onChange={(event) => {
+            setQuery(event.target.value);
+            setCategory(null);
+          }}
           placeholder="Couch, fridge, hot tub, dirt..."
           className="mt-2 w-full border-2 border-charcoal bg-paper px-3 py-3 text-base font-normal normal-case tracking-normal"
         />
       </label>
 
       <div className="mt-4 flex flex-wrap gap-2">
-        {(["All", ...HAUL_CATEGORIES] as const).map((pill) => (
+        {HAUL_CATEGORIES.map((pill) => (
           <button
             key={pill}
             type="button"
-            onClick={() => setCategory(pill)}
+            onClick={() => {
+              setQuery("");
+              setCategory(category === pill ? null : pill);
+            }}
             aria-pressed={category === pill}
             className={`min-h-11 border-2 border-charcoal px-3 py-2 text-xs font-bold uppercase tracking-wide ${
               category === pill ? "bg-charcoal text-sand" : "bg-khaki text-charcoal"
@@ -76,7 +83,7 @@ export function ItemChecker() {
           </li>
         ))}
       </ul>
-      {results.length === 0 ? (
+      {searching && results.length === 0 ? (
         <p className="mt-5 border-2 border-charcoal bg-sand px-4 py-3 text-sm">
           No match yet. Call {SITE.phoneDisplay} and we will tell you if we can
           haul it.
