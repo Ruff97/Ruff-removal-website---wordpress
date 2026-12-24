@@ -1,17 +1,37 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { ADDONS, ESTIMATOR_ITEMS, LOAD_SIZES, MINIMUM_PRICE, SITE } from "@/lib/site";
+import {
+  ADDONS,
+  ESTIMATOR_ITEMS,
+  LOAD_SIZES,
+  MINIMUM_PRICE,
+  SITE,
+  TRUCK_CUBIC_FEET,
+  type EstimatorItem,
+} from "@/lib/site";
+
+const STAIRS_FEE = { min: 40, max: 75 };
 
 function money(value: number) {
   return `$${Math.round(value)}`;
 }
 
-type Counts = Record<string, number>;
+type Line = { key: number; itemId: string; optionId?: string; count: number; stairs: boolean };
 
-// Price for a given fraction of the 12-ft bed: the $125 minimum for small
-// pickups, otherwise the next load size up. Past a full load, each extra
-// truck is priced the same way.
+function itemFor(id: string) {
+  return ESTIMATOR_ITEMS.find((item) => item.id === id) as EstimatorItem;
+}
+
+function lineSize(line: Line) {
+  const item = itemFor(line.itemId);
+  const option = item.options?.find((o) => o.id === line.optionId);
+  return { cuft: option?.cuft ?? item.cuft, fee: option?.fee ?? item.fee };
+}
+
+// Price for a share of the 12x8x4 bed: the minimum for small pickups,
+// otherwise the next load size up. Past a full load, each extra truck is
+// priced the same way.
 function priceForFill(fill: number) {
   if (fill <= 0) return 0;
   const fullLoads = Math.floor(fill);
@@ -20,7 +40,10 @@ function priceForFill(fill: number) {
   let restPrice = 0;
   if (rest > 0.0001) {
     if (rest <= 0.1 && fullLoads === 0) restPrice = MINIMUM_PRICE;
-    else restPrice = (LOAD_SIZES.find((size) => rest <= size.fill + 0.0001) ?? LOAD_SIZES[LOAD_SIZES.length - 1]).min;
+    else
+      restPrice = (
+        LOAD_SIZES.find((size) => rest <= size.fill + 0.0001) ?? LOAD_SIZES[LOAD_SIZES.length - 1]
+      ).min;
   }
   return fullLoads * full + restPrice;
 }
@@ -33,34 +56,52 @@ function loadLabel(fill: number) {
 }
 
 export function LoadCalculator() {
-  const [counts, setCounts] = useState<Counts>({});
+  const [lines, setLines] = useState<Line[]>([]);
+  const [nextKey, setNextKey] = useState(1);
   const [addons, setAddons] = useState<string[]>([]);
   const [veteran, setVeteran] = useState(false);
-
-  const picked = ESTIMATOR_ITEMS.filter((item) => (counts[item.id] ?? 0) > 0);
 
   const estimate = useMemo(() => {
     let fill = 0;
     let fees = 0;
-    for (const item of ESTIMATOR_ITEMS) {
-      const count = counts[item.id] ?? 0;
-      fill += count * item.space;
-      fees += count * item.fee;
+    for (const line of lines) {
+      const size = lineSize(line);
+      fill += (line.count * size.cuft) / TRUCK_CUBIC_FEET;
+      fees += line.count * size.fee;
     }
-    const extraMin = ADDONS.filter((addon) => addons.includes(addon.id)).reduce((sum, addon) => sum + addon.min, 0);
-    const extraMax = ADDONS.filter((addon) => addons.includes(addon.id)).reduce((sum, addon) => sum + addon.max, 0);
+    const stairs = lines.some((line) => line.stairs);
+    const chosen = ADDONS.filter((addon) => addons.includes(addon.id));
+    const extraMin = (stairs ? STAIRS_FEE.min : 0) + chosen.reduce((sum, a) => sum + a.min, 0);
+    const extraMax = (stairs ? STAIRS_FEE.max : 0) + chosen.reduce((sum, a) => sum + a.max, 0);
     const base = priceForFill(fill);
     const factor = veteran ? 0.9 : 1;
     return {
       fill,
       fees,
+      stairs,
       min: fill > 0 ? (base + fees + extraMin) * factor : 0,
       max: fill > 0 ? (base + fees + extraMax) * factor : 0,
     };
-  }, [counts, addons, veteran]);
+  }, [lines, addons, veteran]);
 
-  function change(id: string, delta: number) {
-    setCounts((current) => ({ ...current, [id]: Math.max(0, (current[id] ?? 0) + delta) }));
+  function add(item: EstimatorItem) {
+    // Items with a kind (couch type, mattress size) get their own line, so
+    // someone can add a sectional and a loveseat. Others just count up.
+    const existing = item.options ? undefined : lines.find((line) => line.itemId === item.id);
+    if (existing) {
+      update(existing.key, { count: existing.count + 1 });
+      return;
+    }
+    setLines([...lines, { key: nextKey, itemId: item.id, optionId: item.options?.[0].id, count: 1, stairs: false }]);
+    setNextKey(nextKey + 1);
+  }
+
+  function update(key: number, patch: Partial<Line>) {
+    setLines((current) =>
+      current
+        .map((line) => (line.key === key ? { ...line, ...patch } : line))
+        .filter((line) => line.count > 0),
+    );
   }
 
   function toggleAddon(id: string) {
@@ -76,7 +117,7 @@ export function LoadCalculator() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-rust">
-            12-ft dump truck estimator
+            12 × 8 × 4 ft dump truck estimator
           </p>
           <h2 className="mt-1 font-display text-3xl text-charcoal sm:text-4xl">
             Tap your junk. Watch the truck fill.
@@ -93,61 +134,105 @@ export function LoadCalculator() {
           <DumpBed fill={estimate.fill} label={loadLabel(estimate.fill)} />
 
           <p className="mt-5 text-sm font-bold uppercase tracking-wide text-charcoal">
-            What are we hauling?
+            What are we hauling? Tap to add.
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-            {ESTIMATOR_ITEMS.map((item) => {
-              const count = counts[item.id] ?? 0;
-              return (
-                <div
-                  key={item.id}
-                  className={`flex items-center justify-between gap-2 border-2 px-2 py-2 ${
-                    count > 0 ? "border-orange bg-sand" : "border-charcoal/20 bg-paper"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => change(item.id, 1)}
-                    className="flex min-h-11 flex-1 items-center gap-2 text-left"
-                    aria-label={`Add ${item.label}`}
-                  >
-                    <span className="text-2xl" aria-hidden="true">{item.icon}</span>
-                    <span>
-                      <span className="block text-xs font-bold leading-tight text-charcoal">{item.label}</span>
-                      {item.fee > 0 ? (
-                        <span className="block text-[11px] text-ink/70">+{money(item.fee)} fee</span>
-                      ) : null}
-                    </span>
-                  </button>
-                  {count > 0 ? (
-                    <span className="flex items-center gap-1">
-                      <button
-                        type="button"
-                        onClick={() => change(item.id, -1)}
-                        className="h-8 w-8 border-2 border-charcoal bg-paper font-bold text-charcoal"
-                        aria-label={`Remove one ${item.label}`}
-                      >
-                        −
-                      </button>
-                      <span className="w-5 text-center text-sm font-bold" aria-live="polite">{count}</span>
-                    </span>
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {ESTIMATOR_ITEMS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => add(item)}
+                className="flex min-h-14 items-center gap-2 border-2 border-charcoal/20 bg-paper px-2 py-2 text-left hover:border-orange"
+              >
+                <span className="text-2xl" aria-hidden="true">{item.icon}</span>
+                <span>
+                  <span className="block text-xs font-bold leading-tight text-charcoal">{item.label}</span>
+                  {item.fee > 0 ? (
+                    <span className="block text-[11px] text-ink/70">+{money(item.fee)} fee</span>
                   ) : null}
-                </div>
-              );
-            })}
+                </span>
+              </button>
+            ))}
           </div>
-          {picked.length > 0 ? (
-            <button
-              type="button"
-              onClick={() => setCounts({})}
-              className="mt-3 text-xs font-bold uppercase tracking-wide text-rust underline"
-            >
-              Empty the truck
-            </button>
+
+          {lines.length > 0 ? (
+            <div className="mt-5">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-bold uppercase tracking-wide text-charcoal">In the truck</p>
+                <button
+                  type="button"
+                  onClick={() => setLines([])}
+                  className="text-xs font-bold uppercase tracking-wide text-rust underline"
+                >
+                  Empty the truck
+                </button>
+              </div>
+              <ul className="mt-2 space-y-2">
+                {lines.map((line) => {
+                  const item = itemFor(line.itemId);
+                  return (
+                    <li key={line.key} className="border-2 border-orange bg-sand px-3 py-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-2 text-sm font-bold text-charcoal">
+                          <span aria-hidden="true">{item.icon}</span>
+                          {item.label}
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => update(line.key, { count: line.count - 1 })}
+                            className="h-8 w-8 border-2 border-charcoal bg-paper font-bold"
+                            aria-label={`Remove one ${item.label}`}
+                          >
+                            −
+                          </button>
+                          <span className="w-6 text-center text-sm font-bold">{line.count}</span>
+                          <button
+                            type="button"
+                            onClick={() => update(line.key, { count: line.count + 1 })}
+                            className="h-8 w-8 border-2 border-charcoal bg-paper font-bold"
+                            aria-label={`Add one more ${item.label}`}
+                          >
+                            +
+                          </button>
+                        </span>
+                      </div>
+                      {item.options ? (
+                        <label className="mt-2 block text-xs font-semibold text-ink/80">
+                          What kind?
+                          <select
+                            value={line.optionId}
+                            onChange={(event) => update(line.key, { optionId: event.target.value })}
+                            className="mt-1 block w-full border-2 border-charcoal bg-paper px-2 py-2 text-sm"
+                          >
+                            {item.options.map((option) => (
+                              <option key={option.id} value={option.id}>
+                                {option.label}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      ) : null}
+                      {item.askStairs ? (
+                        <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-ink/80">
+                          <input
+                            type="checkbox"
+                            checked={line.stairs}
+                            onChange={(event) => update(line.key, { stairs: event.target.checked })}
+                          />
+                          Stairs involved getting it out?
+                        </label>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           ) : null}
+
           <p className="mt-3 text-xs text-ink/70">
-            Concrete, dirt and other heavy material take up more room by weight,
-            so they fill the truck twice as fast.
+            Concrete, dirt and other heavy material fill the truck twice as fast
+            because of the weight.
           </p>
         </div>
 
@@ -164,9 +249,12 @@ export function LoadCalculator() {
           </p>
           {empty ? (
             <p className="mt-1 text-sm text-ink/75">Tap items to start filling the truck.</p>
-          ) : estimate.fees > 0 ? (
-            <p className="mt-1 text-sm text-ink/75">Includes {money(estimate.fees)} in item fees</p>
-          ) : null}
+          ) : (
+            <p className="mt-1 text-sm text-ink/75">
+              {estimate.fees > 0 ? `Includes ${money(estimate.fees)} in item fees. ` : ""}
+              {estimate.stairs ? `Stairs add ${money(STAIRS_FEE.min)}–${money(STAIRS_FEE.max)}.` : ""}
+            </p>
+          )}
           {veteran ? (
             <p className="mt-1 text-sm font-semibold text-rust">
               10% veteran / active-duty discount applied
@@ -185,40 +273,39 @@ export function LoadCalculator() {
             ))}
           </div>
 
-          <fieldset className="mt-5">
-            <legend className="text-sm font-bold uppercase tracking-wide text-charcoal">
-              Anything else?
-            </legend>
-            <div className="mt-3 space-y-2">
-              {ADDONS.map((addon) => {
-                const checked = addons.includes(addon.id);
-                return (
-                  <label
-                    key={addon.id}
-                    className={`flex cursor-pointer items-start gap-3 border-2 px-3 py-2 ${
-                      checked ? "border-orange bg-sand" : "border-charcoal/20 bg-paper"
-                    }`}
-                  >
-                    <input
-                      type="checkbox"
-                      className="mt-1"
-                      checked={checked}
-                      onChange={() => toggleAddon(addon.id)}
-                    />
-                    <span>
-                      <span className="block text-sm font-bold text-charcoal">{addon.label}</span>
-                      <span className="block text-xs text-ink/70">
-                        {addon.note}
-                        {addon.min === addon.max
-                          ? ` · +${money(addon.min)}`
-                          : ` · +${money(addon.min)}–${money(addon.max)}`}
+          {ADDONS.length > 0 ? (
+            <fieldset className="mt-5">
+              <legend className="text-sm font-bold uppercase tracking-wide text-charcoal">
+                Anything else?
+              </legend>
+              <div className="mt-3 space-y-2">
+                {ADDONS.map((addon) => {
+                  const checked = addons.includes(addon.id);
+                  return (
+                    <label
+                      key={addon.id}
+                      className={`flex cursor-pointer items-start gap-3 border-2 px-3 py-2 ${
+                        checked ? "border-orange bg-sand" : "border-charcoal/20 bg-paper"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        className="mt-1"
+                        checked={checked}
+                        onChange={() => toggleAddon(addon.id)}
+                      />
+                      <span>
+                        <span className="block text-sm font-bold text-charcoal">{addon.label}</span>
+                        <span className="block text-xs text-ink/70">
+                          {addon.note} · +{money(addon.min)}–{money(addon.max)}
+                        </span>
                       </span>
-                    </span>
-                  </label>
-                );
-              })}
-            </div>
-          </fieldset>
+                    </label>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ) : null}
 
           <label className="mt-4 flex cursor-pointer items-start gap-3 border-2 border-charcoal bg-sand px-3 py-3">
             <input
