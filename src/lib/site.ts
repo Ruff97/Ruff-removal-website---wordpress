@@ -129,31 +129,37 @@ export const REVIEWS = [
     name: "Heather Lane",
     date: "August 2026",
     text: "After a couple months of backyard renovations, I reached out to ask Ruff Removal to come take away all of the debris and random items we’ve accumulated. Their response was quick! The price was great, he showed up on time and was respectful of my property. I was so happy to not have to deal with all of the junk myself. He definitely went the extra mile. Make the call! You won’t regret it.",
+    highlights: ["Their response was quick!", "The price was great", "He definitely went the extra mile."],
   },
   {
     name: "Kelly Qi",
     date: "August 2026",
     text: "Brent and team are amazing! Super quick and efficient. Moved all our stuff to storage and demo’d everything in 2.5 hours. Very careful in removing nails too to avoid damaging the walls. They are the best would definitely work with again!",
+    highlights: ["Super quick and efficient.", "demo’d everything in 2.5 hours", "Very careful"],
   },
   {
     name: "Tony Rhodes",
     date: "December 2026",
     text: "Amazing! Responded within minutes of submitting a request for bids. Was promptly on time. Made quick work on loading all our junk. And best of all was really fairly priced! Also really personable and talkative which is always nice. Will be a returning customer.",
+    highlights: ["Responded within minutes", "really fairly priced!"],
   },
   {
     name: "KAFA",
     date: "October 2026",
     text: "Absolutely the best in the game! We’ve used Brent and his team countless times, and they never disappoint. They’ve even managed to make same-day jobs happen for us when we were in a pinch! Always reliable, professional, and willing to go above and beyond. Will always be our first call. Couldn’t recommend them enough!",
+    highlights: ["Absolutely the best in the game!", "same-day jobs"],
   },
   {
     name: "Jane Schermer",
     date: "November 2026",
     text: "Brent was prompt, efficient and overall super helpful with a large storage room cleanout for our HOA common area. He accommodated a tricky parking/hauling situation in our parking garage and pricing was competitive and fair. Thank you!!",
+    highlights: ["prompt, efficient", "pricing was competitive and fair"],
   },
   {
     name: "Remy Shriver",
     date: "September 2026",
     text: "Brent was fantastic to work with. He gave me an accurate estimate over the phone and came out quickly to remove a shed off of my property. I would highly recommend this company!",
+    highlights: ["accurate estimate over the phone", "came out quickly"],
   },
 ] as const;
 

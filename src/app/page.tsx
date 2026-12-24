@@ -171,7 +171,7 @@ export default function HomePage() {
         <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {REVIEWS.map((review) => (
             <blockquote key={review.name} className="border-2 border-charcoal bg-cream p-5 shadow-[4px_4px_0_#141413]">
-              <p className="text-sm leading-6 text-ink/80">“{review.text}”</p>
+              <p className="text-sm leading-6 text-ink/80">“<HighlightedText text={review.text} highlights={review.highlights} />”</p>
               <footer className="mt-4 text-sm font-bold text-charcoal">
                 {review.name}
                 <span className="block font-normal text-ink/60">{review.date}</span>
@@ -220,6 +220,46 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+    </>
+  );
+}
+
+// Bolds the key phrases in a review with a soft tan highlighter behind them.
+function HighlightedText({ text, highlights }: { text: string; highlights: readonly string[] }) {
+  const parts: { value: string; strong: boolean }[] = [];
+  let rest = text;
+  while (rest.length > 0) {
+    let best = -1;
+    let match = "";
+    for (const phrase of highlights) {
+      const at = rest.indexOf(phrase);
+      if (at !== -1 && (best === -1 || at < best)) {
+        best = at;
+        match = phrase;
+      }
+    }
+    if (best === -1) {
+      parts.push({ value: rest, strong: false });
+      break;
+    }
+    if (best > 0) parts.push({ value: rest.slice(0, best), strong: false });
+    parts.push({ value: match, strong: true });
+    rest = rest.slice(best + match.length);
+  }
+  return (
+    <>
+      {parts.map((part, index) =>
+        part.strong ? (
+          <strong
+            key={index}
+            className="rounded-sm bg-sand px-0.5 font-bold text-charcoal [box-decoration-break:clone]"
+          >
+            {part.value}
+          </strong>
+        ) : (
+          <span key={index}>{part.value}</span>
+        ),
+      )}
     </>
   );
 }
