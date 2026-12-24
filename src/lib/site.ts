@@ -361,8 +361,8 @@ export const HOME_FAQS = [
     a: "We accept cash and credit cards via Square, plus other common payment options. We can also send an invoice.",
   },
   {
-    q: "Do you offer a military discount?",
-    a: "Yes. Veterans and active-duty military get 10% off. Mention it when you call or book.",
+    q: "Do you offer a military or first responder discount?",
+    a: "Yes. Military and first responders get 10% off. Mention it when you call or book.",
   },
   {
     q: "Are you open nights and weekends?",

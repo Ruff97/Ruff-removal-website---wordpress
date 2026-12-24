@@ -62,22 +62,8 @@ export default function HomePage() {
                 Get a price
               </a>
             </div>
-            <dl className="mt-8 grid max-w-xl grid-cols-3 gap-3 text-center">
-              <div className="rounded-2xl bg-cream/90 px-3 py-3 shadow-sm">
-                <dt className="text-[11px] font-bold uppercase tracking-wide text-ink/70">Single item</dt>
-                <dd className="font-display text-2xl">$125</dd>
-              </div>
-              <div className="rounded-2xl bg-cream/90 px-3 py-3 shadow-sm">
-                <dt className="text-[11px] font-bold uppercase tracking-wide text-ink/70">Half truck</dt>
-                <dd className="font-display text-2xl">$500</dd>
-              </div>
-              <div className="rounded-2xl bg-cream/90 px-3 py-3 shadow-sm">
-                <dt className="text-[11px] font-bold uppercase tracking-wide text-ink/70">Full truck</dt>
-                <dd className="font-display text-2xl">$825</dd>
-              </div>
-            </dl>
             <p className="mt-4 text-sm font-semibold text-ink/75">
-              ★★★★★ 178 Google reviews · 10% off for veterans &amp; active duty
+              ★★★★★ 178 Google reviews · 10% off for military &amp; first responders
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-md">

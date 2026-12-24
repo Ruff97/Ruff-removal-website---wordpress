@@ -2,7 +2,7 @@ const ITEMS = [
   "Veteran Owned & Family Operated",
   "Open 24/7",
   "Free Estimates",
-  "10% Veteran & Active-Duty Discount",
+  "10% Off Military & First Responders",
   "No Job Too Small",
   "We Leave It Cleaner",
 ];

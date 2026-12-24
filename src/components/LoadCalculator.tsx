@@ -282,7 +282,7 @@ export function LoadCalculator() {
           )}
           {veteran ? (
             <p className="mt-1 text-sm font-semibold text-rust">
-              10% veteran / active-duty discount applied
+              10% military & first responder discount applied
             </p>
           ) : null}
 
@@ -341,7 +341,7 @@ export function LoadCalculator() {
             />
             <span>
               <span className="block text-sm font-bold text-charcoal">
-                10% Veteran / Active-Duty Military Discount
+                10% Military & First Responder Discount
               </span>
               <span className="block text-xs text-ink/70">
                 Thank you for your service. Mention it when you book.

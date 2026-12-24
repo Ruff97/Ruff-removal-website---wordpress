@@ -60,7 +60,7 @@ function PricingView() {
       <p className="text-sm leading-6 text-ink/70">
         Minimum pickup pricing starts at $125 depending on load size and
         location. Final pricing may vary depending on weight, materials, access,
-        or special disposal requirements. Veterans and active-duty military get
+        or special disposal requirements. Military and first responders get
         10% off.
       </p>
       <div>
