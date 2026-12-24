@@ -242,6 +242,23 @@ export function LoadCalculator() {
             Concrete, dirt and other heavy material fill the truck twice as fast
             because of the weight.
           </p>
+
+          {/* Phones: keep the price in view while tapping items (sits above the Call/Book bar). */}
+          {!empty ? (
+            <a
+              href="#estimate"
+              className="sticky bottom-[5.75rem] z-30 mt-4 flex items-center justify-between rounded-2xl border-2 border-charcoal bg-charcoal px-4 py-3 text-sand shadow-[4px_4px_0_#8c431c] lg:hidden"
+            >
+              <span className="text-xs font-bold uppercase tracking-wide text-khaki">
+                {loadLabel(estimate.fill)}
+              </span>
+              <span className="font-display text-2xl">
+                {estimate.min === estimate.max
+                  ? `About ${money(estimate.min)}`
+                  : `${money(estimate.min)}–${money(estimate.max)}`}
+              </span>
+            </a>
+          ) : null}
         </div>
 
         <div className="order-1 border-2 border-charcoal bg-cream p-4 lg:order-2">
