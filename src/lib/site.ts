@@ -126,34 +126,34 @@ export const CITIES = [
 
 export const REVIEWS = [
   {
-    name: "Karen Clack",
-    date: "November 22, 2026",
-    text: "Brent and Logan are a blessing. I cannot tell you how I was dreading the process of emptying my parents’ storage. They are kind, efficient and overall wonderland to work with. I would not hesitate to recommend them!! Thank you - more than I can tell you!! Karen",
+    name: "Heather Lane",
+    date: "August 2026",
+    text: "After a couple months of backyard renovations, I reached out to ask Ruff Removal to come take away all of the debris and random items we’ve accumulated. Their response was quick! The price was great, he showed up on time and was respectful of my property. I was so happy to not have to deal with all of the junk myself. He definitely went the extra mile. Make the call! You won’t regret it.",
   },
   {
-    name: "Stephanie Augustinho",
-    date: "November 21, 2026",
-    text: "Ruff Removal did an exceptional job for me. They took my beaten up huge couch out of my apartment with corners like it was a warm knife going through butter. Ok, a saw had to make an appearance to cut that old thing in half but it was just out of my place! I feel it was a super fair price. They were consistently responsive on text, which I truly appreciate.",
+    name: "Kelly Qi",
+    date: "August 2026",
+    text: "Brent and team are amazing! Super quick and efficient. Moved all our stuff to storage and demo’d everything in 2.5 hours. Very careful in removing nails too to avoid damaging the walls. They are the best would definitely work with again!",
   },
   {
-    name: "Lee Ann Bricker",
-    date: "November 5, 2026",
-    text: "I highly recommend Brent for any junk removal that you may have. He was prompt, careful, considerate and personable. I appreciate him immensely & would book him again in a heart beat! Thanks Brent!",
+    name: "Tony Rhodes",
+    date: "December 2026",
+    text: "Amazing! Responded within minutes of submitting a request for bids. Was promptly on time. Made quick work on loading all our junk. And best of all was really fairly priced! Also really personable and talkative which is always nice. Will be a returning customer.",
   },
   {
-    name: "Matt Langston",
-    date: "November 9, 2026",
-    text: "Very easy to work with Brent! He moved a washer and dryer for us and would definitely use them again.",
+    name: "KAFA",
+    date: "October 2026",
+    text: "Absolutely the best in the game! We’ve used Brent and his team countless times, and they never disappoint. They’ve even managed to make same-day jobs happen for us when we were in a pinch! Always reliable, professional, and willing to go above and beyond. Will always be our first call. Couldn’t recommend them enough!",
   },
   {
-    name: "Yuchen Liu",
-    date: "November 21, 2026",
-    text: "They get work done very fast! Reasonable pricing",
+    name: "Jane Schermer",
+    date: "November 2026",
+    text: "Brent was prompt, efficient and overall super helpful with a large storage room cleanout for our HOA common area. He accommodated a tricky parking/hauling situation in our parking garage and pricing was competitive and fair. Thank you!!",
   },
   {
-    name: "George Yocum",
-    date: "November 12, 2026",
-    text: "These folks were very efficient. Clean up was quick and thorough and it was joy to converse with them too. They worked but it was fun for me.",
+    name: "Remy Shriver",
+    date: "September 2026",
+    text: "Brent was fantastic to work with. He gave me an accurate estimate over the phone and came out quickly to remove a shed off of my property. I would highly recommend this company!",
   },
 ] as const;
 
