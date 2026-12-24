@@ -1582,6 +1582,24 @@
       },
       {
         "type": "h3",
+        "text": "Where We Donate"
+      },
+      {
+        "type": "p",
+        "text": "Usable items go to local organizations that put them back to work in the community, including:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Goodwill",
+          "Value Village",
+          "Helping Hands in Bothell",
+          "Habitat for Humanity"
+        ]
+      },
+
+      {
+        "type": "h3",
         "text": "Why Choose Our Eco-Friendly Services"
       },
       {

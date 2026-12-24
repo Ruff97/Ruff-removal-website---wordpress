@@ -82,7 +82,7 @@ export const SERVICES = [
     image: "/images/services/eco.webp",
     alt: "Donation drop off after a junk removal job",
     summary:
-      "We focus on responsible disposal by donating usable items and recycling whenever possible, helping reduce waste and support the community.",
+      "We donate usable items to Goodwill, Value Village, Helping Hands in Bothell, and Habitat for Humanity, and recycle whenever possible to keep junk out of the landfill.",
   },
 ] as const;
 
