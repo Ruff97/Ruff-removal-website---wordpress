@@ -316,6 +316,7 @@ export const HAUL_ITEMS = [
   { name: "Oven, stove, dishwasher", category: "Appliances", take: true, aliases: ["oven", "stove", "dishwasher", "range"], note: "Please disconnect gas or water before we arrive." },
   { name: "TV and electronics", category: "Appliances", take: true, aliases: ["tv", "television", "electronics"], note: "We recycle TVs and electronics safely." },
   { name: "Tires", category: "Appliances", take: true, aliases: ["tire", "tires"], note: "$10 per tire." },
+  { name: "Paint", category: "Cleanouts", take: true, aliases: ["paint", "paint cans", "latex", "stain"], note: "Yes, we take paint. $3 per gallon, based on the container size." },
   { name: "Yard debris and branches", category: "Yard & Construction Debris", take: true, aliases: ["yard", "branches", "brush"], note: "Yard waste may need a separate trip from household junk." },
   { name: "Drywall, wood, flooring", category: "Yard & Construction Debris", take: true, aliases: ["drywall", "wood", "flooring"], note: "Construction debris is welcome. Heavy loads can cost more." },
   { name: "Concrete, dirt, rock", category: "Yard & Construction Debris", take: true, aliases: ["concrete", "dirt", "rock"], note: "We can haul it. Dense material adds dump cost." },
