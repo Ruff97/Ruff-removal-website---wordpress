@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CamoSplatter } from "@/components/CamoSplatter";
 import { CtaButtons } from "@/components/CtaButtons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FlagBadge } from "@/components/FlagBadge";
@@ -23,46 +24,77 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-charcoal text-cream">
-        <Image
-          src="/images/team/ruff-truck-hero.webp"
-          alt="Ruff Removal Co. wrapped 2019 Mitsubishi Fuso dump truck in the snow"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[center_60%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/80 to-charcoal/25" />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
-          <div className="order-2 lg:order-1">
-            <FlagBadge />
-            <p className="mt-4 text-sm font-bold uppercase tracking-[0.2em] text-sand">
-              ★ We Haul the Ruff Stuff ★
-            </p>
-            <h1 className="mt-3 font-display text-5xl leading-[0.95] sm:text-7xl">
-              Junk Removal
-              <span className="mt-2 block text-sand">Bothell & the North Sound</span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-cream/90">
-              Veteran-owned and family operated. Open 24/7. Free estimates. The
-              owner answers the phone at {SITE.phoneDisplay}.
-            </p>
-            <div className="mt-7">
-              <CtaButtons tone="dark" />
+      <section className="relative overflow-hidden bg-sand text-charcoal">
+        <CamoSplatter className="opacity-90" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:pb-20 lg:pt-16">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <FlagBadge />
+              <span className="rounded-full bg-charcoal px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-sand">
+                Bothell &amp; the North Sound
+              </span>
             </div>
-            <p className="mt-4 text-sm text-khaki">
-              10% veteran and active-duty military discount · No job too small
+            <h1 className="mt-5 font-display text-6xl uppercase leading-[0.9] sm:text-8xl">
+              We haul
+              <span className="block text-rust">the ruff stuff</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-ink/85">
+              Veteran-owned, family-run junk removal. Open 24/7, upfront prices,
+              and the owner answers the phone.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={`tel:${SITE.phoneTel}`}
+                className="btn-orange inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold uppercase tracking-wide"
+              >
+                Call {SITE.phoneDisplay}
+              </a>
+              <a
+                href={`sms:${SITE.phoneTel}`}
+                className="inline-flex items-center justify-center rounded-full bg-charcoal px-6 py-3 text-sm font-bold uppercase tracking-wide text-sand"
+              >
+                Text us a photo
+              </a>
+              <a
+                href="#estimate"
+                className="inline-flex items-center justify-center rounded-full border-2 border-charcoal px-6 py-3 text-sm font-bold uppercase tracking-wide"
+              >
+                Get a price
+              </a>
+            </div>
+            <dl className="mt-8 grid max-w-xl grid-cols-3 gap-3 text-center">
+              <div className="rounded-2xl bg-cream/90 px-3 py-3 shadow-sm">
+                <dt className="text-[11px] font-bold uppercase tracking-wide text-ink/70">Single item</dt>
+                <dd className="font-display text-2xl">$125</dd>
+              </div>
+              <div className="rounded-2xl bg-cream/90 px-3 py-3 shadow-sm">
+                <dt className="text-[11px] font-bold uppercase tracking-wide text-ink/70">Half truck</dt>
+                <dd className="font-display text-2xl">$500</dd>
+              </div>
+              <div className="rounded-2xl bg-cream/90 px-3 py-3 shadow-sm">
+                <dt className="text-[11px] font-bold uppercase tracking-wide text-ink/70">Full truck</dt>
+                <dd className="font-display text-2xl">$825</dd>
+              </div>
+            </dl>
+            <p className="mt-4 text-sm font-semibold text-ink/75">
+              ★★★★★ 178 Google reviews · 10% off for veterans &amp; active duty
             </p>
           </div>
-          <div className="order-1 overflow-hidden border-4 border-sand shadow-[10px_10px_0_#8c431c] lg:order-2">
-            <Image
-              src="/images/team/ruff-truck-snow.webp"
-              alt="Real photo of the Ruff Removal Co. wrapped dump truck"
-              width={1400}
-              height={1866}
-              className="h-[26rem] w-full object-cover object-[center_72%] lg:h-[32rem]"
-              priority
-            />
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="overflow-hidden rounded-3xl border-4 border-charcoal shadow-[12px_12px_0_#8c431c]">
+              <Image
+                src="/images/team/ruff-truck-snow.webp"
+                alt="The Ruff Removal Co. wrapped dump truck"
+                width={1400}
+                height={1866}
+                className="h-80 w-full object-cover object-[center_72%] sm:h-[28rem]"
+                priority
+              />
+            </div>
+            <div className="absolute -bottom-5 -left-4 rounded-2xl bg-charcoal px-4 py-3 text-sand shadow-lg">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-khaki">Same-day pickups</p>
+              <p className="font-display text-xl">when there&apos;s a slot</p>
+            </div>
           </div>
         </div>
       </section>
