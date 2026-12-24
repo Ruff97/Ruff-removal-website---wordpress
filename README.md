@@ -22,4 +22,6 @@ npm start
 
 - Existing WordPress URL paths are preserved with trailing slashes.
 - Photos from the live site are stored in `public/images` so the Vercel deploy does not depend on WordPress.
+- The homepage features the real wrapped 2019 Mitsubishi Fuso dump truck.
+- Interactive tools: dump-truck estimate calculator, item checker, and service-area finder.
 - Connect this repository to Vercel when you are ready. This repo does not deploy itself.

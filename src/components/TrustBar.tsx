@@ -1,17 +1,21 @@
 const ITEMS = [
-  "Veteran-owned",
-  "Family-run",
-  "Licensed & insured",
+  "Veteran Owned & Family Operated",
   "Open 24/7",
-  "Snohomish & King counties",
+  "Free Estimates",
+  "10% Veteran & Active-Duty Discount",
+  "No Job Too Small",
+  "We Leave It Cleaner",
 ];
 
 export function TrustBar() {
   return (
-    <div className="border-y border-pine/10 bg-white">
-      <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-pine sm:text-sm">
+    <div className="border-y-2 border-charcoal bg-sand">
+      <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-3 text-xs font-bold uppercase tracking-wide text-charcoal">
         {ITEMS.map((item) => (
-          <li key={item}>{item}</li>
+          <li key={item} className="flex items-center gap-2">
+            <span className="inline-block h-2 w-2 bg-rust" aria-hidden="true" />
+            {item}
+          </li>
         ))}
       </ul>
     </div>

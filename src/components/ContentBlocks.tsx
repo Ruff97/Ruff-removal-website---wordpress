@@ -1,4 +1,24 @@
 import type { ContentBlock } from "@/lib/content";
+import { SITE } from "@/lib/site";
+
+function linkPhone(text: string) {
+  const parts = text.split(SITE.phoneDisplay);
+  if (parts.length === 1) return text;
+  return parts.flatMap((part, index) =>
+    index === 0
+      ? [part]
+      : [
+          <a
+            key={`${index}-phone`}
+            href={`tel:${SITE.phoneTel}`}
+            className="font-bold text-rust underline"
+          >
+            {SITE.phoneDisplay}
+          </a>,
+          part,
+        ],
+  );
+}
 
 export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
   return (
@@ -6,29 +26,29 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
       {blocks.map((block, index) => {
         if (block.type === "h2") {
           return (
-            <h2 key={index} className="pt-4 font-serif text-2xl text-pine sm:text-3xl">
+            <h2 key={index} className="pt-4 font-display text-3xl text-charcoal sm:text-4xl">
               {block.text}
             </h2>
           );
         }
         if (block.type === "h3") {
           return (
-            <h3 key={index} className="pt-2 font-serif text-xl text-pine sm:text-2xl">
+            <h3 key={index} className="pt-2 font-display text-2xl text-charcoal sm:text-3xl">
               {block.text}
             </h3>
           );
         }
         if (block.type === "h4") {
           return (
-            <h4 key={index} className="pt-1 text-lg font-semibold text-pine">
+            <h4 key={index} className="pt-1 text-lg font-bold uppercase tracking-wide text-charcoal">
               {block.text}
             </h4>
           );
         }
         if (block.type === "p") {
           return (
-            <p key={index} className="text-base leading-7 text-ink/80">
-              {block.text}
+            <p key={index} className="text-base leading-7 text-ink/85">
+              {linkPhone(block.text)}
             </p>
           );
         }
@@ -38,7 +58,7 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
               {block.items.map((item) => (
                 <li
                   key={item}
-                  className="rounded-xl border border-pine/10 bg-white px-4 py-3 text-sm leading-6 text-ink/80"
+                  className="border-2 border-charcoal bg-cream px-4 py-3 text-sm leading-6 text-ink/85"
                 >
                   {item}
                 </li>
@@ -52,12 +72,12 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
               {block.items.map((item) => (
                 <details
                   key={item.q}
-                  className="rounded-2xl border border-pine/10 bg-white px-4 py-3"
+                  className="border-2 border-charcoal bg-cream px-4 py-3"
                 >
-                  <summary className="cursor-pointer font-semibold text-pine">
+                  <summary className="cursor-pointer font-bold text-charcoal">
                     {item.q}
                   </summary>
-                  <p className="mt-2 text-sm leading-6 text-ink/80">{item.a}</p>
+                  <p className="mt-2 text-sm leading-6 text-ink/85">{item.a}</p>
                 </details>
               ))}
             </div>

@@ -9,7 +9,7 @@ export function ServiceCards() {
         <Link
           key={service.slug}
           href={service.href}
-          className="overflow-hidden rounded-3xl border border-pine/10 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+          className="overflow-hidden border-2 border-charcoal bg-cream shadow-[5px_5px_0_#141413] transition hover:-translate-y-0.5"
         >
           <Image
             src={service.image}
@@ -19,8 +19,8 @@ export function ServiceCards() {
             className="h-44 w-full object-cover"
           />
           <div className="p-5">
-            <h3 className="font-serif text-xl text-pine">{service.title}</h3>
-            <p className="mt-2 text-sm leading-6 text-ink/75">{service.summary}</p>
+            <h3 className="font-display text-2xl text-charcoal">{service.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-ink/80">{service.summary}</p>
           </div>
         </Link>
       ))}

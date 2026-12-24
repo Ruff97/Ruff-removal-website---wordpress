@@ -1,21 +1,37 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4efe4;
-  --foreground: #1b1b1b;
+  --background: #f3ead3;
+  --foreground: #141413;
+  --sand: #d8c892;
+  --khaki: #e3d7ad;
+  --cream: #f5efe4;
+  --rust: #8c431c;
+  --sienna: #9a4b22;
+  --charcoal: #141413;
+  --ink: #1e1d1a;
+  --orange: #e85d04;
+  --orange-hot: #f26419;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-cream: #f4efe4;
-  --color-pine: #14352c;
-  --color-clay: #c45c26;
-  --color-clay-dark: #a3481b;
-  --color-sand: #e4c9a4;
-  --color-ink: #1b1b1b;
+  --color-sand: #d8c892;
+  --color-khaki: #e3d7ad;
+  --color-cream: #f5efe4;
+  --color-paper: #f3ead3;
+  --color-rust: #8c431c;
+  --color-sienna: #9a4b22;
+  --color-charcoal: #141413;
+  --color-ink: #1e1d1a;
+  --color-orange: #e85d04;
+  --color-orange-hot: #f26419;
+  --color-pine: #141413;
+  --color-clay: #e85d04;
+  --color-clay-dark: #c44c03;
   --font-sans: var(--font-source-sans);
-  --font-serif: var(--font-fraunces);
+  --font-display: var(--font-oswald);
 }
 
 html {
@@ -28,6 +44,55 @@ body {
   font-family: var(--font-source-sans), "Segoe UI", sans-serif;
 }
 
-.font-serif {
-  font-family: var(--font-fraunces), Georgia, serif;
+.font-display {
+  font-family: var(--font-oswald), "Arial Narrow", sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.splatter-band {
+  background-color: #d8c892;
+  background-image:
+    radial-gradient(circle at 12% 40%, #8c431c 0 7px, transparent 8px),
+    radial-gradient(circle at 18% 70%, #141413 0 4px, transparent 5px),
+    radial-gradient(circle at 31% 28%, #9a4b22 0 10px, transparent 11px),
+    radial-gradient(circle at 44% 62%, #141413 0 6px, transparent 7px),
+    radial-gradient(circle at 57% 35%, #8c431c 0 8px, transparent 9px),
+    radial-gradient(circle at 69% 74%, #141413 0 5px, transparent 6px),
+    radial-gradient(circle at 81% 30%, #9a4b22 0 11px, transparent 12px),
+    radial-gradient(circle at 91% 58%, #141413 0 7px, transparent 8px),
+    linear-gradient(115deg, transparent 0 46%, rgba(140, 67, 28, 0.28) 46% 58%, transparent 58%);
+}
+
+.camo-panel {
+  background-color: #1e1d1a;
+  background-image:
+    radial-gradient(ellipse at 20% 30%, #3a3428 0 28%, transparent 29%),
+    radial-gradient(ellipse at 70% 60%, #2a241c 0 24%, transparent 25%),
+    radial-gradient(ellipse at 40% 80%, #8c431c33 0 18%, transparent 19%),
+    radial-gradient(ellipse at 85% 20%, #141413 0 16%, transparent 17%);
+}
+
+.wrap-card {
+  background: #e3d7ad;
+  border: 2px solid #141413;
+  box-shadow: 6px 6px 0 #141413;
+}
+
+.btn-orange {
+  background: #e85d04;
+  color: white;
+}
+
+.btn-orange:hover {
+  background: #f26419;
+}
+
+input[type="range"] {
+  accent-color: #e85d04;
+  height: 2rem;
+}
+
+summary::-webkit-details-marker {
+  color: #8c431c;
 }

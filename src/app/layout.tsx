@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Oswald, Source_Sans_3 } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
@@ -13,9 +13,9 @@ const sourceSans = Source_Sans_3({
   variable: "--font-source-sans",
 });
 
-const fraunces = Fraunces({
+const oswald = Oswald({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-oswald",
 });
 
 export const metadata: Metadata = {
@@ -44,9 +44,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${sourceSans.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${sourceSans.variable} ${oswald.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-cream pb-20 text-ink lg:pb-0">
+      <body className="flex min-h-full flex-col bg-paper text-ink">
         <JsonLd data={localBusinessJsonLd()} />
         <Header />
         <main className="flex-1">{children}</main>
