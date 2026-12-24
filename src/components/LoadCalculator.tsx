@@ -23,11 +23,19 @@ export function LoadCalculator() {
       (sum, addon) => sum + addon.max,
       0,
     );
-    const min = load.min + extraMin;
-    const max = load.max + extraMax;
+    // Heavy material (concrete, dirt) fills the truck by weight, so each
+    // volume is priced as double its size: 1/4 bed = 1/2 load, 1/2 bed = full.
+    let base: { min: number; max: number } = load;
+    if (addons.includes("heavy")) {
+      const doubled = LOAD_SIZES.find((size) => size.fill === load.fill * 2);
+      if (!doubled) return null;
+      base = doubled;
+    }
+    const min = base.min + extraMin;
+    const max = base.max + extraMax;
     if (!veteran) return { min, max };
     return { min: min * 0.9, max: max * 0.9 };
-  }, [addons, load.max, load.min, veteran]);
+  }, [addons, load, veteran]);
 
   function toggleAddon(id: string) {
     setAddons((current) =>
@@ -47,8 +55,8 @@ export function LoadCalculator() {
           </h2>
         </div>
         <p className="max-w-sm text-sm leading-6 text-ink/80">
-          These are ballpark estimates. Your exact free quote happens on-site
-          before any work begins.
+          Somewhere between sizes? We&apos;ll price it fairly on-site. You
+          always get your exact price before any work begins.
         </p>
       </div>
 
@@ -72,8 +80,18 @@ export function LoadCalculator() {
             Live estimate range
           </p>
           <p className="mt-2 font-display text-5xl text-charcoal">
-            {money(estimate.min)}–{money(estimate.max)}
+            {!estimate
+              ? "Call us"
+              : estimate.min === estimate.max
+                ? money(estimate.min)
+                : `${money(estimate.min)}–${money(estimate.max)}`}
           </p>
+          {!estimate ? (
+            <p className="mt-1 text-sm font-semibold text-rust">
+              More than a half bed of concrete or dirt is over a full load by
+              weight. Call for a quote.
+            </p>
+          ) : null}
           {veteran ? (
             <p className="mt-1 text-sm font-semibold text-rust">
               10% veteran / active-duty discount applied
@@ -110,7 +128,12 @@ export function LoadCalculator() {
                     <span>
                       <span className="block text-sm font-bold text-charcoal">{addon.label}</span>
                       <span className="block text-xs text-ink/70">
-                        {addon.note} · +{money(addon.min)}–{money(addon.max)}
+                        {addon.note}
+                        {addon.max === 0
+                          ? ""
+                          : addon.min === addon.max
+                            ? ` · +${money(addon.min)}`
+                            : ` · +${money(addon.min)}–${money(addon.max)}`}
                       </span>
                     </span>
                   </label>
