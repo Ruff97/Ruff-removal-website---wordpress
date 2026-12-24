@@ -9,7 +9,7 @@ export function MeetThePack() {
         <div className="overflow-hidden border-4 border-sand">
           <Image
             src="/images/about/family.webp"
-            alt="Brent and Elyssa with their child, black Lab Rocky, and Vizsla Thunder in the dump truck bed"
+            alt="Brent and Elyssa with their child, black Lab Rocky, and Vizsla Tunder in the dump truck bed"
             width={900}
             height={1100}
             className="h-[28rem] w-full object-cover"
@@ -26,7 +26,7 @@ export function MeetThePack() {
           <p className="mt-4 text-base leading-7 text-cream/90">
             Ruff Removal Co. is run by U.S. Air Force veteran Brent Rodgers and
             his wife Elyssa. The name is a nod to their black Lab Rocky and their
-            Vizsla Thunder, and to the ruff jobs most people would rather not touch.
+            Vizsla Tunder, and to the ruff jobs most people would rather not touch.
           </p>
           <p className="mt-4 text-base leading-7 text-cream/90">
             When you call, the owner answers the phone. We show up, haul the

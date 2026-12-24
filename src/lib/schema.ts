@@ -1,4 +1,4 @@
-import { CITIES, SITE } from "@/lib/site";
+import { CITIES, MORE_AREAS, SITE } from "@/lib/site";
 
 export function localBusinessJsonLd() {
   return {
@@ -23,6 +23,7 @@ export function localBusinessJsonLd() {
       { "@type": "AdministrativeArea", name: "Snohomish County, WA" },
       { "@type": "AdministrativeArea", name: "King County, WA" },
       ...CITIES.map((city) => ({ "@type": "City", name: `${city.name}, WA` })),
+      ...MORE_AREAS.map((area) => ({ "@type": "Place", name: `${area.name}, WA` })),
     ],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",

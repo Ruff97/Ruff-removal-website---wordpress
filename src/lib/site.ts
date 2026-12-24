@@ -82,7 +82,7 @@ export const SERVICES = [
     image: "/images/services/eco.webp",
     alt: "Donation drop off after a junk removal job",
     summary:
-      "We donate usable items to Goodwill, Value Village, Helping Hands in Bothell, and Habitat for Humanity, and recycle whenever possible to keep junk out of the landfill.",
+      "We donate usable items to Habitat for Humanity and Value Village in Lynnwood, Goodwill in Everett and Lynnwood, and Helping Hands in Bothell, and recycle whenever possible to keep junk out of the landfill.",
   },
 ] as const;
 
@@ -122,6 +122,37 @@ export const CITIES = [
   { slug: "sultan-wa", name: "Sultan", href: "/sultan-wa/", county: "Snohomish", zips: ["98294"] },
   { slug: "granite-falls-wa", name: "Granite Falls", href: "/granite-falls-wa/", county: "Snohomish", zips: ["98252"] },
   { slug: "maltby-wa", name: "Maltby", href: "/maltby-wa/", county: "Snohomish", zips: ["98019"] },
+] as const;
+
+// Smaller cities and towns plus well-known neighborhoods and communities.
+// They don't have their own pages yet, so each links to the nearest city page.
+export const MORE_AREAS = [
+  // Remaining Snohomish County cities and towns
+  { name: "Darrington", kind: "Town", county: "Snohomish", zips: ["98241"], href: "/arlington-wa/" },
+  { name: "Gold Bar", kind: "City", county: "Snohomish", zips: ["98251"], href: "/sultan-wa/" },
+  { name: "Index", kind: "Town", county: "Snohomish", zips: ["98256"], href: "/sultan-wa/" },
+  { name: "Woodway", kind: "Town", county: "Snohomish", zips: ["98020"], href: "/edmonds-wa/" },
+  // Neighborhoods and communities
+  { name: "Martha Lake", kind: "Neighborhood", county: "Snohomish", zips: ["98012", "98087"], href: "/lynnwood-wa/" },
+  { name: "Silver Firs", kind: "Neighborhood", county: "Snohomish", zips: ["98012", "98208"], href: "/mill-creek-wa/" },
+  { name: "Mill Creek East", kind: "Neighborhood", county: "Snohomish", zips: ["98012"], href: "/mill-creek-wa/" },
+  { name: "Canyon Park", kind: "Neighborhood", county: "Snohomish", zips: ["98021"], href: "/bothell-junk-removal/" },
+  { name: "North Creek", kind: "Neighborhood", county: "Snohomish", zips: ["98012"], href: "/bothell-junk-removal/" },
+  { name: "Alderwood Manor", kind: "Neighborhood", county: "Snohomish", zips: ["98036"], href: "/lynnwood-wa/" },
+  { name: "Lake Stickney", kind: "Neighborhood", county: "Snohomish", zips: ["98087"], href: "/lynnwood-wa/" },
+  { name: "North Lynnwood", kind: "Neighborhood", county: "Snohomish", zips: ["98037"], href: "/lynnwood-wa/" },
+  { name: "Meadowdale", kind: "Neighborhood", county: "Snohomish", zips: ["98026"], href: "/edmonds-wa/" },
+  { name: "Esperance", kind: "Neighborhood", county: "Snohomish", zips: ["98026"], href: "/edmonds-wa/" },
+  { name: "Picnic Point", kind: "Neighborhood", county: "Snohomish", zips: ["98275", "98087"], href: "/mukilteo-wa/" },
+  { name: "Clearview", kind: "Neighborhood", county: "Snohomish", zips: ["98296"], href: "/snohomish-wa/" },
+  { name: "Cathcart", kind: "Neighborhood", county: "Snohomish", zips: ["98296"], href: "/snohomish-wa/" },
+  { name: "Three Lakes", kind: "Neighborhood", county: "Snohomish", zips: ["98290"], href: "/snohomish-wa/" },
+  { name: "Machias", kind: "Neighborhood", county: "Snohomish", zips: ["98290"], href: "/snohomish-wa/" },
+  { name: "Frontier Village", kind: "Neighborhood", county: "Snohomish", zips: ["98258"], href: "/lake-stevens-wa/" },
+  { name: "Lake Cassidy", kind: "Neighborhood", county: "Snohomish", zips: ["98258"], href: "/lake-stevens-wa/" },
+  { name: "Getchell", kind: "Neighborhood", county: "Snohomish", zips: ["98270"], href: "/marysville-wa/" },
+  { name: "Smokey Point", kind: "Neighborhood", county: "Snohomish", zips: ["98223"], href: "/arlington-wa/" },
+  { name: "Silvana", kind: "Neighborhood", county: "Snohomish", zips: ["98287"], href: "/stanwood-wa/" },
 ] as const;
 
 export const REVIEWS = [
