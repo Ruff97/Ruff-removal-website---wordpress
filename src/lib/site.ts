@@ -214,6 +214,30 @@ export const LOAD_SIZES = [
 
 export const PRICING = LOAD_SIZES;
 
+export const MINIMUM_PRICE = 125;
+
+// Tap-to-fill estimator items. `space` is the share of the 12-ft bed one item
+// takes up (heavy material counts double for weight). `fee` is any per-item
+// charge added on top of the load price.
+export const ESTIMATOR_ITEMS = [
+  { id: "couch", label: "Couch", icon: "🛋️", space: 0.1, fee: 0 },
+  { id: "chair", label: "Chair / recliner", icon: "🪑", space: 0.04, fee: 0 },
+  { id: "mattress", label: "Mattress / box spring", icon: "🛏️", space: 0.05, fee: 50 },
+  { id: "dresser", label: "Dresser / table", icon: "🗄️", space: 0.06, fee: 0 },
+  { id: "fridge", label: "Fridge / freezer", icon: "🧊", space: 0.06, fee: 0 },
+  { id: "washer", label: "Washer / dryer", icon: "🧺", space: 0.04, fee: 0 },
+  { id: "tv", label: "TV / electronics", icon: "📺", space: 0.02, fee: 0 },
+  { id: "bags", label: "Bag of stuff", icon: "🛍️", space: 0.01, fee: 0 },
+  { id: "boxes", label: "Boxes", icon: "📦", space: 0.015, fee: 0 },
+  { id: "tire", label: "Tire", icon: "🛞", space: 0.01, fee: 10 },
+  { id: "yard", label: "Yard debris pile", icon: "🌿", space: 0.1, fee: 0 },
+  { id: "concrete", label: "Concrete / dirt (wheelbarrow)", icon: "🧱", space: 0.06, fee: 0 },
+  { id: "piano", label: "Piano", icon: "🎹", space: 0.1, fee: 300 },
+  { id: "hottub", label: "Hot tub (4-seat)", icon: "♨️", space: 0.35, fee: 400 },
+  { id: "deck", label: "Old shed or deck", icon: "🏚️", space: 0.5, fee: 0 },
+  { id: "trampoline", label: "Trampoline", icon: "🤸", space: 0.15, fee: 0 },
+] as const;
+
 export const ADDONS = [
   {
     id: "stairs",
@@ -223,25 +247,11 @@ export const ADDONS = [
     max: 75,
   },
   {
-    id: "heavy",
-    label: "Heavy Materials / Concrete / Dirt",
-    note: "Same prices, but weight fills the truck faster: a half bed of concrete or dirt is priced as a full load",
-    min: 0,
-    max: 0,
-  },
-  {
     id: "hottub",
     label: "Hot Tub Demolition",
-    note: "Cut-down, haul-away, and extra dump fees",
+    note: "Cut-down and haul-away",
     min: 200,
     max: 400,
-  },
-  {
-    id: "appliances",
-    label: "Tires",
-    note: "$10 per tire. No extra charge for appliances",
-    min: 10,
-    max: 10,
   },
 ] as const;
 
