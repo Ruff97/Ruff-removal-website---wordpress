@@ -29,30 +29,38 @@ function lineSize(line: Line) {
   return { cuft: option?.cuft ?? item.cuft, fee: option?.fee ?? item.fee };
 }
 
-// Price for a share of the 12x8x4 bed: the minimum for small pickups,
-// otherwise the next load size up. Past a full load, each extra truck is
-// priced the same way.
-function priceForFill(fill: number) {
+// Price for a share of the 12x8x4 bed. Up to about one couch's worth it is
+// the minimum. Between the load sizes the price slides smoothly from one to
+// the next, so a partly-full truck isn't charged the next size up. Past a
+// full load, each extra truck is priced the same way. Rounded to $5.
+const MINIMUM_FILL = 0.14;
+function priceForFill(fill: number): number {
   if (fill <= 0) return 0;
-  const fullLoads = Math.floor(fill);
-  const rest = fill - fullLoads;
-  const full = LOAD_SIZES[LOAD_SIZES.length - 1].min;
-  let restPrice = 0;
-  if (rest > 0.0001) {
-    if (rest <= 0.1 && fullLoads === 0) restPrice = MINIMUM_PRICE;
-    else
-      restPrice = (
-        LOAD_SIZES.find((size) => rest <= size.fill + 0.0001) ?? LOAD_SIZES[LOAD_SIZES.length - 1]
-      ).min;
+  if (fill > 1) {
+    const full = LOAD_SIZES[LOAD_SIZES.length - 1].min;
+    return Math.floor(fill) * full + (fill % 1 > 0.0001 ? priceForFill(fill % 1) : 0);
   }
-  return fullLoads * full + restPrice;
+  const points: [number, number][] = [
+    [MINIMUM_FILL, MINIMUM_PRICE],
+    ...LOAD_SIZES.map((size): [number, number] => [size.fill, size.min]),
+  ];
+  if (fill <= MINIMUM_FILL) return MINIMUM_PRICE;
+  for (let i = 1; i < points.length; i++) {
+    const [f0, p0] = points[i - 1];
+    const [f1, p1] = points[i];
+    if (fill <= f1) return Math.round((p0 + ((fill - f0) / (f1 - f0)) * (p1 - p0)) / 5) * 5;
+  }
+  return LOAD_SIZES[LOAD_SIZES.length - 1].min;
 }
 
 function loadLabel(fill: number) {
   if (fill <= 0) return "Empty";
-  if (fill <= 0.1) return "Small pickup";
+  if (fill <= MINIMUM_FILL) return "Minimum pickup";
   if (fill > 1) return `${Math.ceil(fill)} truckloads`;
-  return (LOAD_SIZES.find((size) => fill <= size.fill + 0.0001) ?? LOAD_SIZES[LOAD_SIZES.length - 1]).name;
+  const exact = LOAD_SIZES.find((size) => Math.abs(fill - size.fill) < 0.02);
+  if (exact) return exact.name;
+  const next = LOAD_SIZES.find((size) => fill < size.fill) ?? LOAD_SIZES[LOAD_SIZES.length - 1];
+  return `Under a ${next.name.toLowerCase()}`;
 }
 
 export function LoadCalculator() {

@@ -245,8 +245,8 @@ export const ESTIMATOR_ITEMS: EstimatorItem[] = [
     options: [
       { id: "standard", label: "Regular couch (3-seat)", cuft: 50 },
       { id: "loveseat", label: "Loveseat", cuft: 35 },
-      { id: "sleeper", label: "Couch with a pull-out bed", cuft: 60 },
-      { id: "sectional", label: "Sectional", cuft: 120 },
+      { id: "sleeper", label: "Couch with a pull-out bed", cuft: 55 },
+      { id: "sectional", label: "Sectional", cuft: 85 },
     ],
   },
   { id: "chair", label: "Chair / recliner", icon: "🪑", cuft: 20, fee: 0, askStairs: true },
