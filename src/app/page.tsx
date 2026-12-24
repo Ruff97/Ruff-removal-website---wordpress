@@ -188,6 +188,15 @@ export default function HomePage() {
               <li>★ Veteran owned &amp; family run</li>
               <li>★ Upfront pricing, no surprises</li>
             </ul>
+            <div className="mt-8 rounded-2xl border-2 border-sand/60 bg-white/5 p-5">
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand">The Ruff Promise</p>
+              <p className="mt-2 leading-7 text-cream/90">
+                You get your price before we lift a thing, with no surprise fees at the end.
+                We show up when we say we will, and if anything changes, we call ahead. We
+                treat your home like a neighbor&apos;s, and when the truck is loaded we sweep up
+                or run the leaf blower so the space is cleaner than we found it.
+              </p>
+            </div>
           </div>
         </div>
       </section>
