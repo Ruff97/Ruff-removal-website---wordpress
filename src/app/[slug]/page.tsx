@@ -17,6 +17,7 @@ import { getAllPages, getPageBySlug } from "@/lib/content";
 import { cityJsonLd, faqJsonLd } from "@/lib/schema";
 import { CityLinks } from "@/components/CityLinks";
 import {
+  GALLERY_ALBUMS,
   SITE,
   SPECIALTY_SERVICES,
   SURCHARGES,
@@ -207,23 +208,30 @@ export default async function SlugPage({ params }: Props) {
               homeowners and businesses reclaim their space with fast, reliable
               junk removal services.
             </p>
-            <GalleryGrid
-              images={[
-                { src: "/images/team/ruff-truck-hero.webp", alt: "Ruff Removal Co. wrapped dump truck" },
-                { src: "/images/gallery/job-1.jpg", alt: "Ruff Removal Co. job photo" },
-                { src: "/images/gallery/property-before.webp", alt: "Before property cleanout" },
-                { src: "/images/gallery/property-after.webp", alt: "After property cleanout" },
-                { src: "/images/gallery/storage-before.webp", alt: "Before storage unit removal" },
-                { src: "/images/gallery/storage-after.webp", alt: "After storage unit removal" },
-                { src: "/images/gallery/shed.webp", alt: "Shed removal" },
-                { src: "/images/gallery/demo.webp", alt: "Demolition and hauling" },
-                { src: "/images/gallery/yard.webp", alt: "Yard debris cleanup" },
-                { src: "/images/gallery/resell-trailer.jpeg", alt: "A full trailer of resell items" },
-                { src: "/images/services/property-cleanouts.webp", alt: "Property cleanouts" },
-                { src: "/images/services/demolition.webp", alt: "Demo and haul, shed demolition" },
-                { src: "/images/services/construction.webp", alt: "Construction debris" },
-              ]}
-            />
+            <nav className="flex flex-wrap gap-2" aria-label="Photo albums">
+              {GALLERY_ALBUMS.map((album) => (
+                <a
+                  key={album.id}
+                  href={`#${album.id}`}
+                  className="rounded-full border-2 border-charcoal bg-khaki px-4 py-2 text-sm font-bold uppercase tracking-wide text-charcoal hover:bg-sand"
+                >
+                  {album.title}
+                </a>
+              ))}
+            </nav>
+            {GALLERY_ALBUMS.map((album) => (
+              <section key={album.id} id={album.id} className="scroll-mt-28 space-y-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-display text-3xl text-charcoal">{album.title}</h2>
+                  {album.href ? (
+                    <Link href={album.href} className="text-sm font-bold uppercase tracking-wide text-rust hover:underline">
+                      About this service
+                    </Link>
+                  ) : null}
+                </div>
+                <GalleryGrid images={album.images} />
+              </section>
+            ))}
           </div>
         ) : null}
 

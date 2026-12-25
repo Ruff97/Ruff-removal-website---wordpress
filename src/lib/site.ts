@@ -437,3 +437,69 @@ export const NEARBY_CITIES: Record<string, string[]> = {
   "granite-falls-wa": ["lake-stevens-wa", "arlington-wa", "snohomish-wa", "marysville-wa", "sultan-wa", "everett-wa"],
   "maltby-wa": ["woodinville-wa", "bothell-junk-removal", "mill-creek-wa", "snohomish-wa", "monroe-wa", "duvall-wa"],
 };
+
+// Gallery albums, one per service. Add new job photos to the matching album.
+export const GALLERY_ALBUMS = [
+  {
+    id: "property-cleanouts",
+    title: "Property Cleanouts",
+    href: "/property-cleanouts/",
+    images: [
+      { src: "/images/gallery/property-before.webp", alt: "Before a property cleanout" },
+      { src: "/images/gallery/property-after.webp", alt: "After a property cleanout" },
+      { src: "/images/before-after/06.webp", alt: "Before and after property cleanout" },
+      { src: "/images/services/property-cleanouts.webp", alt: "Property cleanout in progress" },
+    ],
+  },
+  {
+    id: "shed-removals",
+    title: "Shed Removals",
+    href: "/shed-removal/",
+    images: [
+      { src: "/images/before-after/07.webp", alt: "Before and after shed removal" },
+      { src: "/images/gallery/shed.webp", alt: "Shed removal" },
+    ],
+  },
+  {
+    id: "demo-hauling",
+    title: "Demo & Hauling",
+    href: "/demolition-hauling/",
+    images: [
+      { src: "/images/gallery/demo.webp", alt: "Demolition and hauling" },
+      { src: "/images/services/demolition.webp", alt: "Demo and haul, shed demolition" },
+    ],
+  },
+  {
+    id: "construction-debris",
+    title: "Construction Debris",
+    href: "/construction-debris-removal/",
+    images: [
+      { src: "/images/services/construction.webp", alt: "Construction debris removal" },
+    ],
+  },
+  {
+    id: "yard-debris",
+    title: "Yard Debris Cleanups",
+    href: "/outdoor-yard-cleanup/",
+    images: [
+      { src: "/images/gallery/yard.webp", alt: "Yard debris cleanup" },
+      { src: "/images/services/yard.webp", alt: "Outdoor and yard cleanup" },
+    ],
+  },
+  {
+    id: "more-before-after",
+    title: "Storage Units & More",
+    href: "",
+    images: [
+      { src: "/images/gallery/storage-before.webp", alt: "Before storage unit removal" },
+      { src: "/images/gallery/storage-after.webp", alt: "After storage unit removal" },
+      { src: "/images/before-after/01.webp", alt: "Before and after storage unit cleanout" },
+      { src: "/images/before-after/02.webp", alt: "Before and after junk removal" },
+      { src: "/images/before-after/03.webp", alt: "Before and after junk removal" },
+      { src: "/images/before-after/04.webp", alt: "Before and after junk removal" },
+      { src: "/images/before-after/05.webp", alt: "Before and after junk removal" },
+      { src: "/images/gallery/job-1.jpg", alt: "Ruff Removal Co. job photo" },
+      { src: "/images/gallery/resell-trailer.jpeg", alt: "A full trailer of resell items" },
+    ],
+  },
+];
