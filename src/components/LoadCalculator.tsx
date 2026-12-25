@@ -65,6 +65,15 @@ function loadLabel(fill: number) {
 
 export function LoadCalculator() {
   const [lines, setLines] = useState<Line[]>([]);
+  const [dumping, setDumping] = useState(false);
+  // Tip the bed, let the load slide out, then clear the list.
+  function dumpTruck() {
+    setDumping(true);
+    window.setTimeout(() => {
+      setLines([]);
+      setDumping(false);
+    }, 1700);
+  }
   const [nextKey, setNextKey] = useState(1);
   const [addons, setAddons] = useState<string[]>([]);
   const [veteran, setVeteran] = useState(false);
@@ -139,7 +148,17 @@ export function LoadCalculator() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="order-2 lg:order-1">
-          <DumpBed fill={estimate.fill} label={loadLabel(estimate.fill)} />
+          <DumpBed fill={estimate.fill} label={loadLabel(estimate.fill)} dumping={dumping} />
+          {lines.length > 0 ? (
+            <button
+              type="button"
+              onClick={dumpTruck}
+              disabled={dumping}
+              className="btn-orange mt-3 w-full rounded-full px-5 py-4 font-display text-xl uppercase tracking-wide disabled:opacity-70"
+            >
+              {dumping ? "Dumping…" : "🚛 Dump the truck"}
+            </button>
+          ) : null}
 
           <p className="mt-5 text-sm font-bold uppercase tracking-wide text-charcoal">
             What are we hauling? Tap to add.
@@ -167,13 +186,6 @@ export function LoadCalculator() {
             <div className="mt-5">
               <div className="flex items-center justify-between">
                 <p className="text-sm font-bold uppercase tracking-wide text-charcoal">In the truck</p>
-                <button
-                  type="button"
-                  onClick={() => setLines([])}
-                  className="text-xs font-bold uppercase tracking-wide text-rust underline"
-                >
-                  Empty the truck
-                </button>
               </div>
               <ul className="mt-2 space-y-2">
                 {lines.map((line) => {
@@ -389,64 +401,88 @@ export function LoadCalculator() {
   );
 }
 
-function DumpBed({ fill, label }: { fill: number; label: string }) {
+function DumpBed({ fill, label, dumping }: { fill: number; label: string; dumping: boolean }) {
   const clipId = useId().replace(/:/g, "");
   const shown = Math.min(fill, 1);
-  const fillWidth = 268 * shown;
+  const fillWidth = 262 * shown;
+  const tan = "#e6d49a";
+  const black = "#141413";
+  const rust = "#8c431c";
   return (
-    <div className="border-2 border-charcoal bg-paper p-3">
-      <svg
-        viewBox="0 0 420 180"
-        className="h-auto w-full"
-        role="img"
-        aria-label={`Dump truck bed: ${label}`}
-      >
-        <rect x="18" y="128" width="70" height="28" rx="4" fill="#141413" />
-        <rect x="28" y="78" width="62" height="52" fill="#1e1d1a" />
-        <rect x="36" y="86" width="28" height="22" fill="#d8c892" />
-        <circle cx="42" cy="158" r="14" fill="#141413" />
-        <circle cx="42" cy="158" r="6" fill="#8c431c" />
-        <circle cx="318" cy="158" r="16" fill="#141413" />
-        <circle cx="318" cy="158" r="7" fill="#8c431c" />
-        <rect x="96" y="118" width="292" height="18" fill="#141413" />
-        <path d="M104 46h268l16 72H96z" fill="#e3d7ad" stroke="#141413" strokeWidth="4" />
-        <clipPath id={clipId}>
-          <path d="M108 50h258l14 64H102z" />
-        </clipPath>
-        <rect
-          x="102"
-          y="50"
-          width={fillWidth}
-          height="64"
-          fill="#8c431c"
-          clipPath={`url(#${clipId})`}
-          style={{ transition: "width 400ms ease-out" }}
-        />
-        <path d="M104 46h268l16 72H96z" fill="none" stroke="#141413" strokeWidth="4" />
-        <text x="118" y="42" fill="#141413" fontSize="12" fontWeight="700">
-          12-FT DUMP BED
-        </text>
-        {[0.25, 0.5, 0.75, 1].map((mark) => (
-          <g key={mark}>
-            <line
-              x1={102 + 268 * mark}
-              y1="52"
-              x2={102 + 268 * mark}
-              y2="112"
-              stroke="#141413"
-              strokeDasharray="3 3"
-              opacity="0.45"
-            />
-            <text x={102 + 268 * mark - 4} y="128" fontSize="9" fill="#141413" textAnchor="end" opacity="0.6">
-              {({ 0.25: "1/4", 0.5: "1/2", 0.75: "3/4", 1: "FULL" } as Record<number, string>)[mark]}
-            </text>
+    <div className="overflow-hidden border-2 border-charcoal bg-paper p-3">
+      <svg viewBox="0 0 420 200" className="h-auto w-full" role="img" aria-label={`Ruff Removal dump truck: ${label}`}>
+        {/* ground */}
+        <rect x="0" y="186" width="420" height="4" fill={black} opacity="0.15" />
+
+        {/* chassis + cab (stays put) */}
+        <rect x="20" y="146" width="370" height="14" fill={black} />
+        <path d="M22 150V92c0-8 6-14 14-14h44l16 30v42z" fill={tan} stroke={black} strokeWidth="3" />
+        <path d="M38 86h36l12 22H38z" fill="#2b3a40" />
+        <rect x="90" y="96" width="14" height="54" fill={black} />
+        {/* cab splatter */}
+        <path d="M24 140l18-22 6 4-16 22zM30 128l22-26 5 3-20 26z" fill={rust} />
+        <circle cx="62" cy="132" r="3" fill={black} />
+        <circle cx="70" cy="124" r="2" fill={black} />
+        <circle cx="56" cy="140" r="2.4" fill={black} />
+        <text x="46" y="122" fontSize="8" fontWeight="800" fill={black}>RUFF</text>
+
+        {/* wheels */}
+        {[60, 312, 350].map((x) => (
+          <g key={x}>
+            <circle cx={x} cy="166" r="18" fill={black} />
+            <circle cx={x} cy="166" r="7" fill="#9b968a" />
           </g>
         ))}
-        {fill > 1 ? (
-          <text x="236" y="88" fill="#f4ecd6" fontSize="18" fontWeight="800" textAnchor="middle">
-            {Math.ceil(fill)} TRUCKLOADS
-          </text>
-        ) : null}
+
+        {/* dump bed: tips up around the rear hinge */}
+        <g
+          style={{
+            transformOrigin: "392px 146px",
+            transformBox: "view-box",
+            transform: dumping ? "rotate(32deg)" : "rotate(0deg)",
+            transition: "transform 700ms cubic-bezier(.5,0,.3,1)",
+          }}
+        >
+          <rect x="110" y="44" width="282" height="102" fill={tan} stroke={black} strokeWidth="4" />
+          <clipPath id={clipId}>
+            <rect x="114" y="48" width="274" height="94" />
+          </clipPath>
+          <g clipPath={`url(#${clipId})`}>
+            {/* the junk: slides out the back when dumping */}
+            <g
+              style={{
+                transform: dumping ? "translate(320px, 40px)" : "translate(0, 0)",
+                opacity: dumping ? 0 : 1,
+                transition: "transform 650ms ease-in 450ms, opacity 300ms ease-in 800ms",
+              }}
+            >
+              <rect x="114" y="48" width={fillWidth} height="94" fill={rust} opacity="0.85" style={{ transition: "width 400ms ease-out" }} />
+            </g>
+            {/* truck-wrap splatter on the rear of the box */}
+            <path d="M300 142l70-94 14 6-66 88zM330 142l56-76 6 10-44 66zM272 142l40-52 8 4-34 48z" fill={rust} opacity="0.9" />
+            <path d="M318 142l58-80 6 4-54 76z" fill={black} opacity="0.85" />
+            {[
+              [290, 70, 4], [304, 60, 3], [276, 90, 3.5], [262, 104, 2.5], [344, 58, 3], [258, 80, 2], [286, 112, 2.2], [360, 52, 2.5],
+            ].map(([cx, cy, r], i) => (
+              <circle key={i} cx={cx} cy={cy} r={r} fill={black} />
+            ))}
+          </g>
+          <text x="126" y="72" fontSize="20" fontWeight="900" fill={black}>RUFF</text>
+          <text x="126" y="84" fontSize="7.5" fontWeight="700" fill={black}>REMOVAL CO.</text>
+          {[0.25, 0.5, 0.75, 1].map((mark) => (
+            <g key={mark}>
+              <line x1={114 + 262 * mark} y1="92" x2={114 + 262 * mark} y2="140" stroke={black} strokeDasharray="3 3" opacity="0.4" />
+              <text x={114 + 262 * mark - 3} y="138" fontSize="9" fontWeight="700" fill={black} textAnchor="end" opacity="0.7">
+                {({ 0.25: "1/4", 0.5: "1/2", 0.75: "3/4", 1: "FULL" } as Record<number, string>)[mark]}
+              </text>
+            </g>
+          ))}
+          {fill > 1 ? (
+            <text x="250" y="120" fill="#f4ecd6" fontSize="16" fontWeight="800" textAnchor="middle">
+              {Math.ceil(fill)} TRUCKLOADS
+            </text>
+          ) : null}
+        </g>
       </svg>
     </div>
   );
