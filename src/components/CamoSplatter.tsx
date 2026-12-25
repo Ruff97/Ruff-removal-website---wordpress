@@ -122,7 +122,15 @@ const BEADS = [
   { x: 245, y: 30, len: 90, size: 7, seed: 29, fill: BLACK },
 ];
 
-function Corner({ className }: { className: string }) {
+// Phone-only pieces that stretch left into the empty space beside "WE HAUL".
+const REACH_BRUSH = [
+  { x: 70, y: 214, len: 130, w: 11, seed: 71, fill: BLACK },
+  { x: 95, y: 236, len: 120, w: 9, seed: 73, fill: RUST },
+  { x: 120, y: 205, len: 90, w: 8, seed: 75, fill: BLACK },
+];
+const REACH_BEADS = [{ x: 150, y: 196, len: 120, size: 7, seed: 77, fill: BLACK }];
+
+function Corner({ className, reach = false }: { className: string; reach?: boolean }) {
   const sp = rng(101);
   const specks = Array.from({ length: 110 }, () => ({
     cx: 20 + sp() * 300,
@@ -155,6 +163,24 @@ function Corner({ className }: { className: string }) {
       {specks.map((s, i) => (
         <circle key={i} cx={f(s.cx)} cy={f(s.cy)} r={f(s.r)} fill={s.rust ? RUST : BLACK} />
       ))}
+      {reach && (
+        <g className="sm:hidden">
+          {REACH_BRUSH.map((b) => (
+            <path key={b.seed} d={brush(b.x, b.y, b.len, b.w, b.seed)} fill={b.fill} />
+          ))}
+          {REACH_BEADS.map((b) => {
+            const { dots, line } = beads(b.x, b.y, b.len, b.size, b.seed);
+            return (
+              <g key={b.seed} fill={b.fill} stroke={b.fill}>
+                <path d={line} strokeWidth={1.2} fill="none" />
+                {dots.map((d, i) => (
+                  <circle key={i} cx={f(d.cx)} cy={f(d.cy)} r={f(d.r)} stroke="none" />
+                ))}
+              </g>
+            );
+          })}
+        </g>
+      )}
     </svg>
   );
 }
@@ -162,7 +188,7 @@ function Corner({ className }: { className: string }) {
 export function CamoSplatter({ className = "" }: { className?: string }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      <Corner className="-right-16 -top-14 w-72 sm:-right-20 sm:-top-20 sm:w-[30rem] lg:-right-24 lg:-top-24 lg:w-[40rem]" />
+      <Corner reach className="-right-16 -top-14 w-72 [clip-path:polygon(0_0,100%_0,100%_100%,55%_100%,55%_83%,0_83%,0_58%,71%_58%,71%_36%,0_36%)] sm:[clip-path:none] sm:-right-20 sm:-top-20 sm:w-[30rem] lg:-right-24 lg:-top-24 lg:w-[40rem]" />
       <Corner className="-bottom-14 -left-16 w-60 rotate-180 sm:-bottom-16 sm:-left-20 sm:w-96 lg:w-[30rem]" />
     </div>
   );
