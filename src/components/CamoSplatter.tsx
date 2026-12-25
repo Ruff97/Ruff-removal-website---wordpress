@@ -42,6 +42,15 @@ function blotch(cx: number, cy: number, r: number, stretch: number, rand: () => 
 
 type Shape = { d: string; fill: string };
 
+// Keep the lower-left of each corner clear: that is where the headline and
+// badges sit on small screens. Pieces that would reach in there are dropped.
+function clearOfText(cx: number, cy: number) {
+  if (cx < 150) return false;
+  if (cx < 235 && cy > 120) return false;
+  if (cx < 290 && cy > 215) return false;
+  return true;
+}
+
 // One camo band: a run of overlapping blotches along a diagonal line.
 function band(x: number, y: number, length: number, width: number, seed: number): Shape[] {
   const rand = rng(seed);
@@ -54,7 +63,19 @@ function band(x: number, y: number, length: number, width: number, seed: number)
     const cy = y + DIR[1] * t * length + NORM[1] * off;
     const pick = rand();
     const fill = pick < 0.5 ? RUST : pick < 0.82 ? BLACK : BROWN;
-    shapes.push({ d: blotch(cx, cy, width * (0.35 + rand() * 0.3), 1.6 + rand(), rand), fill });
+    if (!clearOfText(cx, cy)) continue;
+    shapes.push({ d: blotch(cx, cy, width};
+s{  return Array.from({ length: count }, () => {
+    const cx = 60 + rand() * 320;
+    const cy = rand() * 300;
+    return }{  return Array.from({ length: count }, () => {
+    const cx = 60 + rand() * 320;
+    const cy = rand() * 300;
+    if (!clearOfText(cx, cy)) return null;
+    return };
+s{fill: rand() > 0.3 ? BLACK : RUST };
+  });}{fill: rand() > 0.3 ? BLACK : RUST };
+  }).filter((s): s is Shape => s !== null); * (0.35 + rand() * 0.3), 1.6 + rand(), rand), fill });
   }
   return shapes;
 }
@@ -70,10 +91,10 @@ function flecks(count: number, seed: number): Shape[] {
 }
 
 const BANDS = [
-  { x: 320, y: 120, len: 330, w: 46, seed: 7 },
-  { x: 255, y: 95, len: 230, w: 30, seed: 19 },
-  { x: 365, y: 210, len: 200, w: 34, seed: 31 },
-  { x: 205, y: 190, len: 140, w: 20, seed: 43 },
+  { x: 330, y: 115, len: 330, w: 62, seed: 7 },
+  { x: 270, y: 80, len: 240, w: 42, seed: 19 },
+  { x: 365, y: 205, len: 220, w: 46, seed: 31 },
+  { x: 230, y: 40, len: 150, w: 28, seed: 43 },
 ];
 
 function Corner({ className }: { className: string }) {
