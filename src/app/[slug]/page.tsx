@@ -14,7 +14,8 @@ import { ServiceAreaFinder } from "@/components/ServiceAreaFinder";
 import { ServiceCards } from "@/components/ServiceCards";
 import { TrustBar } from "@/components/TrustBar";
 import { getAllPages, getPageBySlug } from "@/lib/content";
-import { faqJsonLd } from "@/lib/schema";
+import { cityJsonLd, faqJsonLd } from "@/lib/schema";
+import { CityLinks } from "@/components/CityLinks";
 import {
   SITE,
   SPECIALTY_SERVICES,
@@ -131,6 +132,7 @@ export default async function SlugPage({ params }: Props) {
   return (
     <>
       {faqs.length ? <JsonLd data={faqJsonLd(faqs)} /> : null}
+      {page.kind === "city" && page.city ? <JsonLd data={cityJsonLd(page.city, page.path)} /> : null}
       <PageHero
         eyebrow={
           page.kind === "city"
@@ -391,6 +393,8 @@ export default async function SlugPage({ params }: Props) {
             blocks={page.blocks.filter((block) => block.type !== "faq")}
           />
         ) : null}
+
+        {page.kind === "city" && page.city ? <CityLinks slug={slug} city={page.city} /> : null}
 
         {page.photoCredit ? (
           <p className="mt-8 text-xs text-ink/50">{page.photoCredit}</p>

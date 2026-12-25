@@ -407,3 +407,33 @@ export const HOME_FAQS = [
     a: "Yes. Ruff Removal Co. is open 24 hours, 7 days a week. The owner answers the phone.",
   },
 ] as const;
+
+// Neighboring city pages to link from each city page (slugs from CITIES).
+export const NEARBY_CITIES: Record<string, string[]> = {
+  "bothell-junk-removal": ["kenmore-wa", "woodinville-wa", "mill-creek-wa", "lynnwood-wa", "kirkland-wa", "brier-wa"],
+  "lynnwood-wa": ["edmonds-wa", "mountlake-terrace-wa", "brier-wa", "mill-creek-wa", "bothell-junk-removal", "mukilteo-wa"],
+  "woodinville-wa": ["bothell-junk-removal", "kirkland-wa", "redmond-wa", "maltby-wa", "duvall-wa", "kenmore-wa"],
+  "mill-creek-wa": ["bothell-junk-removal", "everett-wa", "lynnwood-wa", "snohomish-wa", "maltby-wa", "mukilteo-wa"],
+  "redmond-wa": ["kirkland-wa", "bellevue-wa", "woodinville-wa", "duvall-wa", "bothell-junk-removal", "kenmore-wa"],
+  "bellevue-wa": ["kirkland-wa", "redmond-wa", "seattle-wa", "bothell-junk-removal", "kenmore-wa", "woodinville-wa"],
+  "everett-wa": ["mukilteo-wa", "mill-creek-wa", "marysville-wa", "lake-stevens-wa", "snohomish-wa", "lynnwood-wa"],
+  "kirkland-wa": ["bellevue-wa", "redmond-wa", "kenmore-wa", "bothell-junk-removal", "woodinville-wa", "lake-forest-park-wa"],
+  "kenmore-wa": ["bothell-junk-removal", "lake-forest-park-wa", "kirkland-wa", "shoreline-wa", "woodinville-wa", "brier-wa"],
+  "edmonds-wa": ["lynnwood-wa", "mountlake-terrace-wa", "shoreline-wa", "mukilteo-wa", "brier-wa", "lake-forest-park-wa"],
+  "mountlake-terrace-wa": ["lynnwood-wa", "edmonds-wa", "brier-wa", "shoreline-wa", "lake-forest-park-wa", "bothell-junk-removal"],
+  "mukilteo-wa": ["everett-wa", "edmonds-wa", "lynnwood-wa", "mill-creek-wa", "marysville-wa", "mountlake-terrace-wa"],
+  "snohomish-wa": ["lake-stevens-wa", "monroe-wa", "mill-creek-wa", "everett-wa", "maltby-wa", "granite-falls-wa"],
+  "lake-stevens-wa": ["snohomish-wa", "marysville-wa", "everett-wa", "granite-falls-wa", "arlington-wa", "monroe-wa"],
+  "seattle-wa": ["shoreline-wa", "lake-forest-park-wa", "bellevue-wa", "kenmore-wa", "kirkland-wa", "edmonds-wa"],
+  "marysville-wa": ["arlington-wa", "lake-stevens-wa", "everett-wa", "stanwood-wa", "mukilteo-wa", "granite-falls-wa"],
+  "arlington-wa": ["marysville-wa", "stanwood-wa", "granite-falls-wa", "lake-stevens-wa", "everett-wa", "snohomish-wa"],
+  "monroe-wa": ["snohomish-wa", "sultan-wa", "duvall-wa", "maltby-wa", "lake-stevens-wa", "woodinville-wa"],
+  "shoreline-wa": ["lake-forest-park-wa", "seattle-wa", "edmonds-wa", "mountlake-terrace-wa", "kenmore-wa", "brier-wa"],
+  "brier-wa": ["mountlake-terrace-wa", "lynnwood-wa", "bothell-junk-removal", "edmonds-wa", "kenmore-wa", "lake-forest-park-wa"],
+  "stanwood-wa": ["arlington-wa", "marysville-wa", "lake-stevens-wa", "everett-wa", "granite-falls-wa", "snohomish-wa"],
+  "lake-forest-park-wa": ["kenmore-wa", "shoreline-wa", "seattle-wa", "brier-wa", "mountlake-terrace-wa", "bothell-junk-removal"],
+  "duvall-wa": ["woodinville-wa", "redmond-wa", "monroe-wa", "maltby-wa", "snohomish-wa", "kirkland-wa"],
+  "sultan-wa": ["monroe-wa", "snohomish-wa", "granite-falls-wa", "lake-stevens-wa", "duvall-wa", "maltby-wa"],
+  "granite-falls-wa": ["lake-stevens-wa", "arlington-wa", "snohomish-wa", "marysville-wa", "sultan-wa", "everett-wa"],
+  "maltby-wa": ["woodinville-wa", "bothell-junk-removal", "mill-creek-wa", "snohomish-wa", "monroe-wa", "duvall-wa"],
+};
