@@ -162,8 +162,8 @@ function Corner({ className }: { className: string }) {
 export function CamoSplatter({ className = "" }: { className?: string }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      <Corner className="right-0 top-0 w-40 sm:w-60 lg:w-80" />
-      <Corner className="bottom-0 left-0 w-32 rotate-180 sm:w-48 lg:w-64" />
+      <Corner className="-right-16 -top-14 w-72 sm:-right-20 sm:-top-20 sm:w-[30rem] lg:-right-24 lg:-top-24 lg:w-[40rem]" />
+      <Corner className="-bottom-14 -left-16 w-60 rotate-180 sm:-bottom-16 sm:-left-20 sm:w-96 lg:w-[30rem]" />
     </div>
   );
 }
