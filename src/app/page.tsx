@@ -176,8 +176,11 @@ export default function HomePage() {
               cleaner than we found it.
             </p>
             <p className="mt-4 text-base leading-7 text-ink/85">
-              Donation and recycling pickups still cover labor, transportation,
-              fuel, and hauling time. We accept cash and credit cards via Square.
+              You deal with the owner from the first call to the last sweep. You
+              get your price before we start, we treat your home like our own, and
+              we stand behind every job. Paying is easy too: we accept just about
+              every form of payment, including cash and all major credit and debit
+              cards. Just ask if you need another option.
             </p>
             <Link href="/about-us/" className="mt-5 inline-block font-bold uppercase tracking-wide text-rust">
               Read our story
