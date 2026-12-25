@@ -93,23 +93,52 @@ export default function HomePage() {
         <ReviewCarousel />
       </section>
 
+      <MeetThePack />
+
       <section className="mx-auto max-w-6xl px-4 py-10">
         <h2 className="text-center font-display text-4xl text-charcoal">Junk gone in 3 easy steps</h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
-          <li className="rounded-3xl border-2 border-charcoal bg-cream p-6">
+          <li className="flex flex-col rounded-3xl border-2 border-charcoal bg-cream p-6">
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rust font-display text-2xl text-cream">1</span>
-            <h3 className="mt-4 font-display text-2xl text-charcoal">Call, text or book</h3>
-            <p className="mt-2 text-ink/80">Send us a photo of what needs to go, or use the estimator below.</p>
+            <h3 className="mt-4 font-display text-2xl text-charcoal">Reach the owner directly</h3>
+            <p className="mt-2 text-ink/80">
+              No call centers. Brent picks up the phone, day or night. Text a photo of the pile for the
+              fastest quote, or grab a time online.
+            </p>
+            <div className="mt-auto flex flex-col gap-2 pt-5">
+              <a href={`tel:${SITE.phoneTel}`} className="rounded-full bg-charcoal px-4 py-3 text-center text-sm font-bold text-sand">
+                Call {SITE.phoneDisplay}
+              </a>
+              <a href={`sms:${SITE.phoneTel}`} className="rounded-full border-2 border-charcoal px-4 py-3 text-center text-sm font-bold text-charcoal">
+                Text us a photo
+              </a>
+              <a href={SITE.bookingUrl} className="rounded-full border-2 border-charcoal px-4 py-3 text-center text-sm font-bold text-charcoal">
+                Book online
+              </a>
+            </div>
           </li>
-          <li className="rounded-3xl border-2 border-charcoal bg-cream p-6">
+          <li className="flex flex-col rounded-3xl border-2 border-charcoal bg-cream p-6">
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rust font-display text-2xl text-cream">2</span>
-            <h3 className="mt-4 font-display text-2xl text-charcoal">Get your price</h3>
-            <p className="mt-2 text-ink/80">You hear the price up front. Same-day or next-day pickup when there&apos;s a slot.</p>
+            <h3 className="mt-4 font-display text-2xl text-charcoal">Know your price first</h3>
+            <p className="mt-2 text-ink/80">
+              Tap your items into our truck estimator and see a ballpark in seconds. Single items start at
+              $125 and a full 12-ft truck is $825. You get the exact price on-site before we lift a thing.
+            </p>
+            <div className="mt-auto pt-5">
+              <a href="#estimate" className="btn-orange block rounded-full px-4 py-3 text-center text-sm font-bold uppercase tracking-wide">
+                Try the estimator
+              </a>
+            </div>
           </li>
-          <li className="rounded-3xl border-2 border-charcoal bg-cream p-6">
+          <li className="flex flex-col rounded-3xl border-2 border-charcoal bg-cream p-6">
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rust font-display text-2xl text-cream">3</span>
-            <h3 className="mt-4 font-display text-2xl text-charcoal">We haul it away</h3>
-            <p className="mt-2 text-ink/80">We do all the lifting and leave the space cleaner than we found it.</p>
+            <h3 className="mt-4 font-display text-2xl text-charcoal">We haul it, you relax</h3>
+            <p className="mt-2 text-ink/80">
+              Point to what goes. We do all the lifting from anywhere on the property, including stairs,
+              basements and backyards. Usable items get donated, the rest is recycled or disposed of
+              properly, and we sweep or blow the space clean before we leave.
+            </p>
+            <p className="mt-auto pt-5 text-sm font-bold text-charcoal">Same-day pickups when there&apos;s a slot.</p>
           </li>
         </ol>
       </section>
@@ -191,7 +220,6 @@ export default function HomePage() {
         </p>
       </section>
 
-      <MeetThePack />
 
       <section className="bg-charcoal text-cream">
         <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 md:grid-cols-[0.9fr_1.1fr]">

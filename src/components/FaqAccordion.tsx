@@ -5,7 +5,7 @@ import { useState } from "react";
 export function FaqAccordion({
   items,
 }: {
-  items: readonly { q: string; a: string }[];
+  items: readonly { q: string; a: string; link?: { href: string; label: string } }[];
 }) {
   const [open, setOpen] = useState(0);
 
@@ -29,6 +29,14 @@ export function FaqAccordion({
             {expanded ? (
               <p className="border-t-2 border-charcoal px-4 py-3 text-sm leading-6 text-ink/85">
                 {item.a}
+                {item.link ? (
+                  <>
+                    {" "}
+                    <a href={item.link.href} className="font-bold text-rust underline">
+                      {item.link.label} →
+                    </a>
+                  </>
+                ) : null}
               </p>
             ) : null}
           </div>

@@ -1059,12 +1059,56 @@
     "photoCredit": null,
     "faqs": [
       {
-        "q": "What types of junk do you remove?",
-        "a": "We remove almost anything non-hazardous, including furniture, appliances, mattresses, yard debris, construction debris, household clutter, office junk, hot tubs, sheds, and more. If you’re unsure whether we can take something, just ask!"
+        "q": "How much does junk removal cost in Bothell and Snohomish County?",
+        "a": "Pricing is based on how much of our 12 × 8 × 4 ft dump truck your junk fills. The minimum pickup is $125. A quarter load is $300, a half load is $500, a three-quarter load is $675 and a full load is $825. Loads in between are priced fairly on-site, and you always get your exact price before we start. Military and first responders get 10% off.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
       },
       {
-        "q": "How much does junk removal cost?",
-        "a": "Pricing depends on how much space your items take up in our dump truck, the type of material, weight, and how much labor is involved. We provide upfront pricing before any work begins so there are no surprises."
+        "q": "What does junk removal include?",
+        "a": "Everything after you point. We do all the lifting from anywhere on the property, including inside the house, garages, basements, stairs and backyards. We load the truck, donate usable items to local partners like Habitat for Humanity, Goodwill and Helping Hands, recycle what we can, dispose of the rest properly, and sweep or blow the area clean before we leave.",
+        "link": {
+          "href": "https://app.autopilotapp.io/booking/ruff-removal-co/c8c43568-4b32-44cd-aecf-082203716cd5",
+          "label": "Book your pickup online"
+        }
+      },
+      {
+        "q": "Do junk removal companies take appliances?",
+        "a": "We do, and we do not charge an appliance or Freon fee. Fridges, freezers, washers, dryers, stoves, dishwashers and water heaters are all priced by the space they take in the truck, just like everything else.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "Do you haul hot tubs and construction debris?",
+        "a": "Yes. Hot tub removal is $100 per seat, and we can cut it down and haul it away. Construction and remodel debris like drywall, lumber, flooring, concrete and dirt are welcome. Heavy material like concrete and dirt is priced by weight, so a quarter bed of it is priced as a half load.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "Why does donation or recycling pickup still cost money?",
+        "a": "Even when items get donated or recycled, it still takes labor, fuel, truck time and drop-off fees to get them there. Your price covers loading, sorting and driving to the right place, so good stuff gets a second life instead of going to the landfill.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "Do you offer same-day or 24/7 pickup?",
+        "a": "We are open 24 hours a day, 7 days a week, and the owner answers the phone. Same-day and next-day pickups are often available when there is a slot. Text us a photo for the fastest quote or book online.",
+        "link": {
+          "href": "https://app.autopilotapp.io/booking/ruff-removal-co/c8c43568-4b32-44cd-aecf-082203716cd5",
+          "label": "Book your pickup online"
+        }
+      },
+      {
+        "q": "What types of junk do you remove?",
+        "a": "We remove almost anything non-hazardous, including furniture, appliances, mattresses, yard debris, construction debris, household clutter, office junk, hot tubs, sheds, and more. If you’re unsure whether we can take something, just ask!"
       },
       {
         "q": "Why choose Ruff Removal Co.?",
@@ -1083,16 +1127,8 @@
         "a": "We serve King and Snohomish counties, including Seattle, Shoreline, Lynnwood, Bothell, Everett, Lake Stevens, Bellevue, Redmond, Kirkland, and more. If you don't see your city, call or text us, there's a good chance we can still help."
       },
       {
-        "q": "Can you remove appliances and furniture?",
-        "a": "Yes! We remove couches, dressers, beds, refrigerators, washers, dryers, dining tables, office furniture, and more. There is no extra charge for appliances."
-      },
-      {
         "q": "Do you recycle or donate items?",
         "a": "Whenever possible, we recycle and donate usable items to help reduce landfill waste and support the community. We can reduce our waste and it is free but takes more time to drive to all the donation centers so there is not a discount to donate your items."
-      },
-      {
-        "q": "How quickly can you pick up my junk?",
-        "a": "In many cases, we offer same-day or next-day service depending on availability. The best option is to give us a call and we can get you worked into the schedule."
       },
       {
         "q": "Are you licensed and insured?",
@@ -1598,7 +1634,6 @@
           "Helping Hands Thrift Store – Bothell"
         ]
       },
-
       {
         "type": "h3",
         "text": "Why Choose Our Eco-Friendly Services"

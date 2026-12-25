@@ -17,7 +17,7 @@ export type PageContent = {
   lede: string;
   blocks: ContentBlock[];
   photoCredit?: string | null;
-  faqs?: { q: string; a: string }[];
+  faqs?: { q: string; a: string; link?: { href: string; label: string } }[];
   city?: string;
   image?: string;
   imageAlt?: string;
