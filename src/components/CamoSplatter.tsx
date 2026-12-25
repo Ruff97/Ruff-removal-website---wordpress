@@ -64,18 +64,7 @@ function band(x: number, y: number, length: number, width: number, seed: number)
     const pick = rand();
     const fill = pick < 0.5 ? RUST : pick < 0.82 ? BLACK : BROWN;
     if (!clearOfText(cx, cy)) continue;
-    shapes.push({ d: blotch(cx, cy, width};
-s{  return Array.from({ length: count }, () => {
-    const cx = 60 + rand() * 320;
-    const cy = rand() * 300;
-    return }{  return Array.from({ length: count }, () => {
-    const cx = 60 + rand() * 320;
-    const cy = rand() * 300;
-    if (!clearOfText(cx, cy)) return null;
-    return };
-s{fill: rand() > 0.3 ? BLACK : RUST };
-  });}{fill: rand() > 0.3 ? BLACK : RUST };
-  }).filter((s): s is Shape => s !== null); * (0.35 + rand() * 0.3), 1.6 + rand(), rand), fill });
+    shapes.push({ d: blotch(cx, cy, width * (0.35 + rand() * 0.3), 1.6 + rand(), rand), fill });
   }
   return shapes;
 }
@@ -86,8 +75,9 @@ function flecks(count: number, seed: number): Shape[] {
   return Array.from({ length: count }, () => {
     const cx = 60 + rand() * 320;
     const cy = rand() * 300;
-    return { d: blotch(cx, cy, 1.5 + Math.pow(rand(), 2) * 7, 1 + rand() * 0.8, rand), fill: rand() > 0.3 ? BLACK : RUST };
-  });
+    const shape = { d: blotch(cx, cy, 1.5 + Math.pow(rand(), 2) * 7, 1 + rand() * 0.8, rand), fill: rand() > 0.3 ? BLACK : RUST };
+    return clearOfText(cx, cy) ? shape : null;
+  }).filter((s): s is Shape => s !== null);
 }
 
 const BANDS = [
