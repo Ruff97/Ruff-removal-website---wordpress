@@ -220,6 +220,13 @@ export function CamoSplatter({ className = "" }: { className?: string }) {
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
       <Corner reach className="-right-16 -top-14 w-80 sm:-right-20 sm:-top-16 sm:w-80 lg:-right-20 lg:-top-20 lg:w-[28rem] xl:-right-24 xl:-top-24 xl:w-[44rem]" />
       <Corner className="-bottom-14 -left-16 w-60 rotate-180 sm:-bottom-20 sm:-left-28 sm:w-56 lg:-bottom-24 lg:-left-40 lg:w-52 xl:-bottom-16 xl:-left-20 xl:w-[30rem] xl:[clip-path:polygon(0_0,100%_0,100%_100%,69%_100%,69%_39%,0_39%)]" />
+      {/* Wide screens: fill the whole left margin right up to where the text starts. */}
+      <div
+        className="absolute inset-y-0 left-0 hidden overflow-hidden xl:block"
+        style={{ width: "calc((100% - 72rem) / 2 + 0.5rem)" }}
+      >
+        <Corner className="-bottom-24 -left-24 w-[38rem] rotate-180" />
+      </div>
     </div>
   );
 }
