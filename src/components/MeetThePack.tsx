@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FlagBadge } from "@/components/FlagBadge";
 
 export function MeetThePack() {
   return (
@@ -16,7 +15,6 @@ export function MeetThePack() {
           />
         </div>
         <div>
-          <FlagBadge />
           <p className="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-sand">
             Meet the pack
           </p>
