@@ -1023,7 +1023,7 @@
           },
           {
             "q": "What forms of payment do you accept?",
-            "a": "We accept most forms of payment, including tap to pay, Venmo, Zelle, cash, and check, and we can also send you an invoice so you can pay with any card."
+            "a": "We accept most forms of payment, including credit and debit cards via Stripe, tap to pay, Venmo, Zelle, and check, and we can also send you an invoice so you can pay with any card."
           },
           {
             "q": "Do I need to be home for my pickup?",
@@ -1107,6 +1107,62 @@
         }
       },
       {
+        "q": "Where can I recycle an old TV near Bothell or Snohomish County?",
+        "a": "County transfer stations do not take TVs, computers or monitors. Washington's free E-Cycle program accepts them at participating drop-off sites. If you would rather not haul a heavy TV yourself, we pick it up from anywhere in the house and take it to an electronics recycler for you.",
+        "link": {
+          "href": "https://app.autopilotapp.io/booking/ruff-removal-co/c8c43568-4b32-44cd-aecf-082203716cd5",
+          "label": "Book your pickup online"
+        }
+      },
+      {
+        "q": "Where do I recycle old Christmas lights?",
+        "a": "String lights should not go in curbside recycling because the wires tangle the sorting machines. Some stores and scrap metal recyclers collect them, especially after the holidays. We also take holiday lights, artificial trees and decorations along with any other junk and send the metal to recycling.",
+        "link": {
+          "href": "https://app.autopilotapp.io/booking/ruff-removal-co/c8c43568-4b32-44cd-aecf-082203716cd5",
+          "label": "Book your pickup online"
+        }
+      },
+      {
+        "q": "How do I get rid of an old mattress in Snohomish County?",
+        "a": "Your garbage hauler may pick one up for an extra fee by special arrangement, or you can take it to a transfer station and pay the disposal fee. We pick up mattresses and box springs from any room, including upstairs, for a $50 fee per piece plus the space it takes in the truck.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "How do I dispose of old paint in Washington?",
+        "a": "Washington's PaintCare program offers free drop-off for leftover paint at participating stores, and Snohomish County's household hazardous waste station in Everett takes it too. Or we can take it with the rest of your junk for $3 per gallon, based on the container size.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "How do I get rid of propane tanks?",
+        "a": "Snohomish County's household hazardous waste station takes small propane tanks, BBQ size or smaller, with a limit per visit. We can also haul propane tanks, gas and oil for an extra charge, and we tell you the price up front.",
+        "link": {
+          "href": "https://app.autopilotapp.io/booking/ruff-removal-co/c8c43568-4b32-44cd-aecf-082203716cd5",
+          "label": "Book your pickup online"
+        }
+      },
+      {
+        "q": "Who picks up old furniture and couches near me?",
+        "a": "We do, usually same day or next day when there is a slot. One couch is our $125 minimum pickup. Good furniture goes to local donation partners like Habitat for Humanity ReStore and Helping Hands in Bothell instead of the landfill.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "What can I do with old appliances like a fridge or washer?",
+        "a": "Fridges and freezers contain refrigerant, so they need proper handling instead of the curb. We take appliances with no extra appliance or Freon fee, priced only by the space they take in the truck, and make sure they get recycled.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
         "q": "What types of junk do you remove?",
         "a": "We remove almost anything non-hazardous, including furniture, appliances, mattresses, yard debris, construction debris, household clutter, office junk, hot tubs, sheds, and more. If you’re unsure whether we can take something, just ask!"
       },
@@ -1168,7 +1224,7 @@
       },
       {
         "q": "What forms of payment do you accept?",
-        "a": "We accept most forms of payment, including tap to pay, Venmo, Zelle, cash, and check, and we can also send you an invoice so you can pay with any card."
+        "a": "We accept most forms of payment, including credit and debit cards via Stripe, tap to pay, Venmo, Zelle, and check, and we can also send you an invoice so you can pay with any card."
       },
       {
         "q": "Do I need to be home for my pickup?",

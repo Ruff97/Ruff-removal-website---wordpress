@@ -396,7 +396,7 @@ export const HOME_FAQS = [
   },
   {
     q: "What forms of payment do you accept?",
-    a: "We accept cash and credit cards via Square, plus other common payment options. We can also send an invoice.",
+    a: "We accept all major credit and debit cards via Stripe, plus tap to pay, Venmo and Zelle. We can also send an invoice.",
   },
   {
     q: "Do you offer a military or first responder discount?",

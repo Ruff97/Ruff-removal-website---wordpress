@@ -45,7 +45,7 @@ export function Footer() {
               </a>
             </li>
             <li>{SITE.hours}</li>
-            <li>Cash and cards via Square</li>
+            <li>Credit and debit cards via Stripe</li>
           </ul>
         </div>
         <div>

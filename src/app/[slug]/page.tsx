@@ -93,7 +93,7 @@ function PricingView() {
       </div>
       <p className="text-sm leading-6 text-ink/75">
         Donation and recycling pickups still cover labor, transportation, fuel,
-        and hauling time. We accept cash and credit cards via Square.
+        and hauling time. We accept all major credit and debit cards via Stripe.
       </p>
     </div>
   );
@@ -288,7 +288,7 @@ export default async function SlugPage({ params }: Props) {
                 </li>
                 <li>Hours: {SITE.hours}</li>
                 <li>Licensed & insured</li>
-                <li>Cash and credit cards via Square</li>
+                <li>Credit and debit cards via Stripe</li>
               </ul>
               <div className="mt-6">
                 <CtaButtons />
