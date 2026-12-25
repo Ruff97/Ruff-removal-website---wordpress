@@ -10,8 +10,8 @@
   --sienna: #9a4b22;
   --charcoal: #141413;
   --ink: #1e1d1a;
-  --orange: #e85d04;
-  --orange-hot: #f26419;
+  --orange: #8c431c;
+  --orange-hot: #a34f24;
 }
 
 @theme inline {
@@ -25,10 +25,10 @@
   --color-sienna: #9a4b22;
   --color-charcoal: #141413;
   --color-ink: #1e1d1a;
-  --color-orange: #e85d04;
-  --color-orange-hot: #f26419;
+  --color-orange: #8c431c;
+  --color-orange-hot: #a34f24;
   --color-pine: #141413;
-  --color-clay: #e85d04;
+  --color-clay: #8c431c;
   --color-clay-dark: #c44c03;
   --font-sans: var(--font-source-sans);
   --font-display: var(--font-oswald);
@@ -80,16 +80,16 @@ body {
 }
 
 .btn-orange {
-  background: #e85d04;
+  background: #8c431c;
   color: white;
 }
 
 .btn-orange:hover {
-  background: #f26419;
+  background: #a34f24;
 }
 
 input[type="range"] {
-  accent-color: #e85d04;
+  accent-color: #8c431c;
   height: 2rem;
 }
 
