@@ -27,12 +27,14 @@ export function PageHero({
   title,
   lede,
   image,
+  video,
   imageAlt,
 }: {
   eyebrow?: string;
   title: string;
   lede?: string;
   image?: string;
+  video?: string;
   imageAlt?: string;
 }) {
   return (
@@ -70,6 +72,18 @@ export function PageHero({
         </div>
         {image ? (
           <div className="overflow-hidden border-4 border-sand shadow-[8px_8px_0_#8c431c]">
+            {video ? (
+              <video
+                src={video}
+                poster={image}
+                autoPlay
+                muted
+                loop
+                playsInline
+                aria-label={imageAlt || title}
+                className="h-64 w-full object-cover object-[50%_58%] sm:h-80"
+              />
+            ) : (
             <Image
               src={image}
               alt={imageAlt || title}
@@ -86,6 +100,7 @@ export function PageHero({
               }`}
               priority
             />
+            )}
           </div>
         ) : null}
       </div>

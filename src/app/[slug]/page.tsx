@@ -153,6 +153,7 @@ export default async function SlugPage({ params }: Props) {
               ? "/images/team/ruff-truck-hero.webp"
               : "/images/team/ruff-truck-snow.webp")
         }
+        video={slug === "construction-debris-removal" ? "/videos/construction-timelapse.mp4" : undefined}
         imageAlt={page.imageAlt || page.h1}
       />
       <TrustBar />
