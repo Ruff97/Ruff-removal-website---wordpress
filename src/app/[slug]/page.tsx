@@ -360,6 +360,22 @@ export default async function SlugPage({ params }: Props) {
           </div>
         ) : null}
 
+        {slug === "construction-debris-removal" ? (
+          <figure className="mb-8 overflow-hidden border-2 border-charcoal bg-cream sm:float-right sm:mb-4 sm:ml-6 sm:w-64">
+            <Image
+              src="/images/gallery/construction-job.jpg"
+              alt="Ruff crew loading framing lumber and OSB from a new build into the truck"
+              width={1080}
+              height={1920}
+              sizes="(min-width: 640px) 16rem, 100vw"
+              className="h-auto w-full"
+            />
+            <figcaption className="px-3 py-2 text-xs text-ink/70">
+              New-build cleanup: framing scraps and OSB, loaded straight into the truck.
+            </figcaption>
+          </figure>
+        ) : null}
+
         {slug !== "services" &&
         slug !== "pricing" &&
         slug !== "junk-gallery" &&

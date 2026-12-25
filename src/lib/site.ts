@@ -474,6 +474,7 @@ export const GALLERY_ALBUMS = [
     title: "Construction Debris",
     href: "/construction-debris-removal/",
     images: [
+      { src: "/images/gallery/construction-job.jpg", alt: "Ruff crew loading framing lumber and OSB from a new build into the truck" },
       { src: "/images/services/construction.webp", alt: "Construction debris removal" },
     ],
   },
