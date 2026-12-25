@@ -102,7 +102,7 @@ export default function HomePage() {
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rust font-display text-2xl text-cream">1</span>
             <h3 className="mt-4 font-display text-2xl text-charcoal">Reach the owner directly</h3>
             <p className="mt-2 text-ink/80">
-              No call centers. Brent picks up the phone, day or night. Text a photo of the pile for the
+              No call centers. Brent picks up the phone, day or night, and when he&apos;s busy on a job our AI receptionist answers so you&apos;re never left hanging. Text a photo of the pile for the
               fastest quote, or grab a time online.
             </p>
             <div className="mt-auto flex flex-col gap-2 pt-5">

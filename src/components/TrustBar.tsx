@@ -2,11 +2,8 @@ const ITEMS = [
   "2026 Angi Super Service Award",
   "Veteran Owned & Family Operated",
   "Licensed & Insured · WA Lic. #606171254",
-  "Open 24/7",
   "Free Estimates",
   "10% Off Military & First Responders",
-  "No Job Too Small",
-  "We Leave It Cleaner",
 ];
 
 export function TrustBar() {
