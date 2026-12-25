@@ -176,6 +176,12 @@ export default function HomePage() {
               cleaner than we found it.
             </p>
             <p className="mt-4 text-base leading-7 text-ink/85">
+              Before Ruff Removal, we worked alongside a general contractor on
+              demolition and renovation jobs. That background is why we know how to
+              take down a shed, gut a room or haul remodel debris safely, and how to
+              protect floors, walls and doorways while we work in your home.
+            </p>
+            <p className="mt-4 text-base leading-7 text-ink/85">
               You deal with the owner from the first call to the last sweep. You
               get your price before we start, and we stand behind every job. Paying is easy too: we accept just about
               every form of payment, including cash and all major credit and debit
