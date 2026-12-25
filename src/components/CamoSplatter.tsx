@@ -223,7 +223,13 @@ export function CamoSplatter({ className = "" }: { className?: string }) {
       {/* Wide screens: fill the whole left margin right up to where the text starts. */}
       <div
         className="absolute inset-y-0 left-0 hidden overflow-hidden xl:block"
-        style={{ width: "calc((100% - 72rem) / 2 + 0.5rem)" }}
+        style={{
+          width: "calc((100% - 72rem) / 2 + 0.5rem)",
+          maskImage: `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H74L88 4L70 9L92 14L76 19L96 25L72 31L90 36L68 42L94 48L74 54L98 60L78 66L92 71L70 77L96 83L76 89L90 94L72 100H0Z' fill='black'/></svg>")`,
+          WebkitMaskImage: `url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H74L88 4L70 9L92 14L76 19L96 25L72 31L90 36L68 42L94 48L74 54L98 60L78 66L92 71L70 77L96 83L76 89L90 94L72 100H0Z' fill='black'/></svg>")`,
+          maskSize: "100% 100%",
+          WebkitMaskSize: "100% 100%",
+        }}
       >
         <Corner className="-bottom-24 -left-24 w-[38rem] rotate-180" />
       </div>
