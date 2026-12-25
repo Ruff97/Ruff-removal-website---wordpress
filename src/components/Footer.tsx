@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FlagBadge } from "@/components/FlagBadge";
 import { SplatterBand } from "@/components/SplatterBand";
+import { SocialLinks } from "@/components/SocialLinks";
 import { CITIES, NAV, SERVICES, SITE } from "@/lib/site";
 
 export function Footer() {
@@ -47,6 +48,7 @@ export function Footer() {
             <li>{SITE.hours}</li>
             <li>Credit and debit cards via Stripe</li>
           </ul>
+          <SocialLinks />
         </div>
         <div>
           <p className="text-sm font-bold uppercase tracking-wide text-sand">
