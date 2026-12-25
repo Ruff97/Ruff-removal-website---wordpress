@@ -1,11 +1,10 @@
-// Decorative paint splatter in the truck-wrap colors (black, rust and dark
-// brown on tan). Each splat is a smooth blob with spiky splash arms, a ring
-// of flung droplets and a few drips, so it reads like thrown paint rather
-// than flat shapes. Seeded, so server and browser draw the same picture.
+// Decorative paint splatter copied from the truck wrap: diagonal brush
+// streaks in rust and dark brown, with trails of black spatter dots running
+// along the same angle. Seeded, so server and browser draw the same picture.
 
 const BLACK = "#141413";
-const RUST = "#8c431c";
-const BROWN = "#5a3a22";
+const RUST = "#9a4a1f";
+const BROWN = "#5c2f17";
 
 function rng(seed: number) {
   let s = seed >>> 0;
@@ -16,92 +15,94 @@ function rng(seed: number) {
 }
 
 type Pt = [number, number];
+const f = (n: number) => n.toFixed(1);
 
-// Smooth closed path through points (midpoint quadratic curves: no corners).
 function smooth(points: Pt[]) {
   const n = points.length;
   const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
   const start = mid(points[n - 1], points[0]);
-  let d = `M${start[0].toFixed(1)} ${start[1].toFixed(1)}`;
+  let d = `M${f(start[0])} ${f(start[1])}`;
   for (let i = 0; i < n; i++) {
-    const p = points[i];
-    const m = mid(p, points[(i + 1) % n]);
-    d += ` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`;
+    const m = mid(points[i], points[(i + 1) % n]);
+    d += ` Q${f(points[i][0])} ${f(points[i][1])} ${f(m[0])} ${f(m[1])}`;
   }
   return `${d}Z`;
 }
 
-type Splat = { x: number; y: number; r: number; fill: string; seed: number; drips?: number };
-type Shape = { kind: "path"; d: string } | { kind: "dot"; cx: number; cy: number; r: number };
+// Direction of every stroke: down-left to up-right, like the wrap.
+const ANGLE = (-58 * Math.PI) / 180;
+const DIR: Pt = [Math.cos(ANGLE), Math.sin(ANGLE)];
+const NORM: Pt = [-DIR[1], DIR[0]];
 
-function splatShapes({ x, y, r, seed, drips = 0 }: Splat): Shape[] {
+// A dry-brush streak: long, tapered at both ends, ragged along its edges.
+function streak(cx: number, cy: number, length: number, width: number, seed: number) {
   const rand = rng(seed);
-  const shapes: Shape[] = [];
-
-  // Body with splash arms: alternate short and long radii around the circle.
-  const arms = 14 + Math.floor(rand() * 8);
-  const pts: Pt[] = [];
-  for (let i = 0; i < arms * 2; i++) {
-    const a = (i / (arms * 2)) * Math.PI * 2 + rand() * 0.15;
-    const spike = i % 2 === 1 && rand() > 0.35;
-    const len = spike ? r * (1.15 + rand() * 0.75) : r * (0.7 + rand() * 0.25);
-    pts.push([x + Math.cos(a) * len, y + Math.sin(a) * len]);
+  const steps = 18;
+  const top: Pt[] = [];
+  const bottom: Pt[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps - 0.5;
+    const taper = Math.pow(Math.sin(Math.PI * (t + 0.5)), 0.6);
+    const along: Pt = [cx + DIR[0] * t * length, cy + DIR[1] * t * length];
+    const w1 = (width / 2) * taper * (0.6 + rand() * 0.6);
+    const w2 = (width / 2) * taper * (0.6 + rand() * 0.6);
+    top.push([along[0] + NORM[0] * w1, along[1] + NORM[1] * w1]);
+    bottom.unshift([along[0] - NORM[0] * w2, along[1] - NORM[1] * w2]);
   }
-  shapes.push({ kind: "path", d: smooth(pts) });
-
-  // Flung droplets beyond the arms.
-  const drops = 10 + Math.floor(rand() * 10);
-  for (let i = 0; i < drops; i++) {
-    const a = rand() * Math.PI * 2;
-    const dist = r * (1.5 + rand() * 1.4);
-    shapes.push({
-      kind: "dot",
-      cx: x + Math.cos(a) * dist,
-      cy: y + Math.sin(a) * dist,
-      r: Math.max(1.5, r * (0.03 + rand() * 0.1)),
-    });
-  }
-
-  // Drips running down from the body, each ending in a round bead.
-  for (let i = 0; i < drips; i++) {
-    const dx = x + (rand() - 0.5) * r * 1.2;
-    const w = r * (0.08 + rand() * 0.07);
-    const len = r * (0.8 + rand() * 1.4);
-    const top = y + r * 0.4;
-    const f = (n: number) => n.toFixed(1);
-    shapes.push({
-      kind: "path",
-      d: `M${f(dx - w)} ${f(top)} L${f(dx - w * 0.6)} ${f(top + len)} A${f(w * 0.6)} ${f(w * 0.6)} 0 0 0 ${f(dx + w * 0.6)} ${f(top + len)} L${f(dx + w)} ${f(top)}Z`,
-    });
-    shapes.push({ kind: "dot", cx: dx, cy: top + len + w * 0.3, r: w * 1.1 });
-  }
-  return shapes;
+  return smooth([...top, ...bottom]);
 }
 
-const CORNER: Splat[] = [
-  { x: 310, y: 20, r: 85, fill: BLACK, seed: 3, drips: 2 },
-  { x: 190, y: 80, r: 48, fill: RUST, seed: 11, drips: 1 },
-  { x: 335, y: 175, r: 55, fill: BROWN, seed: 23, drips: 2 },
-  { x: 95, y: 25, r: 26, fill: BLACK, seed: 41 },
-  { x: 235, y: 205, r: 20, fill: BLACK, seed: 57, drips: 1 },
-  { x: 120, y: 150, r: 14, fill: RUST, seed: 73 },
-  { x: 40, y: 95, r: 9, fill: BROWN, seed: 89 },
+type Dot = { cx: number; cy: number; r: number };
+
+// A trail of black dots along the stroke angle, big at one end, fading to specks.
+function dotTrail(cx: number, cy: number, length: number, size: number, seed: number): Dot[] {
+  const rand = rng(seed);
+  const dots: Dot[] = [];
+  const count = 9 + Math.floor(rand() * 7);
+  for (let i = 0; i < count; i++) {
+    const t = i / count - 0.5;
+    const off = (rand() - 0.5) * size * 3;
+    const r = Math.max(1.2, size * (1 - (i / count) * 0.8) * (0.5 + rand() * 0.7));
+    dots.push({
+      cx: cx + DIR[0] * t * length + NORM[0] * off,
+      cy: cy + DIR[1] * t * length + NORM[1] * off,
+      r,
+    });
+  }
+  return dots;
+}
+
+const STREAKS = [
+  { x: 300, y: 120, len: 330, w: 46, fill: RUST, seed: 5 },
+  { x: 345, y: 170, len: 260, w: 34, fill: BROWN, seed: 9 },
+  { x: 250, y: 95, len: 210, w: 22, fill: BROWN, seed: 14 },
+  { x: 215, y: 190, len: 150, w: 16, fill: RUST, seed: 21 },
+  { x: 365, y: 60, len: 160, w: 20, fill: RUST, seed: 30 },
+];
+
+const TRAILS = [
+  { x: 270, y: 110, len: 300, size: 9, seed: 2 },
+  { x: 320, y: 150, len: 260, size: 7, seed: 7 },
+  { x: 215, y: 125, len: 220, size: 6, seed: 12 },
+  { x: 355, y: 95, len: 200, size: 8, seed: 18 },
+  { x: 180, y: 200, len: 150, size: 4, seed: 25 },
 ];
 
 function Corner({ className }: { className: string }) {
+  const specks = rng(99);
   return (
     <svg viewBox="0 0 380 300" className={`pointer-events-none absolute ${className}`} aria-hidden="true">
-      {CORNER.map((splat, gi) => (
-        <g key={gi} fill={splat.fill}>
-          {splatShapes(splat).map((s, si) =>
-            s.kind === "path" ? (
-              <path key={si} d={s.d} />
-            ) : (
-              <circle key={si} cx={s.cx.toFixed(1)} cy={s.cy.toFixed(1)} r={s.r.toFixed(1)} />
-            ),
-          )}
-        </g>
+      {STREAKS.map((s) => (
+        <path key={s.seed} d={streak(s.x, s.y, s.len, s.w, s.seed)} fill={s.fill} />
       ))}
+      <g fill={BLACK}>
+        {TRAILS.flatMap((t) => dotTrail(t.x, t.y, t.len, t.size, t.seed)).map((d, i) => (
+          <circle key={i} cx={f(d.cx)} cy={f(d.cy)} r={f(d.r)} />
+        ))}
+        {Array.from({ length: 40 }, (_, i) => (
+          <circle key={`s${i}`} cx={f(150 + specks() * 230)} cy={f(specks() * 300)} r={f(0.8 + specks() * 1.8)} />
+        ))}
+      </g>
     </svg>
   );
 }
@@ -109,8 +110,8 @@ function Corner({ className }: { className: string }) {
 export function CamoSplatter({ className = "" }: { className?: string }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      <Corner className="-right-4 -top-4 w-56 sm:w-96 lg:w-[32rem]" />
-      <Corner className="-bottom-6 -left-6 w-48 rotate-180 sm:w-72 lg:w-[26rem]" />
+      <Corner className="-right-6 -top-6 w-60 sm:w-[26rem] lg:w-[34rem]" />
+      <Corner className="-bottom-8 -left-8 w-52 rotate-180 sm:w-80 lg:w-[28rem]" />
     </div>
   );
 }
