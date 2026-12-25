@@ -177,8 +177,7 @@ export default function HomePage() {
             </p>
             <p className="mt-4 text-base leading-7 text-ink/85">
               You deal with the owner from the first call to the last sweep. You
-              get your price before we start, we treat your home like our own, and
-              we stand behind every job. Paying is easy too: we accept just about
+              get your price before we start, and we stand behind every job. Paying is easy too: we accept just about
               every form of payment, including cash and all major credit and debit
               cards. Just ask if you need another option.
             </p>
@@ -252,7 +251,7 @@ export default function HomePage() {
               <p className="mt-2 leading-7 text-cream/90">
                 You get your price before we lift a thing, with no surprise fees at the end.
                 We show up when we say we will, and if anything changes, we call ahead. We
-                treat your home like a neighbor&apos;s, and when the truck is loaded we sweep up
+                treat your home like our own, and when the truck is loaded we sweep up
                 or run the leaf blower so the space is cleaner than we found it.
               </p>
             </div>
