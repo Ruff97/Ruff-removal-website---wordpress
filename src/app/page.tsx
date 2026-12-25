@@ -138,7 +138,7 @@ export default function HomePage() {
               basements and backyards. Usable items get donated, the rest is recycled or disposed of
               properly, and we sweep or blow the space clean before we leave.
             </p>
-            <p className="mt-auto pt-5 text-sm font-bold text-charcoal">Same-day pickups when there&apos;s a slot.</p>
+            <p className="mt-auto pt-5 text-sm font-bold text-charcoal">Same-day pickups available!</p>
           </li>
         </ol>
       </section>
