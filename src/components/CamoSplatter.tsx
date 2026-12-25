@@ -72,28 +72,43 @@ function beads(x: number, y: number, length: number, size: number, seed: number)
   return { dots, line };
 }
 
-// Rust corner mass with a ragged diagonal edge (lives in the top-right corner).
-function mass(seed: number) {
+// Camo patches: separate lumpy blobs in rust and brown, tucked in the corner.
+function camoPatch(cx: number, cy: number, r: number, seed: number) {
   const rand = rng(seed);
-  const pts: Pt[] = [[380, 0], [380, 300], [330, 300]];
-  for (let i = 0; i <= 16; i++) {
-    const t = i / 16;
-    const x = 330 - t * 190 + (rand() - 0.5) * 30;
-    const y = 300 - t * 300 + (rand() - 0.5) * 18;
-    pts.push([x, y]);
-    if (rand() > 0.6) pts.push([x - 25 - rand() * 35, y - 4 + rand() * 8]);
+  const pts: Pt[] = [];
+  const n = 9;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const len = r * (0.55 + rand() * 0.6);
+    // stretch along the stroke direction so patches lean like the stripes
+    const sx = Math.cos(a) * len * 1.5;
+    const sy = Math.sin(a) * len * 0.75;
+    pts.push([cx + sx * DIR[0] - sy * DIR[1], cy + sx * DIR[1] + sy * DIR[0]]);
   }
-  pts.push([150, 0]);
   return smooth(pts);
 }
 
+const BROWN = "#5c2f17";
+const CAMO = [
+  { x: 350, y: 40, r: 38, fill: RUST, seed: 61 },
+  { x: 300, y: 110, r: 30, fill: BROWN, seed: 62 },
+  { x: 360, y: 150, r: 34, fill: RUST, seed: 63 },
+  { x: 255, y: 50, r: 22, fill: BROWN, seed: 64 },
+  { x: 320, y: 220, r: 26, fill: BROWN, seed: 65 },
+  { x: 230, y: 160, r: 18, fill: RUST, seed: 66 },
+];
+
 const BLACK_BRUSH = [
+  { x: 280, y: 60, len: 170, w: 12, seed: 41 },
+  { x: 345, y: 250, len: 140, w: 14, seed: 43 },
   { x: 330, y: 200, len: 230, w: 26, seed: 4 },
   { x: 300, y: 110, len: 200, w: 18, seed: 8 },
   { x: 355, y: 60, len: 150, w: 14, seed: 15 },
   { x: 250, y: 230, len: 160, w: 12, seed: 19 },
 ];
 const RUST_BRUSH = [
+  { x: 300, y: 180, len: 200, w: 18, seed: 45 },
+  { x: 340, y: 100, len: 170, w: 14, seed: 47 },
   { x: 200, y: 160, len: 170, w: 16, seed: 27 },
   { x: 175, y: 70, len: 120, w: 10, seed: 33 },
 ];
@@ -117,7 +132,9 @@ function Corner({ className }: { className: string }) {
   }));
   return (
     <svg viewBox="0 0 380 300" className={`pointer-events-none absolute ${className}`} aria-hidden="true">
-      <path d={mass(55)} fill={RUST} />
+      {CAMO.map((c) => (
+        <path key={c.seed} d={camoPatch(c.x, c.y, c.r, c.seed)} fill={c.fill} />
+      ))}
       {RUST_BRUSH.map((b) => (
         <path key={b.seed} d={brush(b.x, b.y, b.len, b.w, b.seed)} fill={RUST} />
       ))}
@@ -145,8 +162,8 @@ function Corner({ className }: { className: string }) {
 export function CamoSplatter({ className = "" }: { className?: string }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      <Corner className="right-0 top-0 w-64 sm:w-[28rem] lg:w-[36rem]" />
-      <Corner className="bottom-0 left-0 w-52 rotate-180 sm:w-80 lg:w-[28rem]" />
+      <Corner className="right-0 top-0 w-40 sm:w-60 lg:w-80" />
+      <Corner className="bottom-0 left-0 w-32 rotate-180 sm:w-48 lg:w-64" />
     </div>
   );
 }
