@@ -80,7 +80,7 @@ export default function HomePage() {
             </div>
             <div className="absolute -bottom-5 -left-4 rounded-2xl bg-charcoal px-4 py-3 text-sand shadow-lg">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-khaki">Same-day pickups</p>
-              <p className="font-display text-xl">when there&apos;s a slot</p>
+              <p className="font-display text-xl">Reclaim your space!</p>
             </div>
           </div>
         </div>
