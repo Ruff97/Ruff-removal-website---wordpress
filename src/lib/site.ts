@@ -43,7 +43,8 @@ export const SERVICES = [
     slug: "demolition-hauling",
     title: "Demolition & Hauling",
     href: "/demolition-hauling/",
-    image: "/images/services/demolition.webp",
+    image: "/videos/demolition-timelapse-poster.jpg",
+    video: "/videos/demolition-timelapse.mp4",
     alt: "Shed demolition and debris hauling",
     summary:
       "Light demolition services for sheds, decks, fences, and more, plus full debris removal. We handle the teardown and clean up so you don’t have to hire multiple contractors.",

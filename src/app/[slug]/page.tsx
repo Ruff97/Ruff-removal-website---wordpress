@@ -145,7 +145,11 @@ export default async function SlugPage({ params }: Props) {
         title={page.h1}
         lede={page.lede || page.seoDescription}
         image={
-          (slug === "construction-debris-removal" ? "/images/gallery/construction-job.jpg" : null) ||
+          (slug === "construction-debris-removal"
+            ? "/images/gallery/construction-job.jpg"
+            : slug === "demolition-hauling"
+              ? "/videos/demolition-timelapse-poster.jpg"
+              : null) ||
           page.image ||
           (page.kind === "city"
             ? `/images/cities/${page.slug.replace("-wa", "").replace("-junk-removal", "")}.webp`
@@ -153,7 +157,13 @@ export default async function SlugPage({ params }: Props) {
               ? "/images/team/ruff-truck-hero.webp"
               : "/images/team/ruff-truck-snow.webp")
         }
-        video={slug === "construction-debris-removal" ? "/videos/construction-timelapse.mp4" : undefined}
+        video={
+          slug === "construction-debris-removal"
+            ? "/videos/construction-timelapse.mp4"
+            : slug === "demolition-hauling"
+              ? "/videos/demolition-timelapse.mp4"
+              : undefined
+        }
         imageAlt={page.imageAlt || page.h1}
       />
       <TrustBar />
