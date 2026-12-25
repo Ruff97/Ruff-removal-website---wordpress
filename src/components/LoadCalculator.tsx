@@ -11,13 +11,13 @@ import {
   type EstimatorItem,
 } from "@/lib/site";
 
-const STAIRS_FEE = { min: 40, max: 75 };
+const STAIRS_PER_FLIGHT = 20; // per item, per flight of stairs
 
 function money(value: number) {
   return `$${Math.round(value)}`;
 }
 
-type Line = { key: number; itemId: string; optionId?: string; count: number; stairs: boolean };
+type Line = { key: number; itemId: string; optionId?: string; count: number; stairs: number }; // flights of stairs
 
 function itemFor(id: string) {
   return ESTIMATOR_ITEMS.find((item) => item.id === id) as EstimatorItem;
@@ -77,10 +77,10 @@ export function LoadCalculator() {
       fill += (line.count * size.cuft) / TRUCK_CUBIC_FEET;
       fees += line.count * size.fee;
     }
-    const stairs = lines.some((line) => line.stairs);
+    const stairs = lines.reduce((sum, line) => sum + line.count * line.stairs * STAIRS_PER_FLIGHT, 0);
     const chosen = ADDONS.filter((addon) => addons.includes(addon.id));
-    const extraMin = (stairs ? STAIRS_FEE.min : 0) + chosen.reduce((sum, a) => sum + a.min, 0);
-    const extraMax = (stairs ? STAIRS_FEE.max : 0) + chosen.reduce((sum, a) => sum + a.max, 0);
+    const extraMin = stairs + chosen.reduce((sum, a) => sum + a.min, 0);
+    const extraMax = stairs + chosen.reduce((sum, a) => sum + a.max, 0);
     const base = priceForFill(fill);
     const factor = veteran ? 0.9 : 1;
     return {
@@ -100,7 +100,7 @@ export function LoadCalculator() {
       update(existing.key, { count: existing.count + 1 });
       return;
     }
-    setLines([...lines, { key: nextKey, itemId: item.id, optionId: item.options?.[0].id, count: 1, stairs: false }]);
+    setLines([...lines, { key: nextKey, itemId: item.id, optionId: item.options?.[0].id, count: 1, stairs: 0 }]);
     setNextKey(nextKey + 1);
   }
 
@@ -223,12 +223,19 @@ export function LoadCalculator() {
                       ) : null}
                       {item.askStairs ? (
                         <label className="mt-2 flex items-center gap-2 text-xs font-semibold text-ink/80">
-                          <input
-                            type="checkbox"
-                            checked={line.stairs}
-                            onChange={(event) => update(line.key, { stairs: event.target.checked })}
-                          />
-                          Stairs involved getting it out?
+                          Flights of stairs to get it out
+                          <select
+                            value={line.stairs}
+                            onChange={(event) => update(line.key, { stairs: Number(event.target.value) })}
+                            className="border-2 border-charcoal bg-paper px-2 py-1 text-xs"
+                          >
+                            {[0, 1, 2, 3, 4].map((n) => (
+                              <option key={n} value={n}>
+                                {n === 0 ? "None" : n}
+                              </option>
+                            ))}
+                          </select>
+                          <span className="text-ink/60">+$20 per flight</span>
                         </label>
                       ) : null}
                     </li>
@@ -277,7 +284,7 @@ export function LoadCalculator() {
           ) : (
             <p className="mt-1 text-sm text-ink/75">
               {estimate.fees > 0 ? `Includes ${money(estimate.fees)} in item fees. ` : ""}
-              {estimate.stairs ? `Stairs add ${money(STAIRS_FEE.min)}–${money(STAIRS_FEE.max)}.` : ""}
+              {estimate.stairs > 0 ? `Includes ${money(estimate.stairs)} for stairs ($20 per flight).` : ""}
             </p>
           )}
           {veteran ? (
