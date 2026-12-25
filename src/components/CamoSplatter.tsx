@@ -218,8 +218,8 @@ function Corner({ className, reach = false }: { className: string; reach?: boole
 export function CamoSplatter({ className = "" }: { className?: string }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      <Corner reach className="-right-16 -top-14 w-80 sm:-right-20 sm:-top-20 sm:w-[34rem] lg:-right-24 lg:-top-24 lg:w-[44rem]" />
-      <Corner className="-bottom-14 -left-16 w-60 rotate-180 sm:-bottom-20 sm:-left-28 sm:w-56 lg:-left-32 lg:w-64 xl:-bottom-16 xl:-left-20 xl:w-[30rem] xl:[clip-path:polygon(0_0,100%_0,100%_100%,69%_100%,69%_39%,0_39%)]" />
+      <Corner reach className="-right-16 -top-14 w-80 sm:-right-20 sm:-top-16 sm:w-80 lg:-right-20 lg:-top-20 lg:w-[28rem] xl:-right-24 xl:-top-24 xl:w-[44rem]" />
+      <Corner className="-bottom-14 -left-16 w-60 rotate-180 sm:-bottom-20 sm:-left-28 sm:w-56 lg:-bottom-24 lg:-left-40 lg:w-52 xl:-bottom-16 xl:-left-20 xl:w-[30rem] xl:[clip-path:polygon(0_0,100%_0,100%_100%,69%_100%,69%_39%,0_39%)]" />
     </div>
   );
 }
