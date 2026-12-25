@@ -26,14 +26,14 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
       {blocks.map((block, index) => {
         if (block.type === "h2") {
           return (
-            <h2 key={index} className="pt-4 font-display text-3xl text-charcoal sm:text-4xl">
+            <h2 key={index} id={anchor(block.text)} className="scroll-mt-28 pt-4 font-display text-3xl text-charcoal sm:text-4xl">
               {block.text}
             </h2>
           );
         }
         if (block.type === "h3") {
           return (
-            <h3 key={index} className="pt-2 font-display text-2xl text-charcoal sm:text-3xl">
+            <h3 key={index} id={anchor(block.text)} className="scroll-mt-28 pt-2 font-display text-2xl text-charcoal sm:text-3xl">
               {block.text}
             </h3>
           );
@@ -87,4 +87,9 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
       })}
     </div>
   );
+}
+
+// Heading text to a link anchor, e.g. "Our Story" -> "our-story".
+function anchor(text: string) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }

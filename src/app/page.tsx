@@ -187,7 +187,7 @@ export default function HomePage() {
               every form of payment, including all major credit and debit
               cards. Just ask if you need another option.
             </p>
-            <Link href="/about-us/" className="mt-5 inline-block font-bold uppercase tracking-wide text-rust">
+            <Link href="/about-us/#our-story" className="mt-5 inline-block font-bold uppercase tracking-wide text-rust">
               Read our story
             </Link>
           </div>

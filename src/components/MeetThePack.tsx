@@ -31,7 +31,7 @@ export function MeetThePack() {
             load, and leave the property cleaner than we found it.
           </p>
           <Link
-            href="/about-us/"
+            href="/about-us/#our-story"
             className="mt-6 inline-block border-2 border-sand px-4 py-2 text-sm font-bold uppercase tracking-wide text-sand hover:bg-white/10"
           >
             Read our story
