@@ -1,5 +1,6 @@
 import type { ContentBlock } from "@/lib/content";
-import { SITE } from "@/lib/site";
+import Link from "next/link";
+import { CITIES, SITE } from "@/lib/site";
 
 function linkPhone(text: string) {
   const parts = text.split(SITE.phoneDisplay);
@@ -55,14 +56,27 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
         if (block.type === "ul") {
           return (
             <ul key={index} className="grid gap-2 sm:grid-cols-2">
-              {block.items.map((item) => (
-                <li
-                  key={item}
-                  className="border-2 border-charcoal bg-cream px-4 py-3 text-sm leading-6 text-ink/85"
-                >
-                  {item}
-                </li>
-              ))}
+              {block.items.map((item) => {
+                // A city name in a list links to that city's page.
+                const city = CITIES.find((c) => c.name === item);
+                return city ? (
+                  <li key={item}>
+                    <Link
+                      href={city.href}
+                      className="block border-2 border-charcoal bg-cream px-4 py-3 text-sm font-bold leading-6 text-rust hover:bg-sand"
+                    >
+                      {item} junk removal →
+                    </Link>
+                  </li>
+                ) : (
+                  <li
+                    key={item}
+                    className="border-2 border-charcoal bg-cream px-4 py-3 text-sm leading-6 text-ink/85"
+                  >
+                    {item}
+                  </li>
+                );
+              })}
             </ul>
           );
         }
