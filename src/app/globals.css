@@ -52,10 +52,6 @@ body {
 
 .splatter-band {
   background-color: #d8c892;
-  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='560' height='48' viewBox='0 0 560 48'><path d='M70 50 C95 34 128 16 168 -2 L184 -2 C150 18 112 36 86 50Z' fill='%238c431c'/><path d='M104 50 C126 36 150 22 178 6 L183 8 C158 24 132 38 110 50Z' fill='%23141413'/><path d='M330 50 C352 36 380 20 414 -2 L436 -2 C404 20 370 38 346 50Z' fill='%235c2f17'/><path d='M362 50 C384 36 408 22 436 8 L441 11 C416 26 390 40 368 50Z' fill='%238c431c'/><g fill='%23141413'><circle cx='150' cy='38' r='3'/><circle cx='160' cy='32' r='1.8'/><circle cx='168' cy='27' r='1.1'/><circle cx='300' cy='14' r='2.2'/><circle cx='452' cy='34' r='2.6'/><circle cx='461' cy='28' r='1.5'/><circle cx='40' cy='20' r='1.6'/></g></svg>");
-  background-size: auto 100%;
-  background-repeat: repeat-x;
-  background-position: left center;
 }
 
 .camo-panel {
