@@ -212,7 +212,7 @@ export default function HomePage() {
             </p>
             <ul className="mt-6 grid gap-2 text-sm font-bold uppercase tracking-wide text-sand sm:grid-cols-2">
               <li>★ 5.0 from 193 Google reviews</li>
-              <li>★ Licensed &amp; insured</li>
+              <li>★ Licensed &amp; insured · WA Lic. #606171254</li>
               <li>★ Veteran owned &amp; family run</li>
               <li>★ Upfront pricing, no surprises</li>
             </ul>
