@@ -77,7 +77,12 @@ export function PageHero({
               height={800}
               className={`h-64 w-full object-cover sm:h-80 ${
                 // The snow photo is tall with the truck low in the frame: aim at the truck.
-                image.includes("ruff-truck-snow") ? "object-[50%_74%]" : ""
+                image.includes("ruff-truck-snow")
+                  ? "object-[50%_74%]"
+                  : // Tall job photo: frame the truck and crew in a wide crop.
+                    image.includes("construction-job")
+                    ? "object-[50%_58%]"
+                    : ""
               }`}
               priority
             />

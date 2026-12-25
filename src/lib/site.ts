@@ -52,7 +52,7 @@ export const SERVICES = [
     slug: "construction-debris-removal",
     title: "Construction Debris Removal",
     href: "/construction-debris-removal/",
-    image: "/images/services/construction.webp",
+    image: "/images/gallery/construction-job.jpg",
     alt: "Construction debris removal",
     summary:
       "Fast and reliable removal of construction and renovation waste. We haul away drywall, wood, flooring, and other materials to keep your job site clean and on schedule.",
