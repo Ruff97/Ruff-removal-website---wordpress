@@ -153,47 +153,6 @@ export default function HomePage() {
         <ItemChecker />
       </section>
 
-      <section className="bg-cream">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 lg:grid-cols-2">
-          <Image
-            src="/images/team/owners-truck.webp"
-            alt="Brent and Elyssa of Ruff Removal Co. standing in the dump truck bed"
-            width={900}
-            height={600}
-            className="h-80 w-full border-4 border-charcoal object-cover"
-          />
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-rust">
-              About Ruff Removal Co.
-            </p>
-            <h2 className="mt-3 font-display text-4xl text-charcoal">
-              Your local junk removal crew
-            </h2>
-            <p className="mt-4 text-base leading-7 text-ink/85">
-              Ruff Removal Co. is a veteran-owned, family-owned, and locally
-              operated junk removal company serving Bothell and the greater
-              Pacific Northwest. We haul the ruff stuff, then leave the property
-              cleaner than we found it.
-            </p>
-            <p className="mt-4 text-base leading-7 text-ink/85">
-              Before Ruff Removal, we worked alongside a general contractor on
-              demolition and renovation jobs. That background is why we know how to
-              take down a shed, gut a room or haul remodel debris safely, and how to
-              protect floors, walls and doorways while we work in your home.
-            </p>
-            <p className="mt-4 text-base leading-7 text-ink/85">
-              You deal with the owner from the first call to the last sweep. You
-              get your price before we start, and we stand behind every job. Paying is easy too: we accept just about
-              every form of payment, including all major credit and debit
-              cards. Just ask if you need another option.
-            </p>
-            <Link href="/about-us/#our-story" className="mt-5 inline-block font-bold uppercase tracking-wide text-rust">
-              Read our story
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="bg-charcoal text-cream">
         <div className="mx-auto max-w-4xl px-4 py-12 text-center">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand">The Ruff Promise</p>

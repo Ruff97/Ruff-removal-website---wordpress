@@ -22,13 +22,22 @@ export function MeetThePack() {
             Veteran owned. Family operated. Bothell rooted.
           </h2>
           <p className="mt-4 text-base leading-7 text-cream/90">
-            Ruff Removal Co. is run by U.S. Air Force veteran Brent Rodgers and
-            his wife Elyssa. The name is a nod to their black Lab Rocky and their
-            Vizsla Tunder, and to the ruff jobs most people would rather not touch.
+            Ruff Removal Co. is a veteran-owned, family-owned, and locally
+            operated junk removal company serving Bothell and the greater
+            Pacific Northwest. We haul the ruff stuff, then leave the property
+            cleaner than we found it.
           </p>
           <p className="mt-4 text-base leading-7 text-cream/90">
-            When you call, the owner answers the phone. We show up, haul the
-            load, and leave the property cleaner than we found it.
+            Before Ruff Removal, we worked alongside a general contractor on
+            demolition and renovation jobs. That background is why we know how to
+            take down a shed, gut a room or haul remodel debris safely, and how to
+            protect floors, walls and doorways while we work in your home.
+          </p>
+          <p className="mt-4 text-base leading-7 text-cream/90">
+            You deal with the owner from the first call to the last sweep. You
+            get your price before we start, and we stand behind every job. Paying
+            is easy too: we accept just about every form of payment, including all
+            major credit and debit cards. Just ask if you need another option.
           </p>
           <Link
             href="/about-us/#our-story"
