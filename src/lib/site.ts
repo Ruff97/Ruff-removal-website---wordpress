@@ -454,7 +454,7 @@ export const GALLERY_ALBUMS = [
   {
     id: "shed-removals",
     title: "Shed Removals",
-    href: "/shed-removal/",
+    href: "/shed-and-deck-removal/",
     images: [
       { src: "/images/before-after/07.webp", alt: "Before and after shed removal" },
       { src: "/images/gallery/shed.webp", alt: "Shed removal" },
