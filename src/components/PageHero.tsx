@@ -75,7 +75,10 @@ export function PageHero({
               alt={imageAlt || title}
               width={1200}
               height={800}
-              className="h-64 w-full object-cover sm:h-80"
+              className={`h-64 w-full object-cover sm:h-80 ${
+                // The snow photo is tall with the truck low in the frame: aim at the truck.
+                image.includes("ruff-truck-snow") ? "object-[50%_74%]" : ""
+              }`}
               priority
             />
           </div>
