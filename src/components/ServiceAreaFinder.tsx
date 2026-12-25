@@ -32,6 +32,10 @@ const NEIGHBORHOODS: Area[] = MORE_AREAS.filter((area) => area.kind === "Neighbo
 
 const CITY_COUNT = MAIN.length + TOWNS.length;
 
+// Shown before anyone searches; every other city page is still a real,
+// indexable page, reached by search, the sitemap and nearby-city links.
+const FEATURED = ["Bothell", "Lynnwood", "Woodinville"];
+
 function matches(area: Area, needle: string) {
   return (
     area.name.toLowerCase().includes(needle) ||
@@ -45,11 +49,14 @@ export function ServiceAreaFinder() {
   const needle = query.trim().toLowerCase();
 
   const cities = useMemo(
-    () => [...MAIN, ...TOWNS].filter((area) => !needle || matches(area, needle)),
+    () =>
+      needle
+        ? [...MAIN, ...TOWNS].filter((area) => matches(area, needle))
+        : MAIN.filter((area) => FEATURED.includes(area.name)),
     [needle],
   );
   const neighborhoods = useMemo(
-    () => NEIGHBORHOODS.filter((area) => !needle || matches(area, needle)),
+    () => (needle ? NEIGHBORHOODS.filter((area) => matches(area, needle)) : []),
     [needle],
   );
   const total = cities.length + neighborhoods.length;
@@ -71,7 +78,9 @@ export function ServiceAreaFinder() {
         />
       </label>
       <p className="mt-3 text-sm text-ink/70">
-        {total} {total === 1 ? "area" : "areas"} match.
+        {needle
+          ? `${total} ${total === 1 ? "area" : "areas"} match.`
+          : "Our home base is below. Search to find your town."}
       </p>
 
       {cities.length > 0 ? (

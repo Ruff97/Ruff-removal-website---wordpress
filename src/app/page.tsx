@@ -188,6 +188,18 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="bg-charcoal text-cream">
+        <div className="mx-auto max-w-4xl px-4 py-12 text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand">The Ruff Promise</p>
+          <p className="mt-3 text-lg leading-8 text-cream/90">
+            You get your price before we lift a thing, with no surprise fees at the end.
+                We show up when we say we will, and if anything changes, we call ahead. We
+                treat your home like our own, and when the truck is loaded we sweep up
+                or run the leaf blower so the space is cleaner than we found it.
+          </p>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
@@ -246,15 +258,6 @@ export default function HomePage() {
               <li>★ Veteran owned &amp; family run</li>
               <li>★ Upfront pricing, no surprises</li>
             </ul>
-            <div className="mt-8 rounded-2xl border-2 border-sand/60 bg-white/5 p-5">
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand">The Ruff Promise</p>
-              <p className="mt-2 leading-7 text-cream/90">
-                You get your price before we lift a thing, with no surprise fees at the end.
-                We show up when we say we will, and if anything changes, we call ahead. We
-                treat your home like our own, and when the truck is loaded we sweep up
-                or run the leaf blower so the space is cleaner than we found it.
-              </p>
-            </div>
           </div>
         </div>
       </section>
