@@ -93,6 +93,27 @@ export default function HomePage() {
         <ReviewCarousel />
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <h2 className="text-center font-display text-4xl text-charcoal">Junk gone in 3 easy steps</h2>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          <li className="rounded-3xl border-2 border-charcoal bg-cream p-6">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rust font-display text-2xl text-cream">1</span>
+            <h3 className="mt-4 font-display text-2xl text-charcoal">Call, text or book</h3>
+            <p className="mt-2 text-ink/80">Send us a photo of what needs to go, or use the estimator below.</p>
+          </li>
+          <li className="rounded-3xl border-2 border-charcoal bg-cream p-6">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rust font-display text-2xl text-cream">2</span>
+            <h3 className="mt-4 font-display text-2xl text-charcoal">Get your price</h3>
+            <p className="mt-2 text-ink/80">You hear the price up front. Same-day or next-day pickup when there&apos;s a slot.</p>
+          </li>
+          <li className="rounded-3xl border-2 border-charcoal bg-cream p-6">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rust font-display text-2xl text-cream">3</span>
+            <h3 className="mt-4 font-display text-2xl text-charcoal">We haul it away</h3>
+            <p className="mt-2 text-ink/80">We do all the lifting and leave the space cleaner than we found it.</p>
+          </li>
+        </ol>
+      </section>
+
       <section className="mx-auto max-w-6xl px-4 py-12">
         <LoadCalculator />
       </section>
