@@ -50,6 +50,12 @@ body {
   text-transform: uppercase;
 }
 
+@media (min-width: 640px) {
+  .phone-splatter-mask {
+    mask: none;
+  }
+}
+
 .splatter-band {
   background-color: #d8c892;
 }

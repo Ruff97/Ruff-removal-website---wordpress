@@ -146,6 +146,26 @@ function Corner({ className, reach = false }: { className: string; reach?: boole
   }));
   return (
     <svg viewBox="0 0 380 300" className={`pointer-events-none absolute ${className}`} aria-hidden="true">
+      {reach && (
+        <defs>
+          <filter id="phone-splatter-soften" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="10" />
+          </filter>
+          <mask id="phone-splatter-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="380" height="300">
+            <rect width="380" height="300" fill="black" />
+            <g filter="url(#phone-splatter-soften)">
+              <polygon
+                fill="white"
+                points="0,0 380,0 380,300 220.4,300 220.4,225 30.4,225 30.4,153 281.2,153 281.2,96 0,96"
+              />
+            </g>
+          </mask>
+        </defs>
+      )}
+      <g
+        mask={reach ? "url(#phone-splatter-mask)" : undefined}
+        className={reach ? "phone-splatter-mask" : undefined}
+      >
       {CAMO.map((c) => (
         <path key={c.seed} d={camoPatch(c.x, c.y, c.r, c.seed)} fill={c.fill} />
       ))}
@@ -190,6 +210,7 @@ function Corner({ className, reach = false }: { className: string; reach?: boole
           })}
         </g>
       )}
+      </g>
     </svg>
   );
 }
@@ -197,7 +218,7 @@ function Corner({ className, reach = false }: { className: string; reach?: boole
 export function CamoSplatter({ className = "" }: { className?: string }) {
   return (
     <div className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`} aria-hidden="true">
-      <Corner reach className="-right-16 -top-14 w-80 [clip-path:polygon(0_0,100%_0,100%_100%,58%_100%,58%_75%,8%_75%,8%_51%,74%_51%,74%_32%,0_32%)] sm:[clip-path:none] sm:-right-20 sm:-top-20 sm:w-[34rem] lg:-right-24 lg:-top-24 lg:w-[44rem]" />
+      <Corner reach className="-right-16 -top-14 w-80 sm:-right-20 sm:-top-20 sm:w-[34rem] lg:-right-24 lg:-top-24 lg:w-[44rem]" />
       <Corner className="-bottom-14 -left-16 w-60 rotate-180 sm:-bottom-16 sm:-left-20 sm:w-96 lg:w-[30rem]" />
     </div>
   );
