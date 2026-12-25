@@ -74,12 +74,12 @@ body {
 }
 
 .btn-orange {
-  background: #8c431c;
+  background: #a34f24;
   color: white;
 }
 
 .btn-orange:hover {
-  background: #a34f24;
+  background: #8c431c;
 }
 
 input[type="range"] {
