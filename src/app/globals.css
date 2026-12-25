@@ -36,6 +36,15 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps focused controls and jump targets clear of the sticky header. */
+  scroll-padding-top: 6rem;
+}
+
+/* Below this width the Call and Book Online bar covers the bottom of the screen. */
+@media (width < 64rem) {
+  html {
+    scroll-padding-bottom: 6rem;
+  }
 }
 
 body {

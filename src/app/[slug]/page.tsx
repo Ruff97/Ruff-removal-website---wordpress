@@ -7,9 +7,9 @@ import { CtaButtons } from "@/components/CtaButtons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ItemChecker } from "@/components/ItemChecker";
 import { JsonLd } from "@/components/JsonLd";
-import { LoadCalculator } from "@/components/LoadCalculator";
 import { MeetThePack } from "@/components/MeetThePack";
 import { PageHero } from "@/components/PageHero";
+import { PricingModule } from "@/components/pricing-module/PricingModule";
 import { ServiceAreaFinder } from "@/components/ServiceAreaFinder";
 import { ServiceCards } from "@/components/ServiceCards";
 import { TrustBar } from "@/components/TrustBar";
@@ -55,10 +55,9 @@ function PricingView() {
   return (
     <div className="space-y-10">
       <p className="text-base leading-7 text-ink/80">
-        Simple, upfront pricing with no hidden fees. Use the dump truck
-        calculator for a ballpark range. The exact free quote happens on-site.
+        Simple, upfront pricing with no hidden fees. Load the truck above for a
+        ballpark price. The exact free quote happens on-site.
       </p>
-      <LoadCalculator />
       <p className="text-sm leading-6 text-ink/70">
         Minimum pickup pricing starts at $125 depending on load size and
         location. Final pricing may vary depending on weight, materials, access,
@@ -134,38 +133,54 @@ export default async function SlugPage({ params }: Props) {
     <>
       {faqs.length ? <JsonLd data={faqJsonLd(faqs)} /> : null}
       {page.kind === "city" && page.city ? <JsonLd data={cityJsonLd(page.city, page.path)} /> : null}
-      <PageHero
-        eyebrow={
-          page.kind === "city"
-            ? `${page.city} junk removal`
-            : page.kind === "service"
-              ? "Junk removal service"
-              : SITE.name
-        }
-        title={page.h1}
-        lede={page.lede || page.seoDescription}
-        image={
-          (slug === "construction-debris-removal"
-            ? "/images/gallery/construction-job.jpg"
-            : slug === "demolition-hauling"
-              ? "/videos/demolition-timelapse-poster.jpg"
-              : null) ||
-          page.image ||
-          (page.kind === "city"
-            ? `/images/cities/${page.slug.replace("-wa", "").replace("-junk-removal", "")}.webp`
-            : page.kind === "service"
-              ? "/images/team/ruff-truck-hero.webp"
-              : "/images/team/ruff-truck-snow.webp")
-        }
-        video={
-          slug === "construction-debris-removal"
-            ? "/videos/construction-timelapse.mp4"
-            : slug === "demolition-hauling"
-              ? "/videos/demolition-timelapse.mp4"
-              : undefined
-        }
-        imageAlt={page.imageAlt || page.h1}
-      />
+      {slug === "pricing" ? (
+        <>
+          {/* A short hero here, so the truck pulls up in view as the page opens. */}
+          <section className="bg-charcoal text-cream">
+            <div className="mx-auto max-w-6xl px-4 py-5 sm:py-6">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sand">{SITE.name}</p>
+              <h1 className="mt-1 font-display text-3xl leading-tight sm:text-4xl">{page.h1}</h1>
+            </div>
+          </section>
+          {/* City pages link to /pricing/#estimate. */}
+          <div id="estimate" className="mx-auto max-w-6xl px-4 pb-10 pt-6">
+            <PricingModule />
+          </div>
+        </>
+      ) : (
+        <PageHero
+          eyebrow={
+            page.kind === "city"
+              ? `${page.city} junk removal`
+              : page.kind === "service"
+                ? "Junk removal service"
+                : SITE.name
+          }
+          title={page.h1}
+          lede={page.lede || page.seoDescription}
+          image={
+            (slug === "construction-debris-removal"
+              ? "/images/gallery/construction-job.jpg"
+              : slug === "demolition-hauling"
+                ? "/videos/demolition-timelapse-poster.jpg"
+                : null) ||
+            page.image ||
+            (page.kind === "city"
+              ? `/images/cities/${page.slug.replace("-wa", "").replace("-junk-removal", "")}.webp`
+              : page.kind === "service"
+                ? "/images/team/ruff-truck-hero.webp"
+                : "/images/team/ruff-truck-snow.webp")
+          }
+          video={
+            slug === "construction-debris-removal"
+              ? "/videos/construction-timelapse.mp4"
+              : slug === "demolition-hauling"
+                ? "/videos/demolition-timelapse.mp4"
+                : undefined
+          }
+          imageAlt={page.imageAlt || page.h1}
+        />
+      )}
       <TrustBar />
       <section className="mx-auto max-w-6xl px-4 py-12">
         {slug === "services" ? (
