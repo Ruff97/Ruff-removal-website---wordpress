@@ -11,12 +11,8 @@ import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { ScriptLine } from "@/components/ScriptLine";
 import { ServicePanels } from "@/components/ServicePanels";
 import { TrustBar } from "@/components/TrustBar";
-import { BUTTON_PILL, BUTTON_PILL_DARK, BUTTON_PILL_QUIET, EYEBROW, SOFT_CARD } from "@/components/pricing-module/brand";
+import { ARROW_LINK, BUTTON_PILL, BUTTON_PILL_DARK, BUTTON_PILL_QUIET, EYEBROW, HEADING, LINK_TILE, SOFT_CARD } from "@/components/pricing-module/brand";
 import { CITIES, HOME_FAQS, MORE_AREAS, SITE, SPECIALTY_SERVICES } from "@/lib/site";
-
-const HEADING = "text-center font-display text-4xl leading-[1.1] text-charcoal sm:text-5xl lg:text-6xl";
-
-const ARROW_LINK = "inline-flex min-h-11 items-center gap-2 text-lg font-bold text-rust hover:underline";
 
 /** A tile for every city and town. The few without a page of their own go to the nearest one that has. */
 const TOWNS = [...CITIES, ...MORE_AREAS.filter((area) => area.kind !== "Neighborhood")].sort((a, b) => a.name.localeCompare(b.name));
@@ -85,7 +81,7 @@ export default function HomePage() {
 
       <TrustBar />
 
-      <section className="curve-left">
+      <section className="dog-left">
         <div className="mx-auto max-w-7xl px-4 py-16 lg:py-24">
           <h2 className={HEADING}>
             Real Google <span className="slide-in text-rust">reviews</span>
@@ -110,7 +106,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <section className="curve-right">
+      <section className="dog-right">
         <div className="mx-auto max-w-7xl px-4 py-16 lg:py-24">
           <h2 className={HEADING}>
             Junk gone in <span className="slide-in text-rust">3 easy steps</span>
@@ -182,14 +178,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="curve-left">
+      <section className="dog-left">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 md:grid-cols-2 lg:gap-14 lg:py-24">
           <Image
             src="/images/badges/angi-super-service-2026.jpg"
             alt="Ruff Removal Co. 2026 Angi Super Service Award winner, with the wrapped dump truck in the snow"
             width={1080}
             height={1080}
-            className="reveal w-full rounded-[20px] shadow-[0_20px_50px_-20px_rgba(20,20,19,0.45)]"
+            className="reveal relative z-2 w-full rounded-[20px] shadow-[0_20px_50px_-20px_rgba(20,20,19,0.45)]"
           />
           <div>
             <p className={EYEBROW}>Award winner</p>
@@ -226,7 +222,7 @@ export default function HomePage() {
               <li key={town.name}>
                 <Link
                   href={town.href}
-                  className="flex h-full min-h-16 items-center justify-center rounded-[14px] border-[1.5px] border-rust bg-white px-1.5 py-2 text-balance text-center text-sm font-bold leading-5 text-rust transition-colors hover:bg-rust hover:text-white"
+                  className={LINK_TILE}
                 >
                   {town.name}
                 </Link>

@@ -501,7 +501,25 @@
       },
       {
         "type": "p",
-        "text": "When you hire Ruff Removal Co., you’re choosing a local company that genuinely cares about its customers. ✔ Family-Owned & Operated ✔ Veteran-Owned Business ✔ Fully Insured ✔ Honest, Upfront Pricing ✔ Same-Day & Next-Day Availability ✔ Eco-Friendly Disposal Practices ✔ Friendly, Professional Crew ✔ We Do All the Heavy Lifting ✔ Clean Up Before We Leave From your first phone call until the job is complete, our goal is to provide five-star service every time."
+        "text": "When you hire Ruff Removal Co., you’re choosing a local company that genuinely cares about its customers."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Family-Owned & Operated",
+          "Veteran-Owned Business",
+          "Fully Insured",
+          "Honest, Upfront Pricing",
+          "Same-Day & Next-Day Availability",
+          "Eco-Friendly Disposal Practices",
+          "Friendly, Professional Crew",
+          "We Do All the Heavy Lifting",
+          "Clean Up Before We Leave"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "From your first phone call until the job is complete, our goal is to provide five-star service every time."
       },
       {
         "type": "h2",

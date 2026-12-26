@@ -74,8 +74,8 @@ body {
   transition: background-color 300ms;
 }
 
-/* At the top of a page that opens with a full-screen video, the header lies over the video. */
-body:has([data-video-hero]) .site-header:not([data-solid]) {
+/* At the top of a page that opens with a photo or video, the header lies over it. */
+body:has([data-photo-top]) .site-header:not([data-solid]) {
   background-color: transparent;
 }
 
@@ -175,17 +175,38 @@ body:has([data-video-hero]) .site-header:not([data-solid]) {
   }
 }
 
-/* ---- Home page, below the services ---- */
-/* A very large, very pale curve that leans in from one side of a white section. It
-   narrows to nothing at the top and bottom, so it never ends in a hard line. */
-.curve-left,
-.curve-right {
+/* ---- White sections ---- */
+/* The front dog from the logo, very large and very pale, on one side of a white section
+   and looking in toward the middle. It tints the cards as well as the white, so they do
+   not hide the face. Give a photo z-2 to keep it clear. */
+.dog-left,
+.dog-right {
+  position: relative;
+  isolation: isolate;
   background-color: white;
-  background-image: radial-gradient(46vw 50% at 0 50%, #f8f7f4 99.8%, transparent);
 }
 
-.curve-right {
-  background-image: radial-gradient(46vw 50% at 100% 50%, #f8f7f4 99.8%, transparent);
+.dog-left::before,
+.dog-right::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("/images/brand/dog-face.svg") no-repeat 0 100% / auto min(100%, 100vw);
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+@media (width >= 64rem) {
+  .dog-left::before,
+  .dog-right::before {
+    background-size: auto min(100%, 68vw);
+  }
+}
+
+.dog-right::before {
+  transform: scaleX(-1);
 }
 
 /* The video's fine diagonal lines, for a plain dark section. */
@@ -242,8 +263,3 @@ input[type="range"] {
   accent-color: #8c431c;
   height: 2rem;
 }
-
-summary::-webkit-details-marker {
-  color: #8c431c;
-}
-

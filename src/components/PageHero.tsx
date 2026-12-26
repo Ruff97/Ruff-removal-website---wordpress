@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { Accented } from "@/components/Accented";
 import { CtaButtons } from "@/components/CtaButtons";
 import { FlagBadge } from "@/components/FlagBadge";
+import { ScriptLine } from "@/components/ScriptLine";
 import { SITE } from "@/lib/site";
 
 function LinkedPhone({ text }: { text: string }) {
@@ -13,7 +15,7 @@ function LinkedPhone({ text }: { text: string }) {
           <a
             key={`${index}-phone`}
             href={`tel:${SITE.phoneTel}`}
-            className="font-bold underline"
+            className="whitespace-nowrap font-bold underline"
           >
             {SITE.phoneDisplay}
           </a>,
@@ -22,6 +24,18 @@ function LinkedPhone({ text }: { text: string }) {
   );
 }
 
+/** Tall photos, aimed at the truck or the crew. */
+function framing(image: string) {
+  if (image.includes("ruff-truck-snow")) return "object-[50%_74%]";
+  if (image.includes("construction-job")) return "object-[50%_58%]";
+  return "";
+}
+
+/**
+ * The top of every page but the home page. Many of the photos show the truck,
+ * which has its own lettering, so the photo stands beside the words: above them
+ * on a phone, to the right on a computer.
+ */
 export function PageHero({
   eyebrow,
   title,
@@ -30,79 +44,63 @@ export function PageHero({
   video,
   imageAlt,
 }: {
-  eyebrow?: string;
+  eyebrow: string;
   title: string;
-  lede?: string;
-  image?: string;
+  lede: string;
+  image: string;
   video?: string;
-  imageAlt?: string;
+  imageAlt: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-charcoal text-cream">
-      <div className="absolute inset-0">
-        <Image
-          src={image || "/images/team/ruff-truck-hero.webp"}
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover opacity-35"
-          priority
+    <section data-photo-top="" className="relative isolate -mt-[88px] overflow-hidden bg-charcoal text-white">
+      <div className="absolute inset-x-0 top-0 -z-10 h-80 sm:h-[28rem] lg:left-[38%] lg:h-full">
+        {video ? (
+          // Real job clip: silent, starts by itself, loops like a live job.
+          <video
+            src={video}
+            poster={image}
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-label={imageAlt}
+            className="h-full w-full object-cover object-[50%_58%]"
+          />
+        ) : (
+          <Image
+            src={image}
+            alt={imageAlt}
+            fill
+            sizes="(min-width: 64rem) 62vw, 100vw"
+            className={`object-cover ${framing(image)}`}
+            priority
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/75 to-transparent to-35%" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/15 to-transparent lg:bg-gradient-to-r lg:via-charcoal/35 lg:via-45%"
+          aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-charcoal via-charcoal/85 to-charcoal/40" />
       </div>
-      <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 lg:grid-cols-2 lg:py-16">
-        <div>
-          <div className="mb-4">
-            <FlagBadge />
-          </div>
-          {eyebrow ? (
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand">
-              {eyebrow}
-            </p>
-          ) : null}
-          <h1 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">{title}</h1>
-          {lede ? (
-            <p className="mt-4 max-w-xl text-base leading-7 text-cream/90">
-              <LinkedPhone text={lede} />
-            </p>
-          ) : null}
-          <div className="mt-6">
-            <CtaButtons tone="dark" />
-          </div>
+
+      <div className="mx-auto flex max-w-[90rem] flex-col justify-center px-4 pb-12 pt-60 sm:px-6 sm:pt-[22rem] lg:min-h-[42rem] lg:pb-16 lg:pt-36 xl:px-24">
+        <div className="hero-rise">
+          <FlagBadge />
         </div>
-        {image ? (
-          <div className="overflow-hidden border-4 border-sand shadow-[8px_8px_0_#8c431c]">
-            {video ? (
-              <video
-                src={video}
-                poster={image}
-                autoPlay
-                muted
-                loop
-                playsInline
-                aria-label={imageAlt || title}
-                className="h-64 w-full object-cover object-[50%_58%] sm:h-80"
-              />
-            ) : (
-            <Image
-              src={image}
-              alt={imageAlt || title}
-              width={1200}
-              height={800}
-              className={`h-64 w-full object-cover sm:h-80 ${
-                // The snow photo is tall with the truck low in the frame: aim at the truck.
-                image.includes("ruff-truck-snow")
-                  ? "object-[50%_74%]"
-                  : // Tall job photo: frame the truck and crew in a wide crop.
-                    image.includes("construction-job")
-                    ? "object-[50%_58%]"
-                    : ""
-              }`}
-              priority
-            />
-            )}
-          </div>
-        ) : null}
+        <ScriptLine className="hero-rise mt-4 text-3xl text-sand sm:text-4xl">{eyebrow}</ScriptLine>
+        <h1
+          className={`hero-rise mt-2 max-w-3xl font-display text-4xl leading-[1.05] ${
+            title.length > 45 ? "sm:text-5xl xl:text-6xl" : "sm:text-6xl xl:text-7xl"
+          }`}
+        >
+          <Accented text={title} className="text-sand" />
+        </h1>
+        <p className="hero-rise mt-4 max-w-xl text-lg leading-7 text-white/90 [animation-delay:150ms] sm:text-xl sm:leading-8">
+          <LinkedPhone text={lede} />
+        </p>
+        <div className="hero-rise mt-7 [animation-delay:250ms]">
+          <CtaButtons tone="dark" />
+        </div>
       </div>
     </section>
   );

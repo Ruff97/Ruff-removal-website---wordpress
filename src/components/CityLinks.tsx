@@ -1,5 +1,10 @@
 import Link from "next/link";
+import { BUTTON_PILL, SOFT_CARD } from "@/components/pricing-module/brand";
 import { CITIES, MORE_AREAS, NEARBY_CITIES, SERVICES } from "@/lib/site";
+
+const CARD = `reveal flex flex-col p-6 sm:p-8 ${SOFT_CARD}`;
+const TITLE = "font-display text-2xl text-charcoal";
+const ROW = "flex min-h-11 items-center border-b border-charcoal/10 py-2 font-semibold text-rust hover:underline";
 
 // Internal links for a city page: core services, the pricing estimator,
 // nearby city pages, and neighborhoods that point back to this city.
@@ -11,13 +16,13 @@ export function CityLinks({ slug, city }: { slug: string; city: string }) {
   const neighborhoods = self ? MORE_AREAS.filter((a) => a.href === self.href) : [];
 
   return (
-    <div className="mt-12 grid gap-6 lg:grid-cols-3">
-      <div className="rounded-3xl border-2 border-charcoal bg-cream p-6">
-        <h2 className="font-display text-2xl text-charcoal">Junk removal services in {city}</h2>
-        <ul className="mt-4 space-y-2">
+    <div className="grid gap-5 lg:grid-cols-3 lg:gap-6">
+      <div className={CARD}>
+        <h2 className={TITLE}>Junk removal services in {city}</h2>
+        <ul className="mt-4">
           {SERVICES.map((service) => (
             <li key={service.href}>
-              <Link href={service.href} className="font-semibold text-rust underline-offset-2 hover:underline">
+              <Link href={service.href} className={ROW}>
                 {service.title} in {city}
               </Link>
             </li>
@@ -25,46 +30,41 @@ export function CityLinks({ slug, city }: { slug: string; city: string }) {
         </ul>
       </div>
 
-      <div className="rounded-3xl border-2 border-charcoal bg-sand p-6">
-        <h2 className="font-display text-2xl text-charcoal">What will it cost in {city}?</h2>
-        <p className="mt-3 text-ink/80">
+      <div className={CARD}>
+        <h2 className={TITLE}>What will it cost in {city}?</h2>
+        <p className="mt-3 leading-7 text-ink/75">
           Tap your items into our dump truck estimator and see a price in seconds. Single items
           start at $125.
         </p>
-        <Link
-          href="/pricing/#estimate"
-          className="btn-orange mt-5 inline-block rounded-full px-5 py-3 text-sm font-bold uppercase tracking-wide"
-        >
-          Open the price estimator
-        </Link>
-        <p className="mt-3 text-sm">
-          <Link href="/pricing/" className="font-semibold text-rust hover:underline">
+        <div className="mt-auto flex flex-col gap-2 pt-6">
+          <Link href="/pricing/#estimate" className={`btn-shine ${BUTTON_PILL}`}>
+            Open the price estimator
+          </Link>
+          <Link href="/pricing/" className="flex min-h-11 items-center justify-center font-bold text-rust hover:underline">
             See full pricing
           </Link>
-        </p>
+        </div>
       </div>
 
-      <div className="rounded-3xl border-2 border-charcoal bg-cream p-6">
-        <h2 className="font-display text-2xl text-charcoal">Nearby cities we serve</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-2">
+      <div className={CARD}>
+        <h2 className={TITLE}>Nearby cities we serve</h2>
+        <ul className="mt-4 grid grid-cols-2 gap-x-4">
           {nearby.map((c) => (
             <li key={c.href}>
-              <Link href={c.href} className="font-semibold text-rust hover:underline">
+              <Link href={c.href} className={`h-full ${ROW}`}>
                 {c.name} junk removal
               </Link>
             </li>
           ))}
         </ul>
         {neighborhoods.length > 0 ? (
-          <p className="mt-4 text-sm text-ink/75">
+          <p className="mt-4 text-sm leading-6 text-ink/75">
             Also serving {city}-area neighborhoods: {neighborhoods.map((n) => n.name).join(", ")}.
           </p>
         ) : null}
-        <p className="mt-4 text-sm">
-          <Link href="/service-areas/" className="font-semibold text-rust hover:underline">
-            All service areas
-          </Link>
-        </p>
+        <Link href="/service-areas/" className="mt-auto flex min-h-11 items-center pt-4 font-bold text-rust hover:underline">
+          All service areas
+        </Link>
       </div>
     </div>
   );

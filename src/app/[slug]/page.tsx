@@ -2,26 +2,36 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContentBlocks } from "@/components/ContentBlocks";
+import { Accented } from "@/components/Accented";
+import { CityLinks } from "@/components/CityLinks";
+import { BAND_ACCENT, BAND_HEADING, CallBand, ContentBlocks } from "@/components/ContentBlocks";
 import { CtaButtons } from "@/components/CtaButtons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { ItemChecker } from "@/components/ItemChecker";
 import { JsonLd } from "@/components/JsonLd";
 import { MeetThePack } from "@/components/MeetThePack";
 import { PageHero } from "@/components/PageHero";
+import {
+  ACCENT,
+  ARROW_LINK,
+  BUTTON_PILL,
+  BUTTON_PILL_QUIET,
+  FIELD,
+  HEADING,
+  LABEL,
+  LINK_TILE,
+  PANEL,
+  PHOTO,
+  PROSE,
+  SOFT_CARD,
+} from "@/components/pricing-module/brand";
 import { PricingModule } from "@/components/pricing-module/PricingModule";
 import { ServiceAreaFinder } from "@/components/ServiceAreaFinder";
 import { ServiceCards } from "@/components/ServiceCards";
 import { TrustBar } from "@/components/TrustBar";
-import { getAllPages, getPageBySlug } from "@/lib/content";
+import { getAllPages, getPageBySlug, type PageContent } from "@/lib/content";
 import { cityJsonLd, faqJsonLd } from "@/lib/schema";
-import { CityLinks } from "@/components/CityLinks";
-import {
-  GALLERY_ALBUMS,
-  SITE,
-  SPECIALTY_SERVICES,
-  SURCHARGES,
-} from "@/lib/site";
+import { GALLERY_ALBUMS, SITE, SPECIALTY_SERVICES, SURCHARGES } from "@/lib/site";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -51,76 +61,357 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const BAND = "mx-auto max-w-7xl px-4 py-16 lg:py-24";
+const INTRO = `mx-auto mt-4 max-w-3xl text-pretty text-center ${PROSE}`;
+
+/** The hero's photo or clip, for the pages that do not carry their own. */
+function heroMedia(page: PageContent) {
+  if (page.slug === "construction-debris-removal") {
+    return { image: "/images/gallery/construction-job.jpg", video: "/videos/construction-timelapse.mp4" };
+  }
+  if (page.slug === "demolition-hauling") {
+    return { image: "/videos/demolition-timelapse-poster.jpg", video: "/videos/demolition-timelapse.mp4" };
+  }
+  if (page.image) return { image: page.image };
+  if (page.kind === "city") {
+    return { image: `/images/cities/${page.slug.replace("-wa", "").replace("-junk-removal", "")}.webp` };
+  }
+  return { image: page.kind === "service" ? "/images/team/ruff-truck-hero.webp" : "/images/team/ruff-truck-snow.webp" };
+}
+
+/** Lines from the old site's forms and buttons, which these pages draw for themselves. */
+const LEFTOVERS = [
+  "Contact Us Call Now",
+  "Name Email Phone Number",
+  "Fill out the form below",
+  "Ready to book your removal today",
+  "Request Your Quote",
+];
+
+function written(page: PageContent) {
+  return page.blocks.filter((block) => !("text" in block) || !LEFTOVERS.some((line) => block.text.startsWith(line)));
+}
+
 function PricingView() {
   return (
-    <div className="space-y-10">
-      <p className="text-base leading-7 text-ink/80">
-        Simple, upfront pricing with no hidden fees. Load the truck above for a
-        ballpark price. The exact free quote happens on-site.
-      </p>
-      <p className="text-sm leading-6 text-ink/70">
-        Minimum pickup pricing starts at $125 depending on load size and
-        location. Final pricing may vary depending on weight, materials, access,
-        or special disposal requirements. Military and first responders get
-        10% off.
-      </p>
-      <div>
-        <h2 className="font-display text-3xl text-charcoal">Additional surcharge items</h2>
-        <p className="mt-2 text-sm text-ink/70">
+    <section className="dog-left">
+      <div className={BAND}>
+        <h2 className={HEADING}>
+          Additional <span className={ACCENT}>surcharge items</span>
+        </h2>
+        <p className={INTRO}>
           Some items require special handling or disposal and may include an
           additional fee.
         </p>
-        <div className="mt-4 overflow-x-auto border-2 border-charcoal bg-cream">
-          <table className="min-w-full text-left text-sm">
-            <thead className="bg-sand text-charcoal">
+        <div className={`mx-auto mt-10 max-w-5xl px-5 py-3 sm:px-8 sm:py-5 ${PANEL}`}>
+          <table className="w-full text-left text-base sm:text-lg">
+            <thead className="text-xs uppercase tracking-[0.12em] text-ink/70 sm:text-sm">
               <tr>
-                <th className="px-4 py-3">Item</th>
-                <th className="px-4 py-3">Note</th>
-                <th className="px-4 py-3">Cost</th>
+                <th className="py-4 pr-3 font-bold">Item</th>
+                <th className="py-4 pr-3 font-bold">Note</th>
+                <th className="py-4 text-right font-bold">Cost</th>
               </tr>
             </thead>
             <tbody>
               {SURCHARGES.map((row) => (
-                <tr key={row.item} className="border-t-2 border-charcoal/20">
-                  <td className="px-4 py-3">{row.item}</td>
-                  <td className="px-4 py-3">{row.note}</td>
-                  <td className="px-4 py-3 font-semibold">{row.cost}</td>
+                <tr key={row.item} className="border-t border-charcoal/15 align-baseline">
+                  <td className="py-4 pr-3 font-bold text-charcoal">{row.item}</td>
+                  <td className="py-4 pr-3 text-sm leading-6 text-ink/75 sm:text-base">{row.note}</td>
+                  <td className="whitespace-nowrap py-4 text-right font-display text-xl text-rust sm:text-2xl">{row.cost}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        <div className="mx-auto mt-10 grid max-w-5xl gap-5 lg:grid-cols-3 lg:gap-6">
+          <p className={`p-6 leading-7 text-ink/80 ${SOFT_CARD}`}>
+            Simple, upfront pricing with no hidden fees. Load the truck above for a
+            ballpark price. The exact free quote happens on-site.
+          </p>
+          <p className={`p-6 leading-7 text-ink/80 ${SOFT_CARD}`}>
+            Minimum pickup pricing starts at $125 depending on load size and
+            location. Final pricing may vary depending on weight, materials, access,
+            or special disposal requirements. Military and first responders get
+            10% off.
+          </p>
+          <p className={`p-6 leading-7 text-ink/80 ${SOFT_CARD}`}>
+            Donation and recycling pickups still cover labor, transportation, fuel,
+            and hauling time. We accept all major credit and debit cards via Stripe.
+          </p>
+        </div>
       </div>
-      <p className="text-sm leading-6 text-ink/75">
-        Donation and recycling pickups still cover labor, transportation, fuel,
-        and hauling time. We accept all major credit and debit cards via Stripe.
-      </p>
+    </section>
+  );
+}
+
+function ServicesView() {
+  return (
+    <>
+      <section className="bg-white">
+        <div className={BAND}>
+          <h2 className={HEADING}>
+            Our Junk Removal <span className={ACCENT}>Services</span>
+          </h2>
+          <p className={INTRO}>
+            We handle everything from single-item pickups to full property
+            cleanouts; fast, reliable, and hassle-free.
+          </p>
+          <div className="mt-10 lg:mt-14">
+            <ServiceCards />
+          </div>
+        </div>
+      </section>
+      <section className="dog-right">
+        <div className={BAND}>
+          <h2 className={HEADING}>
+            Specialty <span className={ACCENT}>Removal Services</span>
+          </h2>
+          <p className={INTRO}>
+            Need help with one specific job? These pages explain how we handle each one.
+          </p>
+          <ul className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 lg:grid-cols-3">
+            {SPECIALTY_SERVICES.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={`${LINK_TILE} min-h-20 sm:text-lg`}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      <div className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 pb-16 pt-4 lg:pb-24">
+          <ItemChecker />
+        </div>
+      </div>
+    </>
+  );
+}
+
+type Photo = { src: string; alt: string };
+
+/** Two or four photos sit two across, so no row is left half empty. */
+function PhotoGrid({ images, wide = images.length === 2 || images.length === 4 }: { images: readonly Photo[]; wide?: boolean }) {
+  return (
+    <div className={`grid gap-5 sm:grid-cols-2 lg:gap-6 ${wide ? "" : "lg:grid-cols-3"}`}>
+      {images.map((image, index) => {
+        // An odd photo out opens the set at full width.
+        const full = wide && images.length % 2 === 1 && index === 0;
+        return (
+          <figure key={image.src} className={`reveal ${full ? "sm:col-span-2" : ""}`}>
+            <div className={PHOTO}>
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={1200}
+                height={800}
+                sizes={full ? "(min-width: 80rem) 78rem, 100vw" : wide ? "(min-width: 40rem) 50vw, 100vw" : "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"}
+                className={`w-full object-cover ${wide ? "aspect-[8/5]" : "aspect-[4/3]"}`}
+              />
+            </div>
+            <figcaption className="mt-3 px-1 text-sm leading-6 text-ink/70">{image.alt}</figcaption>
+          </figure>
+        );
+      })}
     </div>
   );
 }
 
-function GalleryGrid({
-  images,
-}: {
-  images: { src: string; alt: string }[];
-}) {
+const BEFORE_AFTER: Photo[] = [
+  { src: "/images/before-after/01.webp", alt: "Before and after storage unit cleanout" },
+  { src: "/images/before-after/02.webp", alt: "Before and after junk removal" },
+  { src: "/images/before-after/03.webp", alt: "Before and after junk removal" },
+  { src: "/images/before-after/04.webp", alt: "Before and after junk removal" },
+  { src: "/images/before-after/05.webp", alt: "Before and after junk removal" },
+  { src: "/images/before-after/06.webp", alt: "Before and after property cleanout" },
+  { src: "/images/before-after/07.webp", alt: "Before and after shed removal" },
+];
+
+const TRANSFORMATIONS: Photo[] = [1, 2, 3, 4].map((n) => ({
+  src: `/images/video/0${n}.webp`,
+  alt: `Junk removal transformation ${n}`,
+}));
+
+function GalleryView() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {images.map((image) => (
-        <figure key={image.src} className="overflow-hidden border-2 border-charcoal bg-cream">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            width={900}
-            height={700}
-            className="h-56 w-full object-cover"
-          />
-          <figcaption className="px-4 py-3 text-sm text-ink/70">{image.alt}</figcaption>
-        </figure>
-      ))}
+    <section className="bg-white">
+      <div className={BAND}>
+        <p className={`mx-auto max-w-3xl text-pretty text-center ${PROSE}`}>
+          From cluttered garages to full property cleanouts, we help
+          homeowners and businesses reclaim their space with fast, reliable
+          junk removal services.
+        </p>
+        <nav className="mt-8 flex flex-wrap justify-center gap-2.5" aria-label="Photo albums">
+          {GALLERY_ALBUMS.map((album) => (
+            <a key={album.id} href={`#${album.id}`} className={BUTTON_PILL_QUIET}>
+              {album.title}
+            </a>
+          ))}
+        </nav>
+        {GALLERY_ALBUMS.map((album) => (
+          <section key={album.id} id={album.id} className="mt-14 border-t border-charcoal/15 pt-10 lg:mt-20 lg:pt-14">
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 lg:mb-8">
+              <h2 className="font-display text-3xl text-charcoal sm:text-4xl lg:text-5xl">
+                <Accented text={album.title} />
+              </h2>
+              {album.href ? (
+                <Link href={album.href} className={ARROW_LINK}>
+                  About this service <span aria-hidden="true">→</span>
+                </Link>
+              ) : null}
+            </div>
+            <PhotoGrid images={album.images} />
+          </section>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function PhotosView({ intro, images }: { intro: string; images: Photo[] }) {
+  return (
+    <section className="bg-white">
+      <div className={BAND}>
+        <p className={`mx-auto max-w-3xl text-pretty text-center ${PROSE}`}>{intro}</p>
+        <div className="mt-10 lg:mt-14">
+          <PhotoGrid images={images} wide />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactView() {
+  return (
+    <section className="bg-white">
+      <div className={`grid gap-5 lg:grid-cols-2 lg:gap-6 ${BAND}`}>
+        <div className={`flex flex-col p-6 sm:p-10 ${SOFT_CARD}`}>
+          <h2 className="font-display text-3xl leading-[1.12] text-charcoal sm:text-4xl">
+            Get Your Free <span className={ACCENT}>Junk Removal Quote</span>
+          </h2>
+          <p className={`mt-4 ${PROSE}`}>
+            Call, text, email, or book online. The owner answers the phone.
+            We will get back to you as quickly as possible with a free,
+            no-obligation quote.
+          </p>
+          <ul className="mt-6 divide-y divide-charcoal/15 border-y border-charcoal/15 text-charcoal *:py-3.5">
+            <li>
+              Phone:{" "}
+              <a className="font-bold text-rust" href={`tel:${SITE.phoneTel}`}>
+                {SITE.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              Email:{" "}
+              <a className="break-words font-bold text-rust" href={`mailto:${SITE.email}`}>
+                {SITE.email}
+              </a>
+            </li>
+            <li>Hours: {SITE.hours}</li>
+            <li>Licensed & insured</li>
+            <li>Credit and debit cards via Stripe</li>
+          </ul>
+          <div className="mt-auto pt-8">
+            <CtaButtons />
+          </div>
+        </div>
+        <form className={`flex flex-col p-6 sm:p-10 ${PANEL}`} action={`mailto:${SITE.email}`} method="post" encType="text/plain">
+          <h2 className="font-display text-3xl leading-[1.12] text-charcoal sm:text-4xl">
+            Tell us about <span className={ACCENT}>your project</span>
+          </h2>
+          <label className={`mt-6 ${LABEL}`}>
+            Name
+            <input name="name" autoComplete="name" className={`${FIELD} min-h-13 font-normal`} />
+          </label>
+          <label className={`mt-4 ${LABEL}`}>
+            Phone
+            <input name="phone" type="tel" autoComplete="tel" className={`${FIELD} min-h-13 font-normal`} />
+          </label>
+          <label className={`mb-6 mt-4 ${LABEL}`}>
+            What do you need removed?
+            <textarea name="details" rows={6} className={`${FIELD} font-normal`} />
+          </label>
+          <button type="submit" className={`btn-shine mt-auto min-h-14 break-all ${BUTTON_PILL}`}>
+            Email {SITE.email}
+          </button>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function AboutView() {
+  const photos: Photo[] = [
+    { src: "/images/about/family.webp", alt: "The Ruff Removal Co. family" },
+    { src: "/images/about/about-1.jpg", alt: "Ruff Removal Co. family in the dump truck" },
+    { src: "/images/team/ruff-truck-hero.webp", alt: "Ruff Removal Co. wrapped dump truck" },
+  ];
+  return (
+    <div className="bg-white">
+      <div className="mx-auto max-w-7xl px-4 pb-6 pt-16 lg:pt-24">
+        <MeetThePack />
+        <div className="mt-10 grid gap-5 sm:grid-cols-3 lg:mt-14 lg:gap-6">
+          {photos.map((photo) => (
+            <div key={photo.src} className={`reveal ${PHOTO}`}>
+              <Image src={photo.src} alt={photo.alt} width={800} height={600} className="aspect-[4/3] w-full object-cover" />
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
+
+/** What each page draws for itself, before its written content. */
+function PageView({ page }: { page: PageContent }) {
+  switch (page.slug) {
+    case "services":
+      return <ServicesView />;
+    case "pricing":
+      return <PricingView />;
+    case "junk-gallery":
+      return <GalleryView />;
+    case "before-after-transformations":
+      return (
+        <PhotosView
+          intro="See real before and after junk removal photos from Ruff Removal Co. across Bothell, Snohomish County, and King County."
+          images={BEFORE_AFTER}
+        />
+      );
+    case "video-transformations":
+      return (
+        <PhotosView
+          intro="Watch-style transformation stills from real Ruff Removal Co. jobs in Bothell, Snohomish County, and King County."
+          images={TRANSFORMATIONS}
+        />
+      );
+    case "contact-us":
+      return <ContactView />;
+    case "about-us":
+      return <AboutView />;
+    case "service-areas":
+      return (
+        <div className="bg-white">
+          <div className={BAND}>
+            <ServiceAreaFinder />
+          </div>
+        </div>
+      );
+    case "faqs":
+      return (
+        <section className="bg-mist">
+          <div className="mx-auto max-w-5xl px-4 py-16 lg:py-24">
+            <FaqAccordion items={page.faqs ?? []} />
+          </div>
+        </section>
+      );
+  }
+  return null;
+}
+
+/** These pages are drawn in full above; their old written content would only repeat it. */
+const NO_WRITTEN = ["services", "pricing", "junk-gallery", "before-after-transformations", "video-transformations"];
 
 export default async function SlugPage({ params }: Props) {
   const { slug } = await params;
@@ -128,6 +419,11 @@ export default async function SlugPage({ params }: Props) {
   if (!page) notFound();
 
   const faqs = page.faqs ?? [];
+  const blocks = NO_WRITTEN.includes(slug)
+    ? []
+    : slug === "faqs"
+      ? page.blocks.filter((block) => block.type !== "faq")
+      : written(page);
 
   return (
     <>
@@ -136,10 +432,11 @@ export default async function SlugPage({ params }: Props) {
       {slug === "pricing" ? (
         <>
           {/* A short hero here, so the truck pulls up in view as the page opens. */}
-          <section className="bg-charcoal text-cream">
-            <div className="mx-auto max-w-6xl px-4 py-5 sm:py-6">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sand">{SITE.name}</p>
-              <h1 className="mt-1 font-display text-3xl leading-tight sm:text-4xl">{page.h1}</h1>
+          <section className="pinstripe bg-charcoal text-white">
+            <div className="mx-auto max-w-7xl px-4 py-5 text-center sm:py-6">
+              <h1 className="font-display text-3xl leading-tight sm:text-4xl">
+                <Accented text={page.h1} className="text-sand" />
+              </h1>
             </div>
           </section>
           {/* City pages link to /pricing/#estimate. */}
@@ -160,297 +457,38 @@ export default async function SlugPage({ params }: Props) {
           }
           title={page.h1}
           lede={page.lede || page.seoDescription}
-          image={
-            (slug === "construction-debris-removal"
-              ? "/images/gallery/construction-job.jpg"
-              : slug === "demolition-hauling"
-                ? "/videos/demolition-timelapse-poster.jpg"
-                : null) ||
-            page.image ||
-            (page.kind === "city"
-              ? `/images/cities/${page.slug.replace("-wa", "").replace("-junk-removal", "")}.webp`
-              : page.kind === "service"
-                ? "/images/team/ruff-truck-hero.webp"
-                : "/images/team/ruff-truck-snow.webp")
-          }
-          video={
-            slug === "construction-debris-removal"
-              ? "/videos/construction-timelapse.mp4"
-              : slug === "demolition-hauling"
-                ? "/videos/demolition-timelapse.mp4"
-                : undefined
-          }
           imageAlt={page.imageAlt || page.h1}
+          {...heroMedia(page)}
         />
       )}
       <TrustBar />
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        {slug === "services" ? (
-          <div className="space-y-10">
-            <div>
-              <h2 className="font-display text-4xl text-charcoal">Our Junk Removal Services</h2>
-              <p className="mt-3 max-w-3xl text-ink/75">
-                We handle everything from single-item pickups to full property
-                cleanouts; fast, reliable, and hassle-free.
-              </p>
-            </div>
-            <ServiceCards />
-            <div>
-              <h2 className="font-display text-3xl text-charcoal">Specialty Removal Services</h2>
-              <p className="mt-2 text-ink/75">
-                Need help with one specific job? These pages explain how we handle each one.
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {SPECIALTY_SERVICES.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="border-2 border-charcoal bg-khaki px-4 py-2 text-sm font-bold uppercase tracking-wide text-charcoal"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-            <ItemChecker />
-          </div>
-        ) : null}
+      <PageView page={page} />
+      <ContentBlocks blocks={blocks} />
 
-        {slug === "pricing" ? <PricingView /> : null}
-
-        {slug === "service-areas" ? (
-          <div className="mb-10">
-            <ServiceAreaFinder />
-          </div>
-        ) : null}
-
-        {slug === "faqs" && faqs.length ? (
-          <div className="mb-10">
-            <FaqAccordion items={faqs} />
-          </div>
-        ) : null}
-
-        {slug === "junk-gallery" ? (
-          <div className="space-y-8">
-            <p className="max-w-3xl text-ink/80">
-              From cluttered garages to full property cleanouts, we help
-              homeowners and businesses reclaim their space with fast, reliable
-              junk removal services.
-            </p>
-            <nav className="flex flex-wrap gap-2" aria-label="Photo albums">
-              {GALLERY_ALBUMS.map((album) => (
-                <a
-                  key={album.id}
-                  href={`#${album.id}`}
-                  className="rounded-full border-2 border-charcoal bg-khaki px-4 py-2 text-sm font-bold uppercase tracking-wide text-charcoal hover:bg-sand"
-                >
-                  {album.title}
-                </a>
-              ))}
-            </nav>
-            {GALLERY_ALBUMS.map((album) => (
-              <section key={album.id} id={album.id} className="scroll-mt-28 space-y-3">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-display text-3xl text-charcoal">{album.title}</h2>
-                  {album.href ? (
-                    <Link href={album.href} className="text-sm font-bold uppercase tracking-wide text-rust hover:underline">
-                      About this service
-                    </Link>
-                  ) : null}
-                </div>
-                <GalleryGrid images={album.images} />
-              </section>
-            ))}
-          </div>
-        ) : null}
-
-        {slug === "before-after-transformations" ? (
-          <div className="space-y-8">
-            <p className="max-w-3xl text-ink/80">
-              See real before and after junk removal photos from Ruff Removal Co.
-              across Bothell, Snohomish County, and King County.
-            </p>
-            <GalleryGrid
-              images={[
-                { src: "/images/before-after/01.webp", alt: "Before and after storage unit cleanout" },
-                { src: "/images/before-after/02.webp", alt: "Before and after junk removal" },
-                { src: "/images/before-after/03.webp", alt: "Before and after junk removal" },
-                { src: "/images/before-after/04.webp", alt: "Before and after junk removal" },
-                { src: "/images/before-after/05.webp", alt: "Before and after junk removal" },
-                { src: "/images/before-after/06.webp", alt: "Before and after property cleanout" },
-                { src: "/images/before-after/07.webp", alt: "Before and after shed removal" },
-              ]}
-            />
-          </div>
-        ) : null}
-
-        {slug === "video-transformations" ? (
-          <div className="space-y-8">
-            <p className="max-w-3xl text-ink/80">
-              Watch-style transformation stills from real Ruff Removal Co. jobs
-              in Bothell, Snohomish County, and King County.
-            </p>
-            <GalleryGrid
-              images={[
-                { src: "/images/video/01.webp", alt: "Junk removal transformation 1" },
-                { src: "/images/video/02.webp", alt: "Junk removal transformation 2" },
-                { src: "/images/video/03.webp", alt: "Junk removal transformation 3" },
-                { src: "/images/video/04.webp", alt: "Junk removal transformation 4" },
-              ]}
-            />
-          </div>
-        ) : null}
-
-        {slug === "contact-us" ? (
-          <div className="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="border-2 border-charcoal bg-cream p-4 shadow-[6px_6px_0_#141413] sm:p-6">
-              <h2 className="font-display text-3xl text-charcoal">Get Your Free Junk Removal Quote</h2>
-              <p className="mt-3 text-ink/80">
-                Call, text, email, or book online. The owner answers the phone.
-                We will get back to you as quickly as possible with a free,
-                no-obligation quote.
-              </p>
-              <ul className="mt-5 space-y-2 text-sm">
-                <li>
-                  Phone:{" "}
-                  <a className="font-semibold text-rust" href={`tel:${SITE.phoneTel}`}>
-                    {SITE.phoneDisplay}
-                  </a>
-                </li>
-                <li>
-                  Email:{" "}
-                  <a className="font-semibold text-rust" href={`mailto:${SITE.email}`}>
-                    {SITE.email}
-                  </a>
-                </li>
-                <li>Hours: {SITE.hours}</li>
-                <li>Licensed & insured</li>
-                <li>Credit and debit cards via Stripe</li>
-              </ul>
-              <div className="mt-6">
-                <CtaButtons />
-              </div>
-            </div>
-            <form
-              className="border-2 border-charcoal bg-cream p-4 sm:p-6"
-              action={`mailto:${SITE.email}`}
-              method="post"
-              encType="text/plain"
-            >
-              <h2 className="font-display text-3xl text-charcoal">Tell us about your project</h2>
-              <label className="mt-4 block text-sm font-medium text-charcoal">
-                Name
-                <input name="name" className="mt-1 w-full border-2 border-charcoal bg-paper px-3 py-2" />
-              </label>
-              <label className="mt-3 block text-sm font-medium text-charcoal">
-                Phone
-                <input name="phone" className="mt-1 w-full border-2 border-charcoal bg-paper px-3 py-2" />
-              </label>
-              <label className="mt-3 block text-sm font-medium text-charcoal">
-                What do you need removed?
-                <textarea name="details" rows={5} className="mt-1 w-full border-2 border-charcoal bg-paper px-3 py-2" />
-              </label>
-              <button
-                type="submit"
-                className="btn-orange mt-4 px-5 py-3 text-sm font-bold uppercase tracking-wide"
-              >
-                Email {SITE.email}
-              </button>
-            </form>
-          </div>
-        ) : null}
-
-        {slug === "about-us" ? (
-          <div className="mb-10 space-y-8">
-            <MeetThePack />
-            <div className="grid gap-4 sm:grid-cols-3">
-              <Image
-                src="/images/about/family.webp"
-                alt="The Ruff Removal Co. family"
-                width={600}
-                height={700}
-                className="h-64 w-full border-2 border-charcoal object-cover"
-              />
-              <Image
-                src="/images/about/about-1.jpg"
-                alt="Ruff Removal Co. family in the dump truck"
-                width={800}
-                height={500}
-                className="h-64 w-full border-2 border-charcoal object-cover"
-              />
-              <Image
-                src="/images/team/ruff-truck-hero.webp"
-                alt="Ruff Removal Co. wrapped dump truck"
-                width={800}
-                height={500}
-                className="h-64 w-full border-2 border-charcoal object-cover"
-              />
-            </div>
-          </div>
-        ) : null}
-
-        {slug !== "services" &&
-        slug !== "pricing" &&
-        slug !== "junk-gallery" &&
-        slug !== "before-after-transformations" &&
-        slug !== "video-transformations" &&
-        slug !== "contact-us" &&
-        slug !== "faqs" ? (
-          <ContentBlocks
-            blocks={page.blocks.filter(
-              (block) =>
-                !(
-                  block.type === "p" &&
-                  (block.text === "Contact Us Call Now" ||
-                    block.text.startsWith("Name Email Phone Number"))
-                ),
-            )}
-          />
-        ) : null}
-
-        {slug === "contact-us" ? (
-          <ContentBlocks
-            blocks={page.blocks.filter(
-              (block) =>
-                !(
-                  (block.type === "p" &&
-                    (block.text.startsWith("Fill out the form below") ||
-                      block.text.startsWith("Name Email Phone Number") ||
-                      block.text.startsWith("Ready to book your removal today"))) ||
-                  (block.type === "h3" &&
-                    (block.text === "Request Your Quote" ||
-                      block.text.startsWith("Ready to book your removal today")))
-                ),
-            )}
-          />
-        ) : null}
-
-        {slug === "faqs" ? (
-          <ContentBlocks
-            blocks={page.blocks.filter((block) => block.type !== "faq")}
-          />
-        ) : null}
-
-        {page.kind === "city" && page.city ? <CityLinks slug={slug} city={page.city} /> : null}
-
-        {page.photoCredit ? (
-          <p className="mt-8 text-xs text-ink/50">{page.photoCredit}</p>
-        ) : null}
-
-        <div className="mt-12 border-4 border-charcoal bg-charcoal px-6 py-8 text-cream">
-          <h2 className="font-display text-3xl">Ready to clear your space?</h2>
-          <p className="mt-2 text-cream/80">
-            Call or text{" "}
-            <a href={`tel:${SITE.phoneTel}`} className="font-bold underline">
-              {SITE.phoneDisplay}
-            </a>
-            , or book online. We are open 24 hours, 7 days a week.
-          </p>
-          <div className="mt-5">
-            <CtaButtons tone="dark" />
+      {page.kind === "city" && page.city ? (
+        <div className="bg-white">
+          <div className={BAND}>
+            <CityLinks slug={slug} city={page.city} />
+            {page.photoCredit ? <p className="mt-8 text-center text-xs text-ink/60">{page.photoCredit}</p> : null}
           </div>
         </div>
-      </section>
+      ) : null}
+
+      <CallBand
+        title={
+          <h2 className={BAND_HEADING}>
+            Ready to clear <span className={BAND_ACCENT}>your space?</span>
+          </h2>
+        }
+      >
+        <p>
+          Call or text{" "}
+          <a href={`tel:${SITE.phoneTel}`} className="whitespace-nowrap font-bold underline">
+            {SITE.phoneDisplay}
+          </a>
+          , or book online. We are open 24 hours, 7 days a week.
+        </p>
+      </CallBand>
     </>
   );
 }

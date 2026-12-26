@@ -63,7 +63,7 @@ export function HomeHero() {
 
   return (
     <section
-      data-video-hero=""
+      data-photo-top=""
       className="relative isolate -mt-[88px] flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-charcoal text-white lg:min-h-svh"
     >
       <picture>

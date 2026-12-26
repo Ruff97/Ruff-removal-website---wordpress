@@ -13,7 +13,7 @@ function onScroll(changed: () => void) {
 
 /**
  * 88px tall on every page; the truck tool pins itself right below it.
- * It is charcoal, except at the top of a page that opens with a full-screen
+ * It is charcoal, except at the top of a page that opens with a photo or
  * video: there it is see-through (see .site-header in globals.css).
  */
 export function Header() {

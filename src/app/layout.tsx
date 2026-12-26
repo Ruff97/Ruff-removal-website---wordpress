@@ -41,7 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${figtree.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-paper text-ink">
+      <body className="flex min-h-full flex-col bg-white text-ink">
         <JsonLd data={localBusinessJsonLd()} />
         <Header />
         <main className="flex-1">{children}</main>

@@ -1,5 +1,5 @@
 /**
- * The site's look, written once for the pricing module and the home page: a
+ * The site's look, written once for the pricing module and every page: a
  * white backdrop with no frame, thin lines, round corners, and rust for the
  * action that matters.
  * Each value is a complete Tailwind class string.
@@ -15,6 +15,12 @@ export const FOCUS_RING_ON_DARK = "focus-visible:outline-2 focus-visible:outline
 export const EYEBROW = "text-xs font-bold uppercase tracking-[0.16em] text-rust";
 /** The heavy headline face. Add a size. */
 export const DISPLAY = "font-display leading-tight text-charcoal";
+/** The centered headline that opens a section. Put its last few words in ACCENT. */
+export const HEADING = "text-center font-display text-4xl leading-[1.1] text-charcoal sm:text-5xl lg:text-6xl";
+/** The words of a headline that take the rust and slide in. */
+export const ACCENT = "slide-in text-rust";
+/** The main text of a page. */
+export const PROSE = "text-base leading-7 text-ink/75 sm:text-lg sm:leading-8";
 /** A small bold label over a group, as in "IN THE TRUCK". */
 export const SUBHEAD = "text-sm font-bold uppercase tracking-wide text-charcoal";
 export const NOTE = "text-sm leading-6 text-ink/75";
@@ -28,6 +34,10 @@ export const PANEL = "rounded-[20px] border border-charcoal/10 bg-white shadow-[
 export const SOFT_CARD = "rounded-[20px] bg-mist shadow-[0_4px_12px_-4px_rgba(20,20,19,0.2)]";
 /** A quiet tile, such as an item that can be tapped. */
 export const TILE = "rounded-xl border-2 border-charcoal/10 bg-white hover:border-rust";
+/** An outlined tile that opens a page, as in the grid of cities. */
+export const LINK_TILE = "flex h-full min-h-16 items-center justify-center rounded-[14px] border-[1.5px] border-rust bg-white px-1.5 py-2 text-balance text-center text-sm font-bold leading-5 text-rust transition-colors hover:bg-rust hover:text-white";
+/** A photo or video that floats on the page. */
+export const PHOTO = "overflow-hidden rounded-[20px] shadow-[0_20px_50px_-20px_rgba(20,20,19,0.45)]";
 /** A row or tile that is chosen or filled. */
 export const TILE_ON = "rounded-xl border-2 border-rust bg-cream";
 export const DIVIDER = "border-charcoal/10";
@@ -46,6 +56,8 @@ export const BUTTON_PILL = `${PILL_BASE} bg-orange-hot text-white hover:bg-rust 
 export const BUTTON_PILL_QUIET = `${PILL_BASE} border border-charcoal/25 bg-white text-charcoal hover:border-charcoal ${FOCUS_RING}`;
 export const BUTTON_PILL_DARK = `${PILL_BASE} bg-charcoal text-white hover:bg-ink ${FOCUS_RING}`;
 export const LINK = `font-semibold text-rust underline underline-offset-2 hover:text-charcoal ${FOCUS_RING}`;
+/** "See all" under a section. Follow the words with an arrow. */
+export const ARROW_LINK = "inline-flex min-h-11 items-center gap-2 text-lg font-bold text-rust hover:underline";
 /** The round minus and plus buttons. 44px so a thumb can hit them. */
 export const STEPPER_BUTTON = `inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-charcoal/25 bg-white font-bold text-charcoal hover:border-charcoal aria-disabled:cursor-not-allowed aria-disabled:border-charcoal/15 aria-disabled:text-ink/40 aria-disabled:hover:border-charcoal/15 ${FOCUS_RING}`;
 
