@@ -8,11 +8,11 @@ const ITEMS = [
 
 export function TrustBar() {
   return (
-    <div className="border-y-2 border-charcoal bg-sand">
-      <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-3 text-xs font-bold uppercase tracking-wide text-charcoal">
+    <div className="bg-white px-4">
+      <ul className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 border-y border-charcoal/15 py-5 text-sm font-bold text-charcoal">
         {ITEMS.map((item) => (
           <li key={item} className="flex items-center gap-2">
-            <span className="inline-block h-2 w-2 bg-rust" aria-hidden="true" />
+            <span className="text-rust" aria-hidden="true">✦</span>
             {item}
           </li>
         ))}

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PhoneIcon } from "@/components/Header";
+import { ScriptLine } from "@/components/ScriptLine";
 import { SITE } from "@/lib/site";
 
 /** Things people ask us to haul. All of them are on the "yes" list in HAUL_ITEMS. */
@@ -89,7 +90,7 @@ export function HomeHero() {
       </p>
 
       <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-center px-4 pb-5 pt-24 sm:px-6 sm:pb-8 sm:pt-28 xl:px-24">
-        <p className="hero-rise font-script text-3xl text-sand sm:text-4xl lg:text-5xl">We haul the ruff stuff</p>
+        <ScriptLine className="hero-rise text-3xl text-sand sm:text-4xl lg:text-5xl">We haul the ruff stuff</ScriptLine>
         <h1 className="mt-3 font-display text-[clamp(2.875rem,13.2vw,4.5rem)] leading-[0.98] sm:text-7xl lg:text-8xl xl:text-[7rem]">
           <span className="-mb-[0.12em] block overflow-hidden pb-[0.22em]">
             <span className="hero-line block">Junk removal</span>

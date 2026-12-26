@@ -21,6 +21,7 @@
   --color-khaki: #e3d7ad;
   --color-cream: #f5efe4;
   --color-paper: #f3ead3;
+  --color-mist: #f2f1ee;
   --color-rust: #8c431c;
   --color-sienna: #9a4b22;
   --color-charcoal: #141413;
@@ -174,8 +175,22 @@ body:has([data-video-hero]) .site-header:not([data-solid]) {
   }
 }
 
-.splatter-band {
-  background-color: #d8c892;
+/* ---- Home page, below the services ---- */
+/* A very large, very pale curve that leans in from one side of a white section. It
+   narrows to nothing at the top and bottom, so it never ends in a hard line. */
+.curve-left,
+.curve-right {
+  background-color: white;
+  background-image: radial-gradient(46vw 50% at 0 50%, #f8f7f4 99.8%, transparent);
+}
+
+.curve-right {
+  background-image: radial-gradient(46vw 50% at 100% 50%, #f8f7f4 99.8%, transparent);
+}
+
+/* The video's fine diagonal lines, for a plain dark section. */
+.pinstripe {
+  background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.035) 0 2px, transparent 2px 12px);
 }
 
 .camo-panel {
@@ -232,7 +247,3 @@ summary::-webkit-details-marker {
   color: #8c431c;
 }
 
-@keyframes review-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}

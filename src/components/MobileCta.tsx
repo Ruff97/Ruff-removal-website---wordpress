@@ -2,11 +2,11 @@ import { SITE } from "@/lib/site";
 
 export function MobileCta() {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 border-t-4 border-charcoal bg-charcoal p-3 lg:hidden">
+    <div className="fixed inset-x-0 bottom-0 z-40 bg-charcoal p-3 lg:hidden">
       <div className="mx-auto flex max-w-6xl gap-2">
         <a
           href={`tel:${SITE.phoneTel}`}
-          className="btn-orange flex-1 px-4 py-3 text-center text-sm font-bold uppercase tracking-wide"
+          className="btn-orange flex-1 rounded-full px-4 py-3 text-center text-base font-bold"
         >
           Call Now
         </a>
@@ -14,7 +14,7 @@ export function MobileCta() {
           href={SITE.bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 border-2 border-khaki bg-khaki px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-charcoal"
+          className="flex-1 rounded-full bg-khaki px-4 py-3 text-center text-base font-bold text-charcoal"
         >
           Book Online
         </a>

@@ -1,6 +1,7 @@
 /**
- * The site's look, written once for the pricing module: a white backdrop with
- * no frame, thin lines, round corners, and rust for the action that matters.
+ * The site's look, written once for the pricing module and the home page: a
+ * white backdrop with no frame, thin lines, round corners, and rust for the
+ * action that matters.
  * Each value is a complete Tailwind class string.
  */
 
@@ -23,6 +24,8 @@ export const ERROR_TEXT = "text-red-800";
 /* ---- Surfaces ---- */
 /** A card. */
 export const PANEL = "rounded-[20px] border border-charcoal/10 bg-white shadow-[0_10px_40px_-12px_rgba(20,20,19,0.18)]";
+/** A soft gray card that floats on white, for reviews, steps, questions and search boxes. */
+export const SOFT_CARD = "rounded-[20px] bg-mist shadow-[0_4px_12px_-4px_rgba(20,20,19,0.2)]";
 /** A quiet tile, such as an item that can be tapped. */
 export const TILE = "rounded-xl border-2 border-charcoal/10 bg-white hover:border-rust";
 /** A row or tile that is chosen or filled. */
@@ -37,6 +40,11 @@ export const BUTTON_PRIMARY = `${BUTTON_BASE} bg-orange-hot text-white hover:bg-
 export const BUTTON_QUIET = `${BUTTON_BASE} border-2 border-charcoal/20 bg-white text-charcoal hover:border-charcoal ${FOCUS_RING}`;
 /** A strong second choice, such as "Call". */
 export const BUTTON_DARK = `${BUTTON_BASE} border-2 border-charcoal bg-charcoal text-sand hover:bg-ink ${FOCUS_RING}`;
+const PILL_BASE = "inline-flex min-h-12 items-center justify-center rounded-full px-6 py-2.5 text-center text-base font-bold transition-colors";
+/** The same buttons in sentence case, for the rest of the page. */
+export const BUTTON_PILL = `${PILL_BASE} bg-orange-hot text-white hover:bg-rust ${FOCUS_RING}`;
+export const BUTTON_PILL_QUIET = `${PILL_BASE} border border-charcoal/25 bg-white text-charcoal hover:border-charcoal ${FOCUS_RING}`;
+export const BUTTON_PILL_DARK = `${PILL_BASE} bg-charcoal text-white hover:bg-ink ${FOCUS_RING}`;
 export const LINK = `font-semibold text-rust underline underline-offset-2 hover:text-charcoal ${FOCUS_RING}`;
 /** The round minus and plus buttons. 44px so a thumb can hit them. */
 export const STEPPER_BUTTON = `inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-charcoal/25 bg-white font-bold text-charcoal hover:border-charcoal aria-disabled:cursor-not-allowed aria-disabled:border-charcoal/15 aria-disabled:text-ink/40 aria-disabled:hover:border-charcoal/15 ${FOCUS_RING}`;

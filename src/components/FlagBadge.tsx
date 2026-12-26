@@ -5,7 +5,7 @@ export function FlagBadge({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 border border-charcoal bg-khaki px-2 py-1 text-charcoal ${
+      className={`inline-flex items-center gap-2 rounded-full bg-khaki px-3 py-1 text-charcoal ${
         compact ? "text-xs" : "text-sm"
       } font-bold uppercase tracking-[0.14em]`}
     >

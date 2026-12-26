@@ -1,14 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FlagBadge } from "@/components/FlagBadge";
-import { SplatterBand } from "@/components/SplatterBand";
 import { SocialLinks } from "@/components/SocialLinks";
 import { CITIES, NAV, SERVICES, SITE } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-charcoal pb-24 text-cream lg:pb-0">
-      <SplatterBand />
+    <footer className="mt-auto border-t border-white/10 bg-charcoal pb-24 text-cream lg:pb-0">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
         <div className="md:col-span-1">
           <Image
