@@ -127,7 +127,7 @@ export function ReviewStep({ pieces, estimate, address, contact, onBack, onEdit,
               <ul className="grid gap-x-6 gap-y-2 @md:grid-cols-2">
                 {lines.map((line) => (
                   <li key={line.itemId} className="flex items-center gap-3">
-                    <span className="flex size-10 shrink-0 items-center justify-center border-2 border-charcoal/20 bg-paper p-1">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-charcoal/15 bg-white p-1">
                       <ItemIcon id={line.itemId} className="max-h-full max-w-full" />
                     </span>
                     <span className="min-w-0 leading-snug text-ink">{loadLineText(line)}</span>
@@ -166,7 +166,7 @@ export function ReviewStep({ pieces, estimate, address, contact, onBack, onEdit,
           </Block>
         </div>
 
-        <section aria-labelledby={estimateTitleId} className="self-start border-2 border-charcoal bg-paper p-4 sm:p-5">
+        <section aria-labelledby={estimateTitleId} className="self-start rounded-2xl bg-cream p-4 sm:p-5">
           <h3 id={estimateTitleId} className={EYEBROW}>
             Ballpark estimate
           </h3>
@@ -208,7 +208,7 @@ export function ReviewStep({ pieces, estimate, address, contact, onBack, onEdit,
         </section>
       </div>
 
-      <p role="alert" className={`text-sm leading-5 ${ERROR_TEXT} ${result && !result.ok ? "mt-4 border-2 border-red-800 bg-paper px-3 py-2 font-semibold" : ""}`}>
+      <p role="alert" className={`text-sm leading-5 ${ERROR_TEXT} ${result && !result.ok ? "mt-4 rounded-xl border-2 border-red-800 bg-white px-3 py-2 font-semibold" : ""}`}>
         {result && !result.ok ? (
           <>
             {result.message} Please try again, or call or text {SITE.phoneDisplay}.

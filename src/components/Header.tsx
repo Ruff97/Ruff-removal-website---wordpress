@@ -2,55 +2,65 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { FlagBadge } from "@/components/FlagBadge";
 import { NAV, SITE } from "@/lib/site";
 
+function onScroll(changed: () => void) {
+  window.addEventListener("scroll", changed, { passive: true });
+  return () => window.removeEventListener("scroll", changed);
+}
+
+/**
+ * 88px tall on every page; the truck tool pins itself right below it.
+ * It is charcoal, except at the top of a page that opens with a full-screen
+ * video: there it is see-through (see .site-header in globals.css).
+ */
 export function Header() {
   const [open, setOpen] = useState(false);
+  const scrolled = useSyncExternalStore(onScroll, () => window.scrollY > 24, () => false);
 
   return (
-    <header className="sticky top-0 z-40 border-b-4 border-charcoal bg-charcoal text-cream">
-      <div className="splatter-band h-2 w-full" aria-hidden="true" />
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="inline-flex bg-khaki px-2 py-1">
-            <Image
-              src="/images/brand/logo.webp"
-              alt="Ruff Removal Co. logo"
-              width={168}
-              height={74}
-              className="h-11 w-auto"
-              priority
-            />
-          </span>
+    <header data-solid={scrolled || open ? "" : undefined} className="site-header sticky top-0 z-40 text-white">
+      <div className="mx-auto flex h-[88px] max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-6 xl:px-10">
+        <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
+          <Image
+            src="/images/brand/logo-light.webp"
+            alt="Ruff Removal Co. logo"
+            width={934}
+            height={409}
+            sizes="140px"
+            className="h-[52px] w-auto sm:h-[60px]"
+            priority
+          />
         </Link>
-        <nav className="hidden items-center gap-4 text-xs font-semibold uppercase tracking-wide text-khaki xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 text-[0.9375rem] font-semibold xl:flex">
           {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="whitespace-nowrap hover:text-orange-hot">
+            <Link key={item.href} href={item.href} className="whitespace-nowrap py-2 transition-colors hover:text-sand">
               {item.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 xl:flex">
+        <div className="hidden items-center gap-5 xl:flex">
           <a
             href={`tel:${SITE.phoneTel}`}
-            className="btn-orange whitespace-nowrap px-3 py-2 text-sm font-bold uppercase tracking-wide"
+            className="flex items-center gap-2 whitespace-nowrap py-2 text-[0.9375rem] font-bold transition-colors hover:text-sand"
           >
+            <PhoneIcon />
             {SITE.phoneDisplay}
           </a>
           <a
             href={SITE.bookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="whitespace-nowrap border-2 border-khaki px-3 py-2 text-sm font-bold uppercase tracking-wide text-khaki hover:bg-white/10"
+            className="btn-orange btn-shine whitespace-nowrap rounded-full px-6 py-3 text-[0.9375rem] font-bold"
           >
             Book Online
           </a>
         </div>
         <button
           type="button"
-          className="border-2 border-khaki px-3 py-2 text-sm font-bold uppercase tracking-wide text-khaki xl:hidden"
+          className="min-h-11 rounded-full border border-white/40 bg-charcoal/30 px-5 text-sm font-bold xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
@@ -59,29 +69,29 @@ export function Header() {
         </button>
       </div>
       {open ? (
-        <div id="mobile-nav" className="border-t border-khaki/20 bg-ink px-4 py-4 xl:hidden">
+        <div
+          id="mobile-nav"
+          className="absolute inset-x-0 top-full max-h-[calc(100svh-88px)] overflow-y-auto border-t border-white/10 bg-charcoal px-4 pb-28 pt-4 xl:hidden"
+        >
           <div className="mb-3">
             <FlagBadge />
           </div>
-          <nav className="flex flex-col gap-3 text-base font-semibold uppercase tracking-wide text-khaki">
+          <nav aria-label="Main" className="flex flex-col text-lg font-semibold">
             {NAV.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+              <Link key={item.href} href={item.href} className="py-2.5" onClick={() => setOpen(false)}>
                 {item.label}
               </Link>
             ))}
           </nav>
           <div className="mt-4 flex flex-col gap-2">
-            <a
-              href={`tel:${SITE.phoneTel}`}
-              className="btn-orange px-4 py-3 text-center text-sm font-bold uppercase tracking-wide"
-            >
+            <a href={`tel:${SITE.phoneTel}`} className="btn-orange rounded-full px-4 py-3 text-center font-bold">
               Call {SITE.phoneDisplay}
             </a>
             <a
               href={SITE.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="border-2 border-khaki px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-khaki"
+              className="rounded-full border border-white/40 px-4 py-3 text-center font-bold"
             >
               Book Online
             </a>
@@ -89,5 +99,13 @@ export function Header() {
         </div>
       ) : null}
     </header>
+  );
+}
+
+export function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M4.2 1.9c.6-.5 1.5-.4 2 .3l1.7 2.4c.4.6.4 1.4-.1 1.9l-1 1.1c.9 1.9 2.4 3.4 4.3 4.3l1.1-1c.5-.5 1.3-.5 1.9-.1l2.4 1.7c.7.5.8 1.4.3 2l-1.1 1.5c-.6.8-1.6 1.2-2.6.9C7.500 15.600 3.300 11.400 1.900 5.800c-.3-1 .1-2 .9-2.600z" />
+    </svg>
   );
 }

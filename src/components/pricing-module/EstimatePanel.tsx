@@ -79,15 +79,15 @@ function FillMeter({ estimate }: { estimate: Estimate }) {
         <p className={`${DISPLAY} shrink-0 text-2xl`}>
           <span className="tabular-nums">{pct}%</span> <span className="text-base">full</span>
         </p>
-        <p className="border-2 border-charcoal bg-sand px-2 py-0.5 text-xs font-bold uppercase leading-5 tracking-wide text-charcoal">{estimate.loadName ?? "Empty truck"}</p>
+        <p className="rounded-full bg-sand px-3 py-0.5 text-xs font-bold uppercase leading-5 tracking-wide text-charcoal">{estimate.loadName ?? "Empty truck"}</p>
       </div>
-      <div className="relative mt-3 border-2 border-charcoal bg-paper">
+      <div className="relative mt-3 overflow-hidden rounded-full bg-charcoal/10">
         <FillBar estimate={estimate} className="h-4" />
         {TICKS.filter((tick) => tick.at < 100).map((tick) => (
           <span
             key={tick.at}
             aria-hidden="true"
-            className={`absolute inset-y-0 w-0.5 -translate-x-1/2 ${estimate.fillPct > tick.at ? "bg-paper" : "bg-charcoal"}`}
+            className={`absolute inset-y-0 w-0.5 -translate-x-1/2 ${estimate.fillPct > tick.at ? "bg-white/70" : "bg-charcoal/40"}`}
             style={{ left: `${tick.at}%` }}
           />
         ))}
@@ -132,7 +132,7 @@ function StepButton({ label, blocked, onPress, children }: { label: string; bloc
       aria-label={label}
       aria-disabled={blocked || undefined}
       onClick={onPress}
-      className={`${STEPPER_BUTTON} shrink-0 active:bg-khaki aria-disabled:active:bg-paper ${FADE}`}
+      className={`${STEPPER_BUTTON} shrink-0 active:bg-sand aria-disabled:active:bg-white ${FADE}`}
     >
       {children}
     </button>
@@ -141,7 +141,7 @@ function StepButton({ label, blocked, onPress, children }: { label: string; bloc
 
 function CheckRow({ checked, disabled, onChange, title, note }: { checked: boolean; disabled: boolean; onChange: (checked: boolean) => void; title: string; note: string }) {
   return (
-    <label className={`flex cursor-pointer items-start gap-3 px-3 py-2.5 ${checked ? TILE_ON : "border-2 border-charcoal/20 bg-paper"}`}>
+    <label className={`flex cursor-pointer items-start gap-3 px-3 py-2.5 ${checked ? TILE_ON : "rounded-xl border-2 border-charcoal/10 bg-white"}`}>
       <input type="checkbox" checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} className={`mt-0.5 size-5 shrink-0 accent-rust ${FOCUS_RING}`} />
       <span>
         <span className="block text-sm font-bold leading-5 text-charcoal">{title}</span>
@@ -311,7 +311,7 @@ export function EstimatePanel({
                 <li key={row.key} className={`${TILE_ON} p-2`}>
                   {/* On the narrowest phones the buttons drop under the name, so the name has room to stay in whole words. */}
                   <div className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-x-2 gap-y-2.5 @[17rem]:grid-cols-[2.25rem_minmax(0,1fr)_auto] @[20rem]:grid-cols-[2.75rem_minmax(0,1fr)_auto] @[20rem]:gap-x-2.5">
-                    <span className="flex h-9 w-9 items-center justify-center bg-paper p-1 @[20rem]:h-11 @[20rem]:w-11">
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white p-1 @[20rem]:h-11 @[20rem]:w-11">
                       <ItemIcon id={row.itemId} className="h-full w-full" />
                     </span>
                     <div className="min-w-0">
@@ -353,7 +353,7 @@ export function EstimatePanel({
                         value={extras.stairs[row.itemId] ?? 0}
                         disabled={busy}
                         onChange={(event) => onExtras({ ...extras, stairs: { ...extras.stairs, [row.itemId]: Number(event.target.value) } })}
-                        className={`h-11 shrink-0 border-2 border-charcoal bg-paper px-2 text-base font-bold ${FOCUS_RING}`}
+                        className={`h-11 shrink-0 rounded-lg border-2 border-charcoal/45 bg-white px-2 text-base font-bold ${FOCUS_RING}`}
                       >
                         {Array.from({ length: MAX_FLIGHTS + 1 }, (_, flights) => (
                           <option key={flights} value={flights}>
@@ -364,7 +364,7 @@ export function EstimatePanel({
                     </label>
                   ) : null}
                   {blockedMessage && blocked?.row === row.key ? (
-                    <p className="mt-2 border-l-4 border-rust bg-paper px-3 py-2 text-sm font-semibold leading-5 text-charcoal">{blockedMessage}</p>
+                    <p className="mt-2 border-l-4 border-rust bg-white px-3 py-2 text-sm font-semibold leading-5 text-charcoal">{blockedMessage}</p>
                   ) : null}
                 </li>
               );
@@ -397,7 +397,7 @@ export function EstimatePanel({
       {estimate.notices.length > 0 ? (
         <ul className="mt-4 space-y-2">
           {estimate.notices.map((notice) => (
-            <li key={notice.key} className="flex gap-2.5 border-2 border-charcoal/20 bg-paper px-3 py-2.5 text-sm leading-5">
+            <li key={notice.key} className="flex gap-2.5 rounded-xl bg-cream px-3 py-2.5 text-sm leading-5">
               <svg viewBox="0 0 20 20" className="mt-0.5 h-4 w-4 shrink-0 text-rust" aria-hidden="true" focusable="false">
                 <rect width="20" height="20" fill="currentColor" />
                 <path d="M10 8.5V15M10 4.5V7" stroke="var(--color-paper)" strokeWidth="2.5" />
@@ -455,7 +455,7 @@ const POP_CSS = `
 export function EstimateStrip({ estimate }: { estimate: Estimate }) {
   const empty = estimate.pieceCount === 0;
   return (
-    <div className="@container relative flex h-14 items-center justify-between gap-3 overflow-hidden border-2 border-charcoal bg-charcoal px-3 pt-2 text-sand">
+    <div className="@container relative flex h-14 items-center justify-between gap-3 overflow-hidden rounded-xl bg-charcoal px-3 pt-2 text-sand">
       <FillBar estimate={estimate} className="absolute inset-x-0 top-0 h-2 bg-khaki" />
       {empty ? (
         <>

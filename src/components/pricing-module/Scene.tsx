@@ -13,7 +13,6 @@ import {
   BedFrontLayer,
   CabLayer,
   ChassisLayer,
-  GroundLayer,
   HoistLayer,
   TailgateLayer,
   TruckShadow,
@@ -44,7 +43,6 @@ const START_SHARE = 0.6;
 const START_POSE: TruckPose = { tilt: 0, gate: 0, panel: 1 };
 
 // These never change, so they sit out the redraws a moving bed causes.
-const Ground = memo(GroundLayer);
 const Shadow = memo(TruckShadow);
 const Chassis = memo(ChassisLayer);
 const Cab = memo(CabLayer);
@@ -108,9 +106,9 @@ const TyreSmoke = memo(function TyreSmoke() {
     <>
       <defs>
         <radialGradient id="pm-smoke">
-          <stop offset="0" stopColor="#fffaf0" stopOpacity="0.9" />
-          <stop offset="0.45" stopColor="#fffaf0" stopOpacity="0.62" />
-          <stop offset="1" stopColor="#fffaf0" stopOpacity="0" />
+          <stop offset="0" stopColor="#a8a39a" stopOpacity="0.8" />
+          <stop offset="0.45" stopColor="#b9b4ab" stopOpacity="0.5" />
+          <stop offset="1" stopColor="#c9c5bd" stopOpacity="0" />
         </radialGradient>
       </defs>
       {SMOKE_TYRES.flatMap((_, source) =>
@@ -279,10 +277,11 @@ export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, o
   return (
     <div
       ref={containerRef}
-      className={`relative overflow-hidden border-2 border-charcoal bg-gradient-to-b from-paper to-sand ${className ?? ""}`}
+      // Nothing frames the truck. It is only cut off above and below, so it can drive in from the edge of the window.
+      className={`relative [clip-path:inset(0_-100vw)] ${className ?? ""}`}
     >
       <svg
-        className="absolute inset-0 h-full w-full select-none"
+        className="absolute inset-0 h-full w-full select-none overflow-visible"
         role="img"
         aria-label="A Ruff Removal Co. truck. Its bed shows the items you have picked."
       >
@@ -293,7 +292,6 @@ export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, o
           </clipPath>
         </defs>
         <g ref={cameraRef} style={{ visibility: "hidden" }}>
-          <Ground />
           <g ref={skidRef} style={{ display: "none" }}>
             <SkidMarks />
           </g>
@@ -336,7 +334,7 @@ export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, o
           </svg>
         </div>
       </div>
-      <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full">
+      <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible">
         <g ref={smokeRef} style={{ display: "none" }}>
           <TyreSmoke />
         </g>
@@ -350,7 +348,7 @@ export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, o
             // A click with no pointer behind it came from the keyboard or a screen reader.
             if (event.detail === 0) onSkipFocus?.();
           }}
-          className={`absolute right-3 top-3 inline-flex min-h-11 items-center border-2 border-charcoal bg-paper px-3 py-2 text-sm font-bold uppercase tracking-wide text-charcoal hover:bg-sand ${FOCUS_RING}`}
+          className={`absolute right-4 top-2 lg:right-0 inline-flex min-h-11 items-center rounded-full border border-charcoal/25 bg-white px-4 py-2 text-sm font-bold text-charcoal hover:border-charcoal ${FOCUS_RING}`}
         >
           Skip
         </button>
@@ -363,12 +361,12 @@ export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, o
           onClick={() => {
             if (!resetOff) onStartOver();
           }}
-          className={`absolute left-2 top-2 inline-flex h-9 items-center gap-1.5 border-2 border-charcoal bg-paper px-2 text-xs font-bold uppercase tracking-wide text-charcoal transition-opacity before:absolute before:-inset-1.5 before:content-[''] motion-reduce:transition-none sm:left-3 sm:top-3 sm:h-10 sm:px-2.5 sm:text-[0.8125rem] ${FOCUS_RING} ${
+          className={`absolute left-4 top-2 lg:left-0 inline-flex h-9 items-center gap-1.5 rounded-full border border-charcoal/25 bg-white px-3 text-xs font-bold text-charcoal transition-opacity before:absolute before:-inset-1.5 before:content-[''] motion-reduce:transition-none sm:h-10 sm:px-3.5 sm:text-[0.8125rem] ${FOCUS_RING} ${
             empty
               ? "pointer-events-none opacity-0 focus-visible:opacity-60"
               : resetOff
                 ? "cursor-not-allowed opacity-60"
-                : "hover:bg-sand active:bg-khaki"
+                : "hover:border-charcoal active:bg-cream"
           }`}
         >
           <svg viewBox="0 0 16 16" className="h-4 w-4" aria-hidden="true" focusable="false">

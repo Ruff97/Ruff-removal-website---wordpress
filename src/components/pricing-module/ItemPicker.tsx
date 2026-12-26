@@ -121,8 +121,8 @@ export function ItemPicker({ pieces, onAdd, disabled = false }: ItemPickerProps)
                 event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
               }}
               onKeyDown={(event) => onTabKeyDown(event, index)}
-              className={`h-11 shrink-0 whitespace-nowrap border-2 border-charcoal px-3.5 text-sm font-bold transition-[background-color,color,border-color] motion-reduce:transition-none ${FOCUS_RING} ${
-                selected ? "bg-charcoal text-sand" : "bg-paper text-charcoal hover:bg-sand"
+              className={`h-11 shrink-0 whitespace-nowrap rounded-full border-2 px-4 text-sm font-bold transition-[background-color,color,border-color] motion-reduce:transition-none ${FOCUS_RING} ${
+                selected ? "border-charcoal bg-charcoal text-white" : "border-charcoal/15 bg-white text-charcoal hover:border-charcoal"
               }`}
             >
               {category.label}
@@ -162,8 +162,8 @@ export function ItemPicker({ pieces, onAdd, disabled = false }: ItemPickerProps)
                         onClick={() => onItem(item.id)}
                         className={`relative flex min-h-[6.75rem] w-full flex-col items-center px-1.5 pb-2 pt-2 text-center transition-[transform,background-color,border-color] duration-150 motion-reduce:transition-none ${FOCUS_RING} ${
                           muted
-                            ? `cursor-not-allowed border-2 text-ink/75 ${count > 0 ? "border-rust/50 bg-sand/50" : "border-charcoal/15 bg-paper/60"}`
-                            : `${count > 0 ? TILE_ON : TILE} text-charcoal active:scale-95 active:bg-sand motion-reduce:active:scale-100`
+                            ? `cursor-not-allowed rounded-xl border-2 text-ink/75 ${count > 0 ? "border-rust/50 bg-cream/60" : "border-charcoal/10 bg-charcoal/[0.03]"}`
+                            : `${count > 0 ? TILE_ON : TILE} text-charcoal active:scale-95 active:bg-cream motion-reduce:active:scale-100`
                         }`}
                       >
                         <span
@@ -183,7 +183,7 @@ export function ItemPicker({ pieces, onAdd, disabled = false }: ItemPickerProps)
                           <>
                             <span
                               aria-hidden="true"
-                              className="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center border-2 border-charcoal bg-orange-hot px-1 text-xs font-bold tabular-nums text-white"
+                              className="absolute -right-2 -top-2 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-white bg-orange-hot px-1 text-xs font-bold tabular-nums text-white"
                             >
                               {count}
                             </span>
@@ -203,7 +203,7 @@ export function ItemPicker({ pieces, onAdd, disabled = false }: ItemPickerProps)
       <p
         role="status"
         className={`mt-3 flex min-h-14 items-center text-sm @md:min-h-10 font-medium leading-5 text-charcoal ${
-          message ? "border-2 border-rust bg-sand px-3 py-1.5" : ""
+          message ? "rounded-xl border-2 border-rust bg-cream px-3 py-1.5" : ""
         }`}
       >
         {message}

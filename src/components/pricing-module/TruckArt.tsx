@@ -28,8 +28,6 @@ const SILVER = "#cdd3da";
 const SILVER_LIGHT = "#f0f2f5";
 const SILVER_SHADE = "#8c95a0";
 /* The ground: a darker tan than the sky's sand, so the horizon shows. */
-const GROUND = "#bfab72";
-const GROUND_EDGE = "#a08c57";
 /* Inside of the bed: a warm grey, so coloured pieces stand out on it. Only seen once the sign turns see-through. */
 const WALL = "#d3cec4";
 const WALL_LIGHT = "#fffaf0";
@@ -58,15 +56,6 @@ const HOIST_TOP = { x: DUMP_PIVOT.x + 532, y: DUMP_PIVOT.y + 5 };
 const HOIST_BARREL = 146;
 
 /* Cab outline. */
-
-export function GroundLayer() {
-  return (
-    <g>
-      <rect x={-4000} y={GROUND_Y} width={10000} height={700} fill={GROUND} />
-      <rect x={-4000} y={GROUND_Y} width={10000} height={3} fill={GROUND_EDGE} />
-    </g>
-  );
-}
 
 export function TruckShadow() {
   const cx = (BED.x + CAB.x + CAB.w) / 2;

@@ -1,7 +1,6 @@
 import type { LoadPiece } from "@/lib/pricing-module/items";
 import {
   BED,
-  BED_FLOOR_Y,
   DUMP_PIVOT,
   GROUND_Y,
   PHOTO_SRC,
@@ -95,10 +94,11 @@ const SWAP_MS = 330;
 export const SWAP_WINDOW_LEFT = -4000;
 
 const CAMERA_WIDE: Rect = { x: 60, y: -150, w: 1680, h: 1200 };
-/** Loading view: the bed fills the width; a taller box shows more sky for pieces to fall through. */
-const LOAD_VIEW_WIDTH = BED.w + 120;
-const LOAD_VIEW_BOTTOM = BED_FLOOR_Y + 70;
-const LOAD_VIEW_HEIGHT = { min: 650, max: 900 };
+/** Loading view: the whole truck, tailgate to nose, on its wheels. A taller box shows more sky for pieces to fall through. */
+const LOAD_VIEW_LEFT = BED.x - 65;
+const LOAD_VIEW_WIDTH = 1490;
+const LOAD_VIEW_BOTTOM = GROUND_Y + 40;
+const LOAD_VIEW_HEIGHT = { min: 820, max: 1100 };
 /** Wide enough for the whole truck (its nose is at x = 1620) with room behind it for the pile. */
 const CAMERA_DUMP: Rect = { x: -300, y: -360, w: 1980, h: GROUND_Y + 480 };
 
@@ -400,7 +400,7 @@ export class SceneController {
     const width = this.el.container.clientWidth || 1;
     const height = this.el.container.clientHeight || 1;
     const h = Math.min(LOAD_VIEW_HEIGHT.max, Math.max(LOAD_VIEW_HEIGHT.min, (LOAD_VIEW_WIDTH * height) / width));
-    return { x: BED.x - 60, y: LOAD_VIEW_BOTTOM - h, w: LOAD_VIEW_WIDTH, h };
+    return { x: LOAD_VIEW_LEFT, y: LOAD_VIEW_BOTTOM - h, w: LOAD_VIEW_WIDTH, h };
   }
 
   // --- sequences ----------------------------------------------------------
@@ -441,8 +441,9 @@ export class SceneController {
     this.photoOpacity = 1;
     this.swap = 0;
     const view = this.visibleWorld();
-    // It starts out of view on the left, at least far enough away to get up to speed.
-    const startDx = Math.min(view.x - DRIVE_IN_NOSE - 60, -SKID_LENGTH - 300);
+    // It starts past the left edge of the window, at least far enough away to get up to speed.
+    const windowLeft = view.x - Math.max(0, this.el.container.getBoundingClientRect().left) / view.scale;
+    const startDx = Math.min(windowLeft - DRIVE_IN_NOSE - 60, -SKID_LENGTH - 300);
     const brakeDx = -SKID_LENGTH;
     const brakeMs = BRAKE_MS;
     // The wheels turn this much more while they slow to a lock. Counting back from it

@@ -437,7 +437,7 @@ export function LocationStep({ value, onChange, onBack, onNext }: LocationStepPr
                 onBlur={closeList}
               />
               {listShown ? (
-                <div ref={popupRef} className="absolute inset-x-0 top-full z-30 mt-1 border-2 border-charcoal bg-paper shadow-[4px_4px_0_#141413]">
+                <div ref={popupRef} className="absolute inset-x-0 top-full z-30 mt-1 overflow-hidden rounded-xl border border-charcoal/20 bg-white shadow-xl">
                   <ul id={listId} role="listbox" aria-label="Address suggestions">
                     {suggestions.map((suggestion, index) => (
                       <li

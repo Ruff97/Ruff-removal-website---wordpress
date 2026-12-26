@@ -143,8 +143,10 @@ export default async function SlugPage({ params }: Props) {
             </div>
           </section>
           {/* City pages link to /pricing/#estimate. */}
-          <div id="estimate" className="mx-auto max-w-6xl px-4 pb-10 pt-6">
-            <PricingModule inFirstView />
+          <div id="estimate" className="overflow-x-clip bg-white">
+            <div className="mx-auto max-w-7xl px-4 pb-12 pt-6">
+              <PricingModule inFirstView />
+            </div>
           </div>
         </>
       ) : (
@@ -300,8 +302,8 @@ export default async function SlugPage({ params }: Props) {
         ) : null}
 
         {slug === "contact-us" ? (
-          <div className="mb-10 grid gap-6 lg:grid-cols-2">
-            <div className="border-2 border-charcoal bg-cream p-6 shadow-[6px_6px_0_#141413]">
+          <div className="mb-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <div className="border-2 border-charcoal bg-cream p-4 shadow-[6px_6px_0_#141413] sm:p-6">
               <h2 className="font-display text-3xl text-charcoal">Get Your Free Junk Removal Quote</h2>
               <p className="mt-3 text-ink/80">
                 Call, text, email, or book online. The owner answers the phone.
@@ -330,7 +332,7 @@ export default async function SlugPage({ params }: Props) {
               </div>
             </div>
             <form
-              className="border-2 border-charcoal bg-cream p-6"
+              className="border-2 border-charcoal bg-cream p-4 sm:p-6"
               action={`mailto:${SITE.email}`}
               method="post"
               encType="text/plain"

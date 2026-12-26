@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { canAdd, estimate, fillOf, NO_EXTRAS, round1, type Extras } from "@/lib/pricing-module/estimate";
 import { ITEM_BY_ID, type ItemId, type LoadPiece } from "@/lib/pricing-module/items";
-import { CARD_RAISED, DISPLAY, NOTE } from "./brand";
+import { DISPLAY, NOTE } from "./brand";
 import { DetailsStep } from "./DetailsStep";
 import { EstimatePanel, EstimateStrip } from "./EstimatePanel";
 import { ItemPicker } from "./ItemPicker";
@@ -32,16 +32,16 @@ const kept: {
  * on phones and tablets at least 700px tall, on wider screens at least 640px
  * tall. PICKER_CLEAR is the room a focused picker button keeps above itself so
  * the keyboard never lands underneath the pinned block; it allows for the
- * page's own scroll padding of 6rem. The pinned block wears the outer card's
- * khaki so items scrolling under it stay hidden.
+ * page's own scroll padding of 6rem. The pinned block is white like the backdrop,
+ * out to the page's 1rem side padding, so items scrolling under it stay hidden.
  */
 const PINNED =
-  "z-20 -mx-4 space-y-2 bg-khaki px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:-mt-4 lg:space-y-0 lg:px-0 lg:pt-4 [@media(min-height:700px)]:max-lg:sticky [@media(min-height:700px)]:max-lg:top-[88px] lg:[@media(min-height:640px)]:sticky lg:[@media(min-height:640px)]:top-[88px]";
+  "z-20 -mx-4 space-y-2 bg-white px-4 pb-2 lg:mx-0 lg:-mt-4 lg:space-y-0 lg:px-0 lg:pt-4 [@media(min-height:700px)]:max-lg:sticky [@media(min-height:700px)]:max-lg:top-[88px] lg:[@media(min-height:640px)]:sticky lg:[@media(min-height:640px)]:top-[88px]";
 const PICKER_CLEAR =
-  "[@media(min-height:700px)]:max-lg:[&_button]:scroll-mt-[calc(66.67vw+2rem)] lg:[@media(min-height:640px)]:[&_button]:scroll-mt-[calc(var(--pm-scene)+1.75rem)]";
+  "[@media(min-height:700px)]:max-sm:[&_button]:scroll-mt-[calc(62.5vw+4.75rem)] [@media(min-height:700px)]:sm:max-lg:[&_button]:scroll-mt-[calc(50vw+4.75rem)] lg:[@media(min-height:640px)]:[&_button]:scroll-mt-[calc(var(--pm-scene)+1.75rem)]";
 
 /**
- * The pricing module: a truck you load with what you need hauled, a live
+ * The pricing module, made to sit on a white section: a truck you load with what you need hauled, a live
  * ballpark price, then location, contact details and a review. Nothing is
  * sent anywhere yet.
  */
@@ -151,26 +151,26 @@ export function PricingModule({ inFirstView = false }: { inFirstView?: boolean }
   }, []);
 
   return (
-    <section aria-labelledby="pricing-module-title" className={`${CARD_RAISED} p-4 sm:p-6`}>
+    <section aria-labelledby="pricing-module-title">
       <h2
         ref={titleRef}
         tabIndex={-1}
         id="pricing-module-title"
-        className={`${DISPLAY} text-3xl focus:outline-none sm:text-4xl`}
+        className={`${DISPLAY} text-center text-4xl focus:outline-none sm:text-5xl lg:text-6xl`}
       >
-        Load the truck, get a ballpark price
+        Load the truck. See your <span className="text-rust">price.</span>
       </h2>
-      <p className={`mt-1 max-w-xl ${NOTE}`}>
-        We price by how much of the truck your load fills.
+      <p className="mx-auto mt-3 max-w-xl text-balance text-center text-base leading-7 text-ink/70 sm:text-lg">
+        We price by how much of the truck your load fills. Tap your items and watch the number.
       </p>
       {/* The step list sizes itself to its own width, so it needs a full row. */}
-      <div className="mt-3">
+      <div className="mx-auto mt-5 max-w-4xl">
         <StepIndicator step={step} maxReached={maxReached} onStep={goTo} />
       </div>
 
       {/* On wide screens the scene's height follows the window, so the truck and the first items fit on screen together. */}
       {/* Stretch the left column to the estimate panel so the truck can stay pinned while a long load list is on screen. */}
-      <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-stretch lg:[--pm-scene:clamp(280px,46vh,480px)]">
+      <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-stretch lg:[--pm-scene:clamp(280px,50vh,540px)]">
         <div className="min-w-0 space-y-4">
           {/* The truck (and on phones the running total) stays in view while the customer picks items. */}
           <div className={step === 1 ? PINNED : "space-y-2"}>
@@ -183,7 +183,7 @@ export function PricingModule({ inFirstView = false }: { inFirstView?: boolean }
               onRemovePiece={step === 1 && ready ? removePiece : undefined}
               onSkipFocus={focusPicker}
               onStartOver={step === 1 ? startOver : undefined}
-              className={`lg:aspect-auto lg:h-[var(--pm-scene)] ${step === 1 ? "aspect-[3/2]" : "aspect-[16/9] sm:aspect-[3/2]"}`}
+              className={`max-lg:-mx-4 lg:h-[var(--pm-scene)] ${step === 1 ? "max-sm:aspect-[8/5]" : "max-sm:aspect-[16/9]"} sm:max-lg:aspect-[2/1]`}
             />
             <div className={step === 1 ? "lg:hidden" : undefined}>
               <EstimateStrip estimate={current} />
@@ -203,7 +203,8 @@ export function PricingModule({ inFirstView = false }: { inFirstView?: boolean }
           ) : null}
         </div>
 
-        <div className="min-w-0 lg:sticky lg:top-[104px]">
+        {/* Above the truck, so a truck that rolls forward to dump passes behind the card. */}
+        <div className="relative z-[21] min-w-0 lg:sticky lg:top-[104px]">
           {step === 1 ? (
             <EstimatePanel
               pieces={pieces}

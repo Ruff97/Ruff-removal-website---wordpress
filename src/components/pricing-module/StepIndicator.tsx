@@ -25,14 +25,14 @@ export function StepIndicator({ step, maxReached, onStep }: StepIndicatorProps) 
             <>
               <span
                 aria-hidden="true"
-                className={`flex h-8 w-8 shrink-0 items-center justify-center border-2 text-sm font-bold tabular-nums ${
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold tabular-nums ${
                   current
                     ? "border-orange-hot bg-orange-hot text-white"
                     : done
                       ? "border-charcoal bg-charcoal text-sand"
                       : reached
-                        ? "border-charcoal bg-paper text-charcoal"
-                        : "border-charcoal/40 bg-paper text-ink/75"
+                        ? "border-charcoal/40 bg-white text-charcoal"
+                        : "border-charcoal/20 bg-white text-ink/75"
                 }`}
               >
                 {done ? (
