@@ -367,6 +367,24 @@ function Paint() {
   );
 }
 
+/** Pieces of a torn-down shed: a wall with its window, stacked on deck boards. */
+function ShedDeck() {
+  return (
+    <g>
+      <path d="M40 108 L74 1.5 H366 L400 108 Z" fill={WOOD_SHADE} {...outline} />
+      {[100, 141, 182, 223, 264, 305, 346].map((x) => (
+        <path key={x} d={`M${x} 3 L${220 + (x - 220) * 1.23} 106`} fill="none" stroke={INK} strokeOpacity={0.45} strokeWidth={2} />
+      ))}
+      <path d="M168 78 L176 26 H264 L272 78 Z" fill={GLASS} {...outline} />
+      <path d="M220 26 V78 M172 52 H268" fill="none" stroke={INK} strokeWidth={3} />
+      <Board x={24} y={108} width={392} fill={WOOD} end={WOOD_SHADE} />
+      <Board x={1.5} y={130} width={410} fill={WOOD_SHADE} end={DARK_WOOD} />
+      <Board x={30} y={152} width={408.5} fill={WOOD} end={WOOD_SHADE} />
+      <Board x={1.5} y={174} width={430} fill={WOOD_SHADE} end={DARK_WOOD} />
+    </g>
+  );
+}
+
 export const OUTDOOR_ART: ArtMap = {
   grill: Grill,
   bike: Bike,
@@ -377,6 +395,7 @@ export const OUTDOOR_ART: ArtMap = {
   yardWaste: YardWaste,
   lumber: Lumber,
   concrete: Concrete,
+  shedDeck: ShedDeck,
   piano: Piano,
   hotTub: HotTub,
   paint: Paint,

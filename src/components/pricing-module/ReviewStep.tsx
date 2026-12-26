@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { dollars, shownPct, SMALL_PRINT, type Estimate } from "@/lib/pricing-module/estimate";
+import { amountText, shownPct, SMALL_PRINT, type Estimate } from "@/lib/pricing-module/estimate";
 import { ITEM_BY_ID, type LoadPiece } from "@/lib/pricing-module/items";
 import { loadLinesOf, sendEstimate, SENDS_EMAIL, type LoadLine, type SendResult } from "@/lib/pricing-module/send";
 import { SITE } from "@/lib/site";
@@ -30,7 +30,7 @@ function Total({ estimate, className }: { estimate: Estimate; className?: string
   return (
     <p className={className}>
       {estimate.isFrom ? <span className="mr-2 align-middle font-sans text-base font-semibold normal-case tracking-normal text-ink/80">From</span> : null}
-      <span className="align-middle">{dollars(estimate.total)}</span>
+      <span className="align-middle">{amountText(estimate.total, estimate.totalMax)}</span>
     </p>
   );
 }
@@ -71,7 +71,11 @@ function Ready({ estimate, sent, email, onDone }: { estimate: Estimate; sent: bo
       {sent ? <p className="mx-auto mt-4 max-w-md text-sm text-ink/75">We emailed it to {email}.</p> : null}
       <p className={`mx-auto max-w-md text-sm text-ink/75 ${sent ? "mt-3" : "mt-4"}`}>{SMALL_PRINT}</p>
       <p className="mx-auto mt-4 max-w-md text-ink">
-        Ready to book? <a href={`tel:${SITE.phoneTel}`} className={LINK}>Call</a> or{" "}
+        Ready to book?{" "}
+        <a href={SITE.bookingUrl} target="_blank" rel="noopener noreferrer" className={LINK}>
+          Book online
+        </a>
+        , or <a href={`tel:${SITE.phoneTel}`} className={LINK}>call</a> or{" "}
         <a href={`sms:${SITE.phoneSms}`} className={LINK}>text</a> <span className="whitespace-nowrap">{SITE.phoneDisplay}</span>.
       </p>
       <button type="button" onClick={onDone} className={`mt-6 ${BUTTON_PRIMARY}`}>
@@ -183,7 +187,7 @@ export function ReviewStep({ pieces, estimate, address, contact, onBack, onEdit,
                     <span className="block text-ink">{line.label}</span>
                     {line.detail ? <span className="block text-sm text-ink/70">{line.detail}</span> : null}
                   </span>
-                  <span className="shrink-0 font-bold tabular-nums text-charcoal">{dollars(line.amount)}</span>
+                  <span className="shrink-0 font-bold tabular-nums text-charcoal">{amountText(line.amount, line.amountMax)}</span>
                 </li>
               ))}
             </ul>

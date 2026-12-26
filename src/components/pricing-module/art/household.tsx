@@ -90,6 +90,28 @@ function couch() {
   );
 }
 
+function sectional() {
+  return (
+    <g>
+      <rect x={14} y={112} width={16} height={17.5} rx={2} fill={DARK_WOOD} {...line} />
+      <rect x={350} y={112} width={16} height={17.5} rx={2} fill={DARK_WOOD} {...line} />
+      <rect x={24} y={1.5} width={332} height={84} rx={12} fill={RUST_SHADE} {...line} />
+      {splits(24, 356, 4).map((x) => (
+        <path key={x} d={`M${x} 6V62`} {...seam} />
+      ))}
+      <rect x={30} y={88} width={220} height={30} rx={4} fill={RUST_SHADE} {...line} />
+      <rect x={36} y={62} width={214} height={32} rx={8} fill={RUST} {...line} />
+      {splits(36, 250, 3).map((x) => (
+        <path key={x} d={`M${x} 65V91`} {...seam} />
+      ))}
+      <rect x={1.5} y={40} width={40} height={78} rx={12} fill={RUST} {...line} />
+      {/* The long seat on the end comes toward the viewer. */}
+      <rect x={250} y={70} width={128.5} height={48} rx={8} fill={RUST_SHADE} {...line} />
+      <rect x={246} y={56} width={132.5} height={32} rx={10} fill={RUST} {...line} />
+    </g>
+  );
+}
+
 function loveseat() {
   return (
     <g>
@@ -445,6 +467,7 @@ function tv() {
 
 export const HOUSEHOLD_ART: ArtMap = {
   couch,
+  sectional,
   loveseat,
   armchair,
   dresser,

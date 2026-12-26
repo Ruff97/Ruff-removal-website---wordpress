@@ -32,9 +32,14 @@ export type SceneProps = {
   onSkipFocus?: () => void;
   /** Shows "Start over" on the scene. Leave out where the load should not be emptied from here. */
   onStartOver?: () => void;
+  /** The scene is on screen as the page opens, so its photo is fetched first. */
+  inFirstView?: boolean;
   ref?: Ref<SceneHandle>;
   className?: string;
 };
+
+/** Share of the scene that must be on screen before the truck drives in. */
+const START_SHARE = 0.6;
 
 const START_POSE: TruckPose = { tilt: 0, gate: 0, panel: 1 };
 
@@ -178,10 +183,12 @@ const ItemsLayer = memo(function ItemsLayer({
   );
 });
 
-export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, onStartOver, ref, className }: SceneProps) {
+export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, onStartOver, inFirstView = false, ref, className }: SceneProps) {
   // The arrival opens on the photo, so it is fetched ahead of the page's other images.
-  preload(PHOTO_SRC, { as: "image", fetchPriority: "high" });
-  preload(WRAP_SRC, { as: "image" });
+  if (inFirstView) {
+    preload(PHOTO_SRC, { as: "image", fetchPriority: "high" });
+    preload(WRAP_SRC, { as: "image" });
+  }
 
   const containerRef = useRef<HTMLDivElement>(null);
   const cameraRef = useRef<SVGGElement>(null);
@@ -194,6 +201,7 @@ export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, o
   const bedFrontRef = useRef<SVGGElement>(null);
   const itemsRef = useRef<SVGGElement>(null);
   const controllerRef = useRef<SceneController | null>(null);
+  const beginRef = useRef<(() => void) | null>(null);
   const callbacksRef = useRef({ onPhase, onDumped });
   const [pose, setPose] = useState<TruckPose>(START_POSE);
   const [phase, setPhase] = useState<ScenePhase>("loading");
@@ -214,21 +222,37 @@ export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, o
     const bedFront = bedFrontRef.current;
     const items = itemsRef.current;
     if (!container || !camera || !photo || !skid || !smoke || !flat || !chassis || !bedBack || !bedFront || !items) return;
-    const controller = new SceneController(
-      { container, camera, photo, skid, smoke, flat, chassis, bedBack, bedFront, items },
-      {
-        onPhase: (next) => {
-          setPhase(next);
-          callbacksRef.current.onPhase(next);
+    // The truck waits to drive in until most of the scene is on screen, so further
+    // down a page the arrival is not over before anyone has scrolled to it.
+    const begin = () => {
+      if (controllerRef.current) return;
+      watcher.disconnect();
+      controllerRef.current = new SceneController(
+        { container, camera, photo, skid, smoke, flat, chassis, bedBack, bedFront, items },
+        {
+          onPhase: (next) => {
+            setPhase(next);
+            callbacksRef.current.onPhase(next);
+          },
+          onPose: setPose,
+          onDumped: () => callbacksRef.current.onDumped(),
         },
-        onPose: setPose,
-        onDumped: () => callbacksRef.current.onDumped(),
+      );
+    };
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[entries.length - 1];
+        if (entry.intersectionRatio >= START_SHARE || entry.boundingClientRect.top < 0) begin();
       },
+      { threshold: [0, START_SHARE] },
     );
-    controllerRef.current = controller;
+    watcher.observe(container);
+    beginRef.current = begin;
     return () => {
-      controller.destroy();
+      watcher.disconnect();
+      controllerRef.current?.destroy();
       controllerRef.current = null;
+      beginRef.current = null;
     };
   }, []);
 
@@ -240,7 +264,10 @@ export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, o
     ref,
     () => ({
       dump: () => void controllerRef.current?.dump(),
-      skipIntro: () => controllerRef.current?.skipIntro(),
+      skipIntro: () => {
+        beginRef.current?.();
+        controllerRef.current?.skipIntro();
+      },
     }),
     [],
   );

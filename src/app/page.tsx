@@ -6,8 +6,8 @@ import { CtaButtons } from "@/components/CtaButtons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FlagBadge } from "@/components/FlagBadge";
 import { ItemChecker } from "@/components/ItemChecker";
-import { LoadCalculator } from "@/components/LoadCalculator";
 import { MeetThePack } from "@/components/MeetThePack";
+import { PricingModule } from "@/components/pricing-module/PricingModule";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { ServiceAreaFinder } from "@/components/ServiceAreaFinder";
 import { ServiceCards } from "@/components/ServiceCards";
@@ -143,9 +143,9 @@ export default function HomePage() {
         </ol>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-12">
-        <LoadCalculator />
-      </section>
+      <div id="estimate" className="mx-auto max-w-6xl px-4 py-12">
+        <PricingModule />
+      </div>
 
       <SplatterBand />
 

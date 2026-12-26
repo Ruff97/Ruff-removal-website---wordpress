@@ -144,7 +144,7 @@ export default async function SlugPage({ params }: Props) {
           </section>
           {/* City pages link to /pricing/#estimate. */}
           <div id="estimate" className="mx-auto max-w-6xl px-4 pb-10 pt-6">
-            <PricingModule />
+            <PricingModule inFirstView />
           </div>
         </>
       ) : (

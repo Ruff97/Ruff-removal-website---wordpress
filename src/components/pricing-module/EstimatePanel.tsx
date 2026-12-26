@@ -15,13 +15,15 @@ import {
   SUBHEAD,
   TILE_ON,
 } from "@/components/pricing-module/brand";
-import { canAdd, countsOf, dollars, fillOf, lowerFirst, OVER_ONE_LOAD, round1, shownPct, SMALL_PRINT, type Estimate } from "@/lib/pricing-module/estimate";
-import { ITEM_BY_ID, NOT_ACCEPTED, type ItemId, type LoadPiece } from "@/lib/pricing-module/items";
-import { PRICING } from "@/lib/pricing-module/pricing";
+import { amountText, canAdd, countsOf, dollars, fillOf, lowerFirst, OVER_ONE_LOAD, round1, shownPct, SMALL_PRINT, type Estimate, type Extras } from "@/lib/pricing-module/estimate";
+import { ITEM_BY_ID, NOT_ACCEPTED, sizePctOf, type ItemId, type LoadPiece } from "@/lib/pricing-module/items";
+import { HOT_TUB_DEMO, MAX_FLIGHTS, PRICING, STAIRS_PER_FLIGHT } from "@/lib/pricing-module/pricing";
 
 export type EstimatePanelProps = {
   pieces: readonly LoadPiece[];
   estimate: Estimate;
+  extras: Extras;
+  onExtras: (extras: Extras) => void;
   onAdd: (itemId: ItemId) => void;
   onRemoveOne: (itemId: ItemId) => void;
   onRemoveAll: (itemId: ItemId) => void;
@@ -33,23 +35,18 @@ export type EstimatePanelProps = {
 /** Colour changes on buttons fade, except for people who ask for less motion. */
 const FADE = "transition-[background-color,color,border-color] motion-reduce:transition-none";
 
-/** "From $150" for a starting price, "$500" for a fixed one. */
+/** "From $125" for a starting price, "$500" for a fixed one, "$700–$900" for a range. */
 function totalText(estimate: Estimate): string {
-  return `${estimate.isFrom ? "From " : ""}${dollars(estimate.total)}`;
+  return `${estimate.isFrom ? "From " : ""}${amountText(estimate.total, estimate.totalMax)}`;
 }
 
 /** Tick marks come from the load tiers: "1/4" at 25, up to "Full" at 100. */
-const TICKS = PRICING.map((tier) => ({ at: tier.maxFill, label: tier.name.replace(/\s+load$/i, "") }));
-
-/** "1/2 Load" to "half load", for the sentence a screen reader hears. */
-function spokenLoad(name: string): string {
-  return name.replace("1/4", "quarter").replace("1/2", "half").replace("3/4", "three quarter").toLowerCase();
-}
+const TICKS = PRICING.map((tier) => ({ at: tier.at, label: tier.short }));
 
 function spokenState(estimate: Estimate): string {
   if (estimate.pieceCount === 0 || !estimate.loadName) return "The truck is empty.";
-  const price = `${estimate.isFrom ? "from " : ""}${dollars(estimate.total)}`;
-  return `Estimate ${price}. Truck ${shownPct(estimate.fillPct)}% full, ${spokenLoad(estimate.loadName)}.`;
+  const price = lowerFirst(totalText(estimate)).replace("\u2013", " to ");
+  return `Estimate ${price}. Truck ${shownPct(estimate.fillPct)}% full, ${estimate.loadName.toLowerCase()}.`;
 }
 
 function FillBar({ estimate, className }: { estimate: Estimate; className: string }) {
@@ -61,7 +58,7 @@ function FillBar({ estimate, className }: { estimate: Estimate; className: strin
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={pct}
-      aria-valuetext={estimate.loadName ? `${pct}% full, ${spokenLoad(estimate.loadName)}` : "Empty"}
+      aria-valuetext={estimate.loadName ? `${pct}% full, ${estimate.loadName.toLowerCase()}` : "Empty"}
       className={className}
     >
       <div
@@ -142,6 +139,18 @@ function StepButton({ label, blocked, onPress, children }: { label: string; bloc
   );
 }
 
+function CheckRow({ checked, disabled, onChange, title, note }: { checked: boolean; disabled: boolean; onChange: (checked: boolean) => void; title: string; note: string }) {
+  return (
+    <label className={`flex cursor-pointer items-start gap-3 px-3 py-2.5 ${checked ? TILE_ON : "border-2 border-charcoal/20 bg-paper"}`}>
+      <input type="checkbox" checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} className={`mt-0.5 size-5 shrink-0 accent-rust ${FOCUS_RING}`} />
+      <span>
+        <span className="block text-sm font-bold leading-5 text-charcoal">{title}</span>
+        <span className="block text-[0.8125rem] leading-5 text-ink/80">{note}</span>
+      </span>
+    </label>
+  );
+}
+
 /** One row of "In the truck": a group of like pieces, or one piece counted in units. */
 type Row = { key: string; itemId: ItemId; count: number; piece?: LoadPiece };
 
@@ -162,6 +171,8 @@ function rowsOf(pieces: readonly LoadPiece[]): Row[] {
 export function EstimatePanel({
   pieces,
   estimate,
+  extras,
+  onExtras,
   onAdd,
   onRemoveOne,
   onRemoveAll,
@@ -192,7 +203,7 @@ export function EstimatePanel({
     const item = ITEM_BY_ID[row.itemId];
     if (item.units && row.piece) {
       if (row.piece.units >= item.units.max) return `That's the biggest ${lowerFirst(item.name)} this tool can show. Call or text us for more.`;
-      return round1(fillOf(pieces) + item.sizePct) > 100 ? OVER_ONE_LOAD : "";
+      return round1(fillOf(pieces) + sizePctOf(row.itemId)) > 100 ? OVER_ONE_LOAD : "";
     }
     const check = canAdd(pieces, row.itemId);
     return check.ok ? "" : check.message;
@@ -257,9 +268,9 @@ export function EstimatePanel({
             <p className={`mt-1 ${NOTE}`}>Your estimate builds as you add things.</p>
           </div>
         ) : (
-          <p key={totalText(estimate)} className={`pm-total-pop mt-1 ${DISPLAY} text-5xl tabular-nums`}>
+          <p key={totalText(estimate)} className={`pm-total-pop mt-1 ${DISPLAY} ${estimate.totalMax > estimate.total ? "text-4xl" : "text-5xl"} tabular-nums`}>
             {estimate.isFrom ? <span className="mr-2 text-2xl">From</span> : null}
-            {dollars(estimate.total)}
+            {amountText(estimate.total, estimate.totalMax)}
           </p>
         )}
       </div>
@@ -272,7 +283,7 @@ export function EstimatePanel({
                 {line.label}
                 {line.detail ? <span className="block text-[0.8125rem] text-ink/70">{line.detail}</span> : null}
               </dt>
-              <dd className="shrink-0 text-right font-semibold tabular-nums">{dollars(line.amount)}</dd>
+              <dd className="shrink-0 text-right font-semibold tabular-nums">{amountText(line.amount, line.amountMax)}</dd>
             </div>
           ))}
           <div className="mt-1.5 flex items-baseline justify-between gap-4 border-t-2 border-charcoal pt-3 text-base font-bold text-charcoal">
@@ -332,6 +343,26 @@ export function EstimatePanel({
                       </StepButton>
                     </div>
                   </div>
+                  {item.stairs ? (
+                    <label className="mt-2 flex items-center justify-between gap-2 border-t-2 border-charcoal/15 pt-2 text-[0.8125rem] font-medium leading-4 text-charcoal">
+                      <span>
+                        Flights of stairs <span className="whitespace-nowrap">(+{dollars(STAIRS_PER_FLIGHT)} each{row.count > 1 ? ", per item" : ""})</span>
+                        <span className="sr-only"> for the {row.count > 1 ? lowerFirst(item.plural) : thing}</span>
+                      </span>
+                      <select
+                        value={extras.stairs[row.itemId] ?? 0}
+                        disabled={busy}
+                        onChange={(event) => onExtras({ ...extras, stairs: { ...extras.stairs, [row.itemId]: Number(event.target.value) } })}
+                        className={`h-11 shrink-0 border-2 border-charcoal bg-paper px-2 text-base font-bold ${FOCUS_RING}`}
+                      >
+                        {Array.from({ length: MAX_FLIGHTS + 1 }, (_, flights) => (
+                          <option key={flights} value={flights}>
+                            {flights === 0 ? "None" : flights}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
                   {blockedMessage && blocked?.row === row.key ? (
                     <p className="mt-2 border-l-4 border-rust bg-paper px-3 py-2 text-sm font-semibold leading-5 text-charcoal">{blockedMessage}</p>
                   ) : null}
@@ -339,6 +370,27 @@ export function EstimatePanel({
               );
             })}
           </ul>
+        </div>
+      )}
+
+      {empty ? null : (
+        <div className="mt-4 space-y-2">
+          {pieces.some((piece) => piece.itemId === "hotTub") ? (
+            <CheckRow
+              checked={extras.hotTubDemo}
+              disabled={busy}
+              onChange={(hotTubDemo) => onExtras({ ...extras, hotTubDemo })}
+              title={HOT_TUB_DEMO.label}
+              note={`${HOT_TUB_DEMO.note}, +${amountText(HOT_TUB_DEMO.min, HOT_TUB_DEMO.max)}`}
+            />
+          ) : null}
+          <CheckRow
+            checked={extras.discount}
+            disabled={busy}
+            onChange={(discount) => onExtras({ ...extras, discount })}
+            title="10% military and first responder discount"
+            note="Thank you for your service. Mention it when you book."
+          />
         </div>
       )}
 
@@ -421,7 +473,7 @@ export function EstimateStrip({ estimate }: { estimate: Estimate }) {
           </p>
           <p className="shrink-0 font-display text-2xl leading-none tabular-nums">
             {estimate.isFrom ? <span className="mr-1.5 text-base text-khaki">From</span> : null}
-            {dollars(estimate.total)}
+            {amountText(estimate.total, estimate.totalMax)}
           </p>
         </>
       )}

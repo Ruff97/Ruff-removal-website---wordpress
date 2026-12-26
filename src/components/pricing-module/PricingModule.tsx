@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { canAdd, estimate, fillOf, round1 } from "@/lib/pricing-module/estimate";
+import { canAdd, estimate, fillOf, NO_EXTRAS, round1, type Extras } from "@/lib/pricing-module/estimate";
 import { ITEM_BY_ID, type ItemId, type LoadPiece } from "@/lib/pricing-module/items";
 import { CARD_RAISED, DISPLAY, NOTE } from "./brand";
 import { DetailsStep } from "./DetailsStep";
@@ -21,10 +21,11 @@ import { EMPTY_ADDRESS, EMPTY_CONTACT, type AddressValue, type ContactValue, typ
  */
 const kept: {
   load: readonly LoadPiece[];
+  extras: Extras;
   address: AddressValue;
   contact: ContactValue;
   lastUid: number;
-} = { load: [], address: EMPTY_ADDRESS, contact: EMPTY_CONTACT, lastUid: 0 };
+} = { load: [], extras: NO_EXTRAS, address: EMPTY_ADDRESS, contact: EMPTY_CONTACT, lastUid: 0 };
 
 /*
  * The truck stays pinned under the site header (88px) while items are picked:
@@ -44,10 +45,11 @@ const PICKER_CLEAR =
  * ballpark price, then location, contact details and a review. Nothing is
  * sent anywhere yet.
  */
-export function PricingModule() {
+export function PricingModule({ inFirstView = false }: { inFirstView?: boolean }) {
   const [step, setStep] = useState<StepNumber>(1);
   const [maxReached, setMaxReached] = useState<StepNumber>(1);
   const [pieces, setPieces] = useState<readonly LoadPiece[]>(() => kept.load);
+  const [extras, setExtras] = useState<Extras>(() => kept.extras);
   const [phase, setPhase] = useState<ScenePhase>("loading");
   const [address, setAddress] = useState<AddressValue>(() => kept.address);
   const [contact, setContact] = useState<ContactValue>(() => kept.contact);
@@ -55,7 +57,7 @@ export function PricingModule() {
   const titleRef = useRef<HTMLHeadingElement>(null);
   const pickerRef = useRef<HTMLDivElement>(null);
 
-  const current = useMemo(() => estimate(pieces), [pieces]);
+  const current = useMemo(() => estimate(pieces, extras), [pieces, extras]);
   const ready = phase === "ready";
   // During the arrival the picker is live: the first tap skips to the parked truck.
   const pickingOff = phase === "loading" || phase === "dumping";
@@ -67,9 +69,10 @@ export function PricingModule() {
 
   useEffect(() => {
     kept.load = pieces;
+    kept.extras = extras;
     kept.address = address;
     kept.contact = contact;
-  }, [pieces, address, contact]);
+  }, [pieces, extras, address, contact]);
 
   const addItem = useCallback(
     (itemId: ItemId) => {
@@ -78,9 +81,11 @@ export function PricingModule() {
       kept.lastUid += 1;
       const uid = `piece-${kept.lastUid}`;
       const units = ITEM_BY_ID[itemId].units?.default ?? 1;
+      // An item that was taken out and comes back starts without its old stairs.
+      if (!pieces.some((piece) => piece.itemId === itemId)) setExtras((now) => ({ ...now, stairs: { ...now.stairs, [itemId]: 0 } }));
       setPieces((load) => (canAdd(load, itemId).ok ? [...load, { uid, itemId, units }] : load));
     },
-    [pickingOff, ready],
+    [pickingOff, ready, pieces],
   );
 
   const removeOne = useCallback((itemId: ItemId) => {
@@ -128,7 +133,10 @@ export function PricingModule() {
   }, []);
 
   const startOver = useCallback(() => sceneRef.current?.dump(), []);
-  const emptyLoad = useCallback(() => setPieces([]), []);
+  const emptyLoad = useCallback(() => {
+    setPieces([]);
+    setExtras(NO_EXTRAS);
+  }, []);
   const focusPicker = useCallback(() => {
     pickerRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')?.focus();
   }, []);
@@ -167,6 +175,7 @@ export function PricingModule() {
           <div className={step === 1 ? PINNED : "space-y-2"}>
             <Scene
               ref={sceneRef}
+              inFirstView={inFirstView}
               pieces={pieces}
               onPhase={setPhase}
               onDumped={emptyLoad}
@@ -198,6 +207,8 @@ export function PricingModule() {
             <EstimatePanel
               pieces={pieces}
               estimate={current}
+              extras={extras}
+              onExtras={setExtras}
               onAdd={addItem}
               onRemoveOne={removeOne}
               onRemoveAll={removeAll}

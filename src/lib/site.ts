@@ -258,65 +258,6 @@ export const MINIMUM_PRICE = 125;
 // The dump bed is 12 ft x 8 ft x 4 ft.
 export const TRUCK_CUBIC_FEET = 12 * 8 * 4;
 
-type EstimatorOption = { id: string; label: string; cuft: number; fee?: number };
-export type EstimatorItem = {
-  id: string;
-  label: string;
-  icon: string;
-  /** Room one item takes in the bed, in cubic feet (heavy material counts double for weight). */
-  cuft: number;
-  /** Per-item charge added on top of the load price. */
-  fee: number;
-  /** Ask which kind it is, e.g. sleeper sofa vs sectional. */
-  options?: EstimatorOption[];
-  /** Ask whether stairs are involved in getting it out. */
-  askStairs?: boolean;
-};
-
-export const ESTIMATOR_ITEMS: EstimatorItem[] = [
-  {
-    id: "couch",
-    label: "Couch",
-    icon: "🛋️",
-    cuft: 50,
-    fee: 0,
-    askStairs: true,
-    options: [
-      { id: "standard", label: "Regular couch (3-seat)", cuft: 50 },
-      { id: "loveseat", label: "Loveseat", cuft: 35 },
-      { id: "sleeper", label: "Couch with a pull-out bed", cuft: 55 },
-      { id: "sectional", label: "Sectional", cuft: 85 },
-    ],
-  },
-  { id: "chair", label: "Chair / recliner", icon: "🪑", cuft: 20, fee: 0, askStairs: true },
-  {
-    id: "mattress",
-    label: "Mattress / box spring",
-    icon: "🛏️",
-    cuft: 25,
-    fee: 50,
-    askStairs: true,
-    options: [
-      { id: "twin", label: "Twin / full", cuft: 18 },
-      { id: "queen", label: "Queen", cuft: 25 },
-      { id: "king", label: "King", cuft: 32 },
-    ],
-  },
-  { id: "dresser", label: "Dresser / table", icon: "🗄️", cuft: 25, fee: 0, askStairs: true },
-  { id: "fridge", label: "Fridge / freezer", icon: "🧊", cuft: 30, fee: 0, askStairs: true },
-  { id: "washer", label: "Washer / dryer", icon: "🧺", cuft: 18, fee: 0, askStairs: true },
-  { id: "tv", label: "TV / electronics", icon: "📺", cuft: 8, fee: 0 },
-  { id: "bags", label: "Bag of stuff", icon: "🛍️", cuft: 4, fee: 0 },
-  { id: "boxes", label: "Box", icon: "📦", cuft: 3, fee: 0 },
-  { id: "tire", label: "Tire", icon: "🛞", cuft: 5, fee: 10 },
-  { id: "yard", label: "Yard debris pile", icon: "🌿", cuft: 40, fee: 0 },
-  { id: "concrete", label: "Concrete / dirt (wheelbarrow)", icon: "🧱", cuft: 12, fee: 0 },
-  { id: "piano", label: "Piano", icon: "🎹", cuft: 40, fee: 300, askStairs: true },
-  { id: "hottub", label: "Hot tub (4-seat)", icon: "♨️", cuft: 130, fee: 400 },
-  { id: "deck", label: "Old shed or deck", icon: "🏚️", cuft: 190, fee: 0 },
-  { id: "trampoline", label: "Trampoline", icon: "🤸", cuft: 60, fee: 0 },
-];
-
 export const ADDONS = [
   {
     id: "hottub",
