@@ -1,4 +1,4 @@
-import { CITIES, SITE } from "@/lib/site";
+import { CITIES, MORE_AREAS, SERVICES, SITE } from "@/lib/site";
 
 export function localBusinessJsonLd() {
   return {
@@ -23,6 +23,7 @@ export function localBusinessJsonLd() {
       { "@type": "AdministrativeArea", name: "Snohomish County, WA" },
       { "@type": "AdministrativeArea", name: "King County, WA" },
       ...CITIES.map((city) => ({ "@type": "City", name: `${city.name}, WA` })),
+      ...MORE_AREAS.map((area) => ({ "@type": "Place", name: `${area.name}, WA` })),
     ],
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
@@ -59,4 +60,57 @@ export function faqJsonLd(faqs: { q: string; a: string }[]) {
 
 export function jsonLdScript(data: unknown) {
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+// Schema for one city page: the business, plus each core service, with
+// areaServed set to that city so search engines tie the page to the town.
+export function cityJsonLd(city: string, path: string) {
+  const area = {
+    "@type": "City",
+    name: `${city}, WA`,
+    containedInPlace: { "@type": "State", name: "Washington" },
+  };
+  const pageUrl = `${SITE.url}${path}`;
+  const business = {
+    "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+    "@id": `${SITE.url}/#business`,
+    name: SITE.name,
+    url: SITE.url,
+    telephone: SITE.phoneTel,
+    email: SITE.email,
+    image: `${SITE.url}/images/brand/logo.webp`,
+    priceRange: "$$",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: SITE.city,
+      addressRegion: SITE.region,
+      addressCountry: "US",
+    },
+    areaServed: area,
+  };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      business,
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#junk-removal`,
+        name: `Junk Removal in ${city}, WA`,
+        serviceType: "Junk removal",
+        url: pageUrl,
+        provider: { "@id": `${SITE.url}/#business` },
+        areaServed: area,
+      },
+      ...SERVICES.map((service) => ({
+        "@type": "Service",
+        "@id": `${pageUrl}#${service.slug}`,
+        name: `${service.title} in ${city}, WA`,
+        serviceType: service.title,
+        description: service.summary,
+        url: `${SITE.url}${service.href}`,
+        provider: { "@id": `${SITE.url}/#business` },
+        areaServed: area,
+      })),
+    ],
+  };
 }

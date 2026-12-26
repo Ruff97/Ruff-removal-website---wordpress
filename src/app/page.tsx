@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { CamoSplatter } from "@/components/CamoSplatter";
 import { CtaButtons } from "@/components/CtaButtons";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { FlagBadge } from "@/components/FlagBadge";
+import { ItemChecker } from "@/components/ItemChecker";
+import { MeetThePack } from "@/components/MeetThePack";
+import { PricingModule } from "@/components/pricing-module/PricingModule";
+import { ReviewCarousel } from "@/components/ReviewCarousel";
+import { ServiceAreaFinder } from "@/components/ServiceAreaFinder";
 import { ServiceCards } from "@/components/ServiceCards";
+import { SplatterBand } from "@/components/SplatterBand";
 import { TrustBar } from "@/components/TrustBar";
-import { CITIES, REVIEWS, SITE, SPECIALTY_SERVICES } from "@/lib/site";
+import { HOME_FAQS, SITE, SPECIALTY_SERVICES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Junk Removal in Bothell, WA | Ruff Removal Co",
@@ -16,103 +25,161 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <section className="bg-pine text-cream">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-2 lg:py-20">
+      <section className="relative overflow-hidden bg-sand text-charcoal">
+        <CamoSplatter className="opacity-90" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-14 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:pb-20 lg:pt-16">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-sand">
-              Veteran-owned junk removal in Bothell, WA
-            </p>
-            <h1 className="mt-4 font-serif text-4xl leading-tight sm:text-6xl">
-              We Haul the Ruff Stuff. You Reclaim Your Space.
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-cream/85">
-              Full-service junk removal in the PNW. Fast, friendly, and
-              veteran/locally owned. Open 24 hours, 7 days a week.
-            </p>
-            <div className="mt-7">
-              <CtaButtons tone="dark" />
+            <div className="flex flex-wrap items-center gap-2">
+              <FlagBadge />
+              <span className="rounded-full bg-charcoal px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-sand">
+                Bothell &amp; the North Sound
+              </span>
             </div>
+            <h1 className="mt-5 font-display text-6xl uppercase leading-[0.9] sm:text-8xl">
+              We haul
+              <span className="block text-rust">the ruff stuff</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-ink/85">
+              Veteran-owned, family-run junk removal. Open 24/7, upfront prices,
+              and the owner answers the phone.
+            </p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={`tel:${SITE.phoneTel}`}
+                className="btn-orange inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold uppercase tracking-wide"
+              >
+                Call {SITE.phoneDisplay}
+              </a>
+              <a
+                href={`sms:${SITE.phoneTel}`}
+                className="inline-flex items-center justify-center rounded-full bg-charcoal px-6 py-3 text-sm font-bold uppercase tracking-wide text-sand"
+              >
+                Text us a photo
+              </a>
+              <a
+                href="#estimate"
+                className="inline-flex items-center justify-center rounded-full border-2 border-charcoal px-6 py-3 text-sm font-bold uppercase tracking-wide"
+              >
+                Get a price
+              </a>
+            </div>
+            <p className="mt-4 text-sm font-semibold text-ink/75">
+              ★★★★★ 5.0 from 193 Google reviews · 10% off for military &amp; first responders
+            </p>
           </div>
-          <div className="overflow-hidden rounded-[2rem] border border-white/10">
-            <Image
-              src="/images/team/family-truck.webp"
-              alt="The Ruff Removal Co. family sitting in the back of their truck with two dogs"
-              width={900}
-              height={1100}
-              className="h-[28rem] w-full object-cover"
-              priority
-            />
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="overflow-hidden rounded-3xl border-4 border-charcoal shadow-[12px_12px_0_#8c431c]">
+              <Image
+                src="/images/team/ruff-truck-snow.webp"
+                alt="The Ruff Removal Co. wrapped dump truck"
+                width={1400}
+                height={1866}
+                className="h-80 w-full object-cover object-[center_72%] sm:h-[28rem]"
+                priority
+              />
+            </div>
+            <div className="absolute -bottom-5 -left-4 rounded-2xl bg-charcoal px-4 py-3 text-sand shadow-lg">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-khaki">Same-day pickups</p>
+              <p className="font-display text-xl">Reclaim your space!</p>
+            </div>
           </div>
         </div>
       </section>
       <TrustBar />
 
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            ["Upfront & Honest Pricing", "No surprises, just fair and transparent quotes from the start."],
-            ["We Haul the RUFF Stuff", "Sit back and relax while we handle all the heavy lifting and hauling for you."],
-            ["Trusted, Quality Service", "Reliable, professional work you can count on every time."],
-            ["Fast Response Times", "We get back to you quickly and get your job scheduled without the wait."],
-          ].map(([title, text]) => (
-            <div key={title} className="rounded-3xl border border-pine/10 bg-white p-5">
-              <h2 className="font-serif text-xl text-pine">{title}</h2>
-              <p className="mt-2 text-sm leading-6 text-ink/75">{text}</p>
-            </div>
-          ))}
-        </div>
+      <section className="mx-auto max-w-6xl px-4 pt-12 pb-4">
+        <h2 className="font-display text-4xl text-charcoal">Real Google reviews</h2>
+        <p className="mt-2 text-ink/70">Rated 5.0 stars from 193 Google reviews.</p>
+        <ReviewCarousel />
       </section>
 
-      <section className="bg-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 lg:grid-cols-2">
-          <Image
-            src="/images/team/owners-truck.webp"
-            alt="A woman and a man from Ruff Removal Co. standing in front of their truck"
-            width={900}
-            height={600}
-            className="h-80 w-full rounded-3xl object-cover"
-          />
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-clay">
-              About Ruff Removal Co.
+      <MeetThePack />
+
+      <section className="mx-auto max-w-6xl px-4 py-10">
+        <h2 className="text-center font-display text-4xl text-charcoal">Junk gone in 3 easy steps</h2>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          <li className="flex flex-col rounded-3xl border-2 border-charcoal bg-cream p-6">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rust font-display text-2xl text-cream">1</span>
+            <h3 className="mt-4 font-display text-2xl text-charcoal">Reach the owner directly</h3>
+            <p className="mt-2 text-ink/80">
+              No call centers. Brent picks up the phone, day or night, and when he&apos;s busy on a job our AI receptionist answers so you&apos;re never left hanging. Text a photo of the pile for the
+              fastest quote, or grab a time online.
             </p>
-            <h2 className="mt-3 font-serif text-3xl text-pine sm:text-4xl">
-              Your Local Junk Removal Experts
-            </h2>
-            <p className="mt-4 text-base leading-7 text-ink/80">
-              Ruff Removal Co. is a veteran-owned, family-owned, and locally
-              operated junk removal company serving Bothell and the greater
-              Pacific Northwest. We’re committed to reliable service, honest
-              pricing, and making every job fast and stress-free. We haul the
-              RUFF stuff.
+            <div className="mt-auto flex flex-col gap-2 pt-5">
+              <a href={`tel:${SITE.phoneTel}`} className="rounded-full bg-charcoal px-4 py-3 text-center text-sm font-bold text-sand">
+                Call {SITE.phoneDisplay}
+              </a>
+              <a href={`sms:${SITE.phoneTel}`} className="rounded-full border-2 border-charcoal px-4 py-3 text-center text-sm font-bold text-charcoal">
+                Text us a photo
+              </a>
+              <a href={SITE.bookingUrl} className="rounded-full border-2 border-charcoal px-4 py-3 text-center text-sm font-bold text-charcoal">
+                Book online
+              </a>
+            </div>
+          </li>
+          <li className="flex flex-col rounded-3xl border-2 border-charcoal bg-cream p-6">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rust font-display text-2xl text-cream">2</span>
+            <h3 className="mt-4 font-display text-2xl text-charcoal">Know your price first</h3>
+            <p className="mt-2 text-ink/80">
+              Tap your items into our truck estimator and see a ballpark in seconds. Single items start at
+              $125 and a full 12-ft truck is $825. You get the exact price on-site before we lift a thing.
             </p>
-            <p className="mt-4 text-base leading-7 text-ink/80">
-              At Ruff Removal Co., we treat every job like we’re helping out a
-              neighbor because we are. We show up ready to work, haul the RUFF
-              stuff, and make the whole process easy on you.
+            <div className="mt-auto pt-5">
+              <a href="#estimate" className="btn-orange block rounded-full px-4 py-3 text-center text-sm font-bold uppercase tracking-wide">
+                Try the estimator
+              </a>
+            </div>
+          </li>
+          <li className="flex flex-col rounded-3xl border-2 border-charcoal bg-cream p-6">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-rust font-display text-2xl text-cream">3</span>
+            <h3 className="mt-4 font-display text-2xl text-charcoal">We haul it, you relax</h3>
+            <p className="mt-2 text-ink/80">
+              Point to what goes. We do all the lifting from anywhere on the property, including stairs,
+              basements and backyards. Usable items get donated, the rest is recycled or disposed of
+              properly, and we sweep or blow the space clean before we leave.
             </p>
-            <Link href="/about-us/" className="mt-5 inline-block font-semibold text-clay">
-              Read our story
-            </Link>
-          </div>
+            <p className="mt-auto pt-5 text-sm font-bold text-charcoal">Same-day pickups available!</p>
+          </li>
+        </ol>
+      </section>
+
+      <div id="estimate" className="mx-auto max-w-6xl px-4 py-12">
+        <PricingModule />
+      </div>
+
+      <SplatterBand />
+
+      <section className="mx-auto max-w-6xl px-4 py-12">
+        <ItemChecker />
+      </section>
+
+      <section className="bg-charcoal text-cream">
+        <div className="mx-auto max-w-4xl px-4 py-12 text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand">The Ruff Promise</p>
+          <p className="mt-3 text-lg leading-8 text-cream/90">
+            You get your price before we lift a thing, with no surprise fees at the end.
+                We show up when we say we will, and if anything changes, we call ahead. We
+                treat your home like our own, and when the truck is loaded we sweep up
+                or run the leaf blower so the space is cleaner than we found it.
+          </p>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-clay">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-rust">
               Our Services
             </p>
-            <h2 className="mt-2 font-serif text-3xl text-pine">
-              Our Junk Removal Services
+            <h2 className="mt-2 font-display text-4xl text-charcoal">
+              Junk removal services
             </h2>
             <p className="mt-3 max-w-2xl text-ink/75">
-              We handle everything from single-item pickups to full property
-              cleanouts; fast, reliable, and hassle-free.
+              From a single-item pickup to a full property cleanout. Fast,
+              reliable, and hassle-free.
             </p>
           </div>
-          <Link href="/services/" className="font-semibold text-clay">
+          <Link href="/services/" className="font-bold uppercase tracking-wide text-rust">
             View all services
           </Link>
         </div>
@@ -123,7 +190,7 @@ export default function HomePage() {
           Looking for a specific job? See our dedicated pages for{" "}
           {SPECIALTY_SERVICES.map((item, index) => (
             <span key={item.href}>
-              <Link href={item.href} className="font-semibold text-clay">
+              <Link href={item.href} className="font-bold text-rust">
                 {item.label}
               </Link>
               {index < SPECIALTY_SERVICES.length - 1 ? ", " : "."}
@@ -132,77 +199,68 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="bg-pine text-cream">
+
+      <section className="bg-charcoal text-cream">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-14 md:grid-cols-[0.9fr_1.1fr]">
+          <Image
+            src="/images/badges/angi-super-service-2026.jpg"
+            alt="Ruff Removal Co. 2026 Angi Super Service Award winner, with the wrapped dump truck in the snow"
+            width={1080}
+            height={1080}
+            className="w-full rounded-3xl border-4 border-sand"
+          />
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand">Award winner</p>
+            <h2 className="mt-2 font-display text-4xl sm:text-5xl">2026 Angi Super Service Award</h2>
+            <p className="mt-4 text-lg leading-8 text-cream/85">
+              Angi gives the Super Service Award to pros who keep earning top ratings from
+              real customers. Thank you to our Snohomish &amp; King County neighbors for
+              trusting our crew this year.
+            </p>
+            <ul className="mt-6 grid gap-2 text-sm font-bold uppercase tracking-wide text-sand sm:grid-cols-2">
+              <li>★ 5.0 from 193 Google reviews</li>
+              <li>★ Licensed &amp; insured · WA Lic. #606171254</li>
+              <li>★ Veteran owned &amp; family run</li>
+              <li>★ Upfront pricing, no surprises</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <section className="bg-cream">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="font-serif text-3xl">Need Junk Gone Fast?</h2>
-          <p className="mt-3 max-w-2xl text-cream/85">
-            We offer quick scheduling and same-day service when available. No
-            waiting, no hassle, just reliable junk removal when you need it.
+          <ServiceAreaFinder />
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-14">
+        <h2 className="font-display text-4xl text-charcoal">Common questions</h2>
+        <p className="mt-2 text-ink/70">Straight answers before you book.</p>
+        <div className="mt-6">
+          <FaqAccordion items={HOME_FAQS} />
+        </div>
+        <Link href="/faqs/" className="mt-5 inline-block font-bold uppercase tracking-wide text-rust">
+          See all FAQs
+        </Link>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-14">
+        <div className="border-4 border-charcoal bg-charcoal px-6 py-10 text-cream sm:px-10">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand">
+            Open 24/7 · Free estimates
           </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              ["26+", "Service areas"],
-              ["24/7", "Open every day"],
-              ["Same-day", "When available"],
-              ["5 star", "Customer satisfaction"],
-            ].map(([stat, label]) => (
-              <div key={label} className="rounded-3xl bg-white/10 p-5">
-                <p className="font-serif text-3xl">{stat}</p>
-                <p className="mt-1 text-sm text-cream/80">{label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="font-serif text-3xl text-pine">Real Experiences From Real Customers</h2>
-        <p className="mt-2 text-ink/70">Excellent, based on 178 Google reviews.</p>
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {REVIEWS.map((review) => (
-            <blockquote key={review.name} className="rounded-3xl border border-pine/10 bg-white p-5">
-              <p className="text-sm leading-6 text-ink/80">“{review.text}”</p>
-              <footer className="mt-4 text-sm font-semibold text-pine">
-                {review.name}
-                <span className="block font-normal text-ink/60">{review.date}</span>
-              </footer>
-            </blockquote>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="font-serif text-3xl text-pine">Proudly serving nearby cities</h2>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {CITIES.map((city) => (
-              <Link
-                key={city.href}
-                href={city.href}
-                className="rounded-full border border-pine/15 bg-cream px-4 py-2 text-sm font-medium text-pine hover:border-clay hover:text-clay"
-              >
-                {city.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="rounded-[2rem] bg-clay px-6 py-10 text-white sm:px-10">
-          <h2 className="font-serif text-3xl">Book Your Removal Today!</h2>
-          <p className="mt-3 max-w-2xl text-white/90">
-            Whether you’re clearing out a home, job site, or business, Ruff
-            Removal Co. makes the process simple and stress-free. Just reach out
-            and tell us what you need removed, we’ll take care of the heavy
-            lifting, loading, and hauling from start to finish.
+          <h2 className="mt-2 font-display text-4xl">Book your removal today</h2>
+          <p className="mt-3 max-w-2xl text-cream/85">
+            Whether you’re clearing out a home, job site, or business, we handle
+            the heavy lifting, loading, and hauling from start to finish.
           </p>
           <div className="mt-6">
             <CtaButtons tone="dark" />
           </div>
-          <p className="mt-4 text-sm text-white/80">
+          <p className="mt-4 text-sm text-cream/75">
             Prefer a written quote?{" "}
-            <Link href="/contact-us/" className="font-semibold underline">
+            <Link href="/contact-us/" className="font-bold underline">
               Contact us
             </Link>{" "}
             or email {SITE.email}.
@@ -212,3 +270,4 @@ export default function HomePage() {
     </>
   );
 }
+

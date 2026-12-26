@@ -4,15 +4,20 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContentBlocks } from "@/components/ContentBlocks";
 import { CtaButtons } from "@/components/CtaButtons";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import { ItemChecker } from "@/components/ItemChecker";
 import { JsonLd } from "@/components/JsonLd";
+import { MeetThePack } from "@/components/MeetThePack";
 import { PageHero } from "@/components/PageHero";
+import { PricingModule } from "@/components/pricing-module/PricingModule";
+import { ServiceAreaFinder } from "@/components/ServiceAreaFinder";
 import { ServiceCards } from "@/components/ServiceCards";
 import { TrustBar } from "@/components/TrustBar";
 import { getAllPages, getPageBySlug } from "@/lib/content";
-import { faqJsonLd } from "@/lib/schema";
+import { cityJsonLd, faqJsonLd } from "@/lib/schema";
+import { CityLinks } from "@/components/CityLinks";
 import {
-  CITIES,
-  PRICING,
+  GALLERY_ALBUMS,
   SITE,
   SPECIALTY_SERVICES,
   SURCHARGES,
@@ -50,49 +55,24 @@ function PricingView() {
   return (
     <div className="space-y-10">
       <p className="text-base leading-7 text-ink/80">
-        Simple, upfront pricing with no hidden fees. Whether you need a few items
-        removed or a full trailer load hauled away, Ruff Removal Co. makes
-        cleanup easy.
+        Simple, upfront pricing with no hidden fees. Load the truck above for a
+        ballpark price. The exact free quote happens on-site.
       </p>
-      <div className="grid gap-5 md:grid-cols-2">
-        {PRICING.map((tier) => (
-          <div key={tier.name} className="rounded-3xl border border-pine/10 bg-white p-6">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 className="font-serif text-2xl text-pine">{tier.name}</h2>
-                <p className="mt-1 text-sm text-ink/70">{tier.blurb}</p>
-              </div>
-              <p className="font-serif text-3xl text-clay">{tier.price}</p>
-            </div>
-            <Image
-              src={tier.image}
-              alt={`${tier.name} junk removal volume`}
-              width={480}
-              height={280}
-              className="mt-4 h-36 w-full object-contain"
-            />
-            <ul className="mt-4 space-y-1 text-sm text-ink/80">
-              {tier.items.map((item) => (
-                <li key={item}>• {item}</li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
       <p className="text-sm leading-6 text-ink/70">
-        Minimum pickup pricing starts at $150 depending on load size and
+        Minimum pickup pricing starts at $125 depending on load size and
         location. Final pricing may vary depending on weight, materials, access,
-        or special disposal requirements.
+        or special disposal requirements. Military and first responders get
+        10% off.
       </p>
       <div>
-        <h2 className="font-serif text-2xl text-pine">Additional surcharge items</h2>
+        <h2 className="font-display text-3xl text-charcoal">Additional surcharge items</h2>
         <p className="mt-2 text-sm text-ink/70">
           Some items require special handling or disposal and may include an
           additional fee.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-pine/10 bg-white">
+        <div className="mt-4 overflow-x-auto border-2 border-charcoal bg-cream">
           <table className="min-w-full text-left text-sm">
-            <thead className="bg-cream text-pine">
+            <thead className="bg-sand text-charcoal">
               <tr>
                 <th className="px-4 py-3">Item</th>
                 <th className="px-4 py-3">Note</th>
@@ -101,7 +81,7 @@ function PricingView() {
             </thead>
             <tbody>
               {SURCHARGES.map((row) => (
-                <tr key={row.item} className="border-t border-pine/10">
+                <tr key={row.item} className="border-t-2 border-charcoal/20">
                   <td className="px-4 py-3">{row.item}</td>
                   <td className="px-4 py-3">{row.note}</td>
                   <td className="px-4 py-3 font-semibold">{row.cost}</td>
@@ -111,6 +91,10 @@ function PricingView() {
           </table>
         </div>
       </div>
+      <p className="text-sm leading-6 text-ink/75">
+        Donation and recycling pickups still cover labor, transportation, fuel,
+        and hauling time. We accept all major credit and debit cards via Stripe.
+      </p>
     </div>
   );
 }
@@ -123,7 +107,7 @@ function GalleryGrid({
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {images.map((image) => (
-        <figure key={image.src} className="overflow-hidden rounded-3xl border border-pine/10 bg-white">
+        <figure key={image.src} className="overflow-hidden border-2 border-charcoal bg-cream">
           <Image
             src={image.src}
             alt={image.alt}
@@ -148,30 +132,61 @@ export default async function SlugPage({ params }: Props) {
   return (
     <>
       {faqs.length ? <JsonLd data={faqJsonLd(faqs)} /> : null}
-      <PageHero
-        eyebrow={
-          page.kind === "city"
-            ? `${page.city} junk removal`
-            : page.kind === "service"
-              ? "Junk removal service"
-              : SITE.name
-        }
-        title={page.h1}
-        lede={page.lede || page.seoDescription}
-        image={
-          page.image ||
-          (page.kind === "service"
-            ? "/images/team/truck.jpg"
-            : "/images/team/owners-truck.webp")
-        }
-        imageAlt={page.imageAlt || page.h1}
-      />
+      {page.kind === "city" && page.city ? <JsonLd data={cityJsonLd(page.city, page.path)} /> : null}
+      {slug === "pricing" ? (
+        <>
+          {/* A short hero here, so the truck pulls up in view as the page opens. */}
+          <section className="bg-charcoal text-cream">
+            <div className="mx-auto max-w-6xl px-4 py-5 sm:py-6">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-sand">{SITE.name}</p>
+              <h1 className="mt-1 font-display text-3xl leading-tight sm:text-4xl">{page.h1}</h1>
+            </div>
+          </section>
+          {/* City pages link to /pricing/#estimate. */}
+          <div id="estimate" className="mx-auto max-w-6xl px-4 pb-10 pt-6">
+            <PricingModule inFirstView />
+          </div>
+        </>
+      ) : (
+        <PageHero
+          eyebrow={
+            page.kind === "city"
+              ? `${page.city} junk removal`
+              : page.kind === "service"
+                ? "Junk removal service"
+                : SITE.name
+          }
+          title={page.h1}
+          lede={page.lede || page.seoDescription}
+          image={
+            (slug === "construction-debris-removal"
+              ? "/images/gallery/construction-job.jpg"
+              : slug === "demolition-hauling"
+                ? "/videos/demolition-timelapse-poster.jpg"
+                : null) ||
+            page.image ||
+            (page.kind === "city"
+              ? `/images/cities/${page.slug.replace("-wa", "").replace("-junk-removal", "")}.webp`
+              : page.kind === "service"
+                ? "/images/team/ruff-truck-hero.webp"
+                : "/images/team/ruff-truck-snow.webp")
+          }
+          video={
+            slug === "construction-debris-removal"
+              ? "/videos/construction-timelapse.mp4"
+              : slug === "demolition-hauling"
+                ? "/videos/demolition-timelapse.mp4"
+                : undefined
+          }
+          imageAlt={page.imageAlt || page.h1}
+        />
+      )}
       <TrustBar />
       <section className="mx-auto max-w-6xl px-4 py-12">
         {slug === "services" ? (
           <div className="space-y-10">
             <div>
-              <h2 className="font-serif text-3xl text-pine">Our Junk Removal Services</h2>
+              <h2 className="font-display text-4xl text-charcoal">Our Junk Removal Services</h2>
               <p className="mt-3 max-w-3xl text-ink/75">
                 We handle everything from single-item pickups to full property
                 cleanouts; fast, reliable, and hassle-free.
@@ -179,7 +194,7 @@ export default async function SlugPage({ params }: Props) {
             </div>
             <ServiceCards />
             <div>
-              <h2 className="font-serif text-2xl text-pine">Specialty Removal Services</h2>
+              <h2 className="font-display text-3xl text-charcoal">Specialty Removal Services</h2>
               <p className="mt-2 text-ink/75">
                 Need help with one specific job? These pages explain how we handle each one.
               </p>
@@ -188,13 +203,14 @@ export default async function SlugPage({ params }: Props) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="rounded-full border border-pine/15 bg-white px-4 py-2 text-sm font-medium text-pine"
+                    className="border-2 border-charcoal bg-khaki px-4 py-2 text-sm font-bold uppercase tracking-wide text-charcoal"
                   >
                     {item.label}
                   </Link>
                 ))}
               </div>
             </div>
+            <ItemChecker />
           </div>
         ) : null}
 
@@ -202,18 +218,13 @@ export default async function SlugPage({ params }: Props) {
 
         {slug === "service-areas" ? (
           <div className="mb-10">
-            <h2 className="font-serif text-2xl text-pine">Areas we serve</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {CITIES.map((city) => (
-                <Link
-                  key={city.href}
-                  href={city.href}
-                  className="rounded-2xl border border-pine/10 bg-white px-4 py-3 font-medium text-pine hover:border-clay"
-                >
-                  {city.name} junk removal
-                </Link>
-              ))}
-            </div>
+            <ServiceAreaFinder />
+          </div>
+        ) : null}
+
+        {slug === "faqs" && faqs.length ? (
+          <div className="mb-10">
+            <FaqAccordion items={faqs} />
           </div>
         ) : null}
 
@@ -224,22 +235,30 @@ export default async function SlugPage({ params }: Props) {
               homeowners and businesses reclaim their space with fast, reliable
               junk removal services.
             </p>
-            <GalleryGrid
-              images={[
-                { src: "/images/gallery/job-1.jpg", alt: "Ruff Removal Co. job photo" },
-                { src: "/images/gallery/property-before.webp", alt: "Before property cleanout" },
-                { src: "/images/gallery/property-after.webp", alt: "After property cleanout" },
-                { src: "/images/gallery/storage-before.webp", alt: "Before storage unit removal" },
-                { src: "/images/gallery/storage-after.webp", alt: "After storage unit removal" },
-                { src: "/images/gallery/shed.webp", alt: "Shed removal" },
-                { src: "/images/gallery/demo.webp", alt: "Demolition and hauling" },
-                { src: "/images/gallery/yard.webp", alt: "Yard debris cleanup" },
-                { src: "/images/gallery/resell-trailer.jpeg", alt: "A full trailer of resell items" },
-                { src: "/images/services/property-cleanouts.webp", alt: "Property cleanouts" },
-                { src: "/images/services/demolition.webp", alt: "Demo and haul, shed demolition" },
-                { src: "/images/services/construction.webp", alt: "Construction debris" },
-              ]}
-            />
+            <nav className="flex flex-wrap gap-2" aria-label="Photo albums">
+              {GALLERY_ALBUMS.map((album) => (
+                <a
+                  key={album.id}
+                  href={`#${album.id}`}
+                  className="rounded-full border-2 border-charcoal bg-khaki px-4 py-2 text-sm font-bold uppercase tracking-wide text-charcoal hover:bg-sand"
+                >
+                  {album.title}
+                </a>
+              ))}
+            </nav>
+            {GALLERY_ALBUMS.map((album) => (
+              <section key={album.id} id={album.id} className="scroll-mt-28 space-y-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h2 className="font-display text-3xl text-charcoal">{album.title}</h2>
+                  {album.href ? (
+                    <Link href={album.href} className="text-sm font-bold uppercase tracking-wide text-rust hover:underline">
+                      About this service
+                    </Link>
+                  ) : null}
+                </div>
+                <GalleryGrid images={album.images} />
+              </section>
+            ))}
           </div>
         ) : null}
 
@@ -282,54 +301,56 @@ export default async function SlugPage({ params }: Props) {
 
         {slug === "contact-us" ? (
           <div className="mb-10 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-3xl border border-pine/10 bg-white p-6">
-              <h2 className="font-serif text-2xl text-pine">Get Your Free Junk Removal Quote</h2>
+            <div className="border-2 border-charcoal bg-cream p-6 shadow-[6px_6px_0_#141413]">
+              <h2 className="font-display text-3xl text-charcoal">Get Your Free Junk Removal Quote</h2>
               <p className="mt-3 text-ink/80">
-                Call, text, email, or book online. We will get back to you as
-                quickly as possible with a free, no-obligation quote.
+                Call, text, email, or book online. The owner answers the phone.
+                We will get back to you as quickly as possible with a free,
+                no-obligation quote.
               </p>
               <ul className="mt-5 space-y-2 text-sm">
                 <li>
                   Phone:{" "}
-                  <a className="font-semibold text-clay" href={`tel:${SITE.phoneTel}`}>
+                  <a className="font-semibold text-rust" href={`tel:${SITE.phoneTel}`}>
                     {SITE.phoneDisplay}
                   </a>
                 </li>
                 <li>
                   Email:{" "}
-                  <a className="font-semibold text-clay" href={`mailto:${SITE.email}`}>
+                  <a className="font-semibold text-rust" href={`mailto:${SITE.email}`}>
                     {SITE.email}
                   </a>
                 </li>
                 <li>Hours: {SITE.hours}</li>
                 <li>Licensed & insured</li>
+                <li>Credit and debit cards via Stripe</li>
               </ul>
               <div className="mt-6">
                 <CtaButtons />
               </div>
             </div>
             <form
-              className="rounded-3xl border border-pine/10 bg-white p-6"
+              className="border-2 border-charcoal bg-cream p-6"
               action={`mailto:${SITE.email}`}
               method="post"
               encType="text/plain"
             >
-              <h2 className="font-serif text-2xl text-pine">Tell us about your project</h2>
-              <label className="mt-4 block text-sm font-medium text-pine">
+              <h2 className="font-display text-3xl text-charcoal">Tell us about your project</h2>
+              <label className="mt-4 block text-sm font-medium text-charcoal">
                 Name
-                <input name="name" className="mt-1 w-full rounded-xl border border-pine/15 px-3 py-2" />
+                <input name="name" className="mt-1 w-full border-2 border-charcoal bg-paper px-3 py-2" />
               </label>
-              <label className="mt-3 block text-sm font-medium text-pine">
+              <label className="mt-3 block text-sm font-medium text-charcoal">
                 Phone
-                <input name="phone" className="mt-1 w-full rounded-xl border border-pine/15 px-3 py-2" />
+                <input name="phone" className="mt-1 w-full border-2 border-charcoal bg-paper px-3 py-2" />
               </label>
-              <label className="mt-3 block text-sm font-medium text-pine">
+              <label className="mt-3 block text-sm font-medium text-charcoal">
                 What do you need removed?
-                <textarea name="details" rows={5} className="mt-1 w-full rounded-xl border border-pine/15 px-3 py-2" />
+                <textarea name="details" rows={5} className="mt-1 w-full border-2 border-charcoal bg-paper px-3 py-2" />
               </label>
               <button
                 type="submit"
-                className="mt-4 rounded-full bg-clay px-5 py-3 text-sm font-semibold text-white"
+                className="btn-orange mt-4 px-5 py-3 text-sm font-bold uppercase tracking-wide"
               >
                 Email {SITE.email}
               </button>
@@ -338,28 +359,31 @@ export default async function SlugPage({ params }: Props) {
         ) : null}
 
         {slug === "about-us" ? (
-          <div className="mb-10 grid gap-4 sm:grid-cols-3">
-            <Image
-              src="/images/about/family.webp"
-              alt="The Ruff Removal Co. family"
-              width={600}
-              height={700}
-              className="h-64 w-full rounded-3xl object-cover"
-            />
-            <Image
-              src="/images/about/about-1.jpg"
-              alt="Ruff Removal Co. crew on a job"
-              width={800}
-              height={500}
-              className="h-64 w-full rounded-3xl object-cover"
-            />
-            <Image
-              src="/images/team/truck.jpg"
-              alt="Ruff Removal Co. truck"
-              width={800}
-              height={500}
-              className="h-64 w-full rounded-3xl object-cover"
-            />
+          <div className="mb-10 space-y-8">
+            <MeetThePack />
+            <div className="grid gap-4 sm:grid-cols-3">
+              <Image
+                src="/images/about/family.webp"
+                alt="The Ruff Removal Co. family"
+                width={600}
+                height={700}
+                className="h-64 w-full border-2 border-charcoal object-cover"
+              />
+              <Image
+                src="/images/about/about-1.jpg"
+                alt="Ruff Removal Co. family in the dump truck"
+                width={800}
+                height={500}
+                className="h-64 w-full border-2 border-charcoal object-cover"
+              />
+              <Image
+                src="/images/team/ruff-truck-hero.webp"
+                alt="Ruff Removal Co. wrapped dump truck"
+                width={800}
+                height={500}
+                className="h-64 w-full border-2 border-charcoal object-cover"
+              />
+            </div>
           </div>
         ) : null}
 
@@ -368,7 +392,8 @@ export default async function SlugPage({ params }: Props) {
         slug !== "junk-gallery" &&
         slug !== "before-after-transformations" &&
         slug !== "video-transformations" &&
-        slug !== "contact-us" ? (
+        slug !== "contact-us" &&
+        slug !== "faqs" ? (
           <ContentBlocks
             blocks={page.blocks.filter(
               (block) =>
@@ -398,15 +423,26 @@ export default async function SlugPage({ params }: Props) {
           />
         ) : null}
 
+        {slug === "faqs" ? (
+          <ContentBlocks
+            blocks={page.blocks.filter((block) => block.type !== "faq")}
+          />
+        ) : null}
+
+        {page.kind === "city" && page.city ? <CityLinks slug={slug} city={page.city} /> : null}
+
         {page.photoCredit ? (
           <p className="mt-8 text-xs text-ink/50">{page.photoCredit}</p>
         ) : null}
 
-        <div className="mt-12 rounded-[2rem] bg-pine px-6 py-8 text-cream">
-          <h2 className="font-serif text-2xl">Ready to clear your space?</h2>
+        <div className="mt-12 border-4 border-charcoal bg-charcoal px-6 py-8 text-cream">
+          <h2 className="font-display text-3xl">Ready to clear your space?</h2>
           <p className="mt-2 text-cream/80">
-            Call or text {SITE.phoneDisplay}, or book online. We are open 24
-            hours, 7 days a week.
+            Call or text{" "}
+            <a href={`tel:${SITE.phoneTel}`} className="font-bold underline">
+              {SITE.phoneDisplay}
+            </a>
+            , or book online. We are open 24 hours, 7 days a week.
           </p>
           <div className="mt-5">
             <CtaButtons tone="dark" />

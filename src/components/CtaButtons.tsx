@@ -2,23 +2,21 @@ import { SITE } from "@/lib/site";
 
 export function CtaButtons({
   tone = "light",
+  bookLabel = "Book Online",
 }: {
   tone?: "light" | "dark";
+  bookLabel?: string;
 }) {
-  const callClass =
-    tone === "dark"
-      ? "bg-clay text-white hover:bg-clay-dark"
-      : "bg-clay text-white hover:bg-clay-dark";
   const bookClass =
     tone === "dark"
-      ? "border-white/30 bg-white/10 text-white hover:bg-white/20"
-      : "border-pine/20 bg-white text-pine hover:bg-cream";
+      ? "border-khaki/50 bg-transparent text-cream hover:bg-white/10"
+      : "border-charcoal bg-khaki text-charcoal hover:bg-sand";
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row">
       <a
         href={`tel:${SITE.phoneTel}`}
-        className={`inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold shadow-sm transition ${callClass}`}
+        className="btn-orange inline-flex items-center justify-center px-5 py-3 text-sm font-bold uppercase tracking-wide shadow-[4px_4px_0_#141413] transition"
       >
         Call {SITE.phoneDisplay}
       </a>
@@ -26,9 +24,9 @@ export function CtaButtons({
         href={SITE.bookingUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center justify-center rounded-full border px-5 py-3 text-sm font-semibold transition ${bookClass}`}
+        className={`inline-flex items-center justify-center border-2 px-5 py-3 text-sm font-bold uppercase tracking-wide transition ${bookClass}`}
       >
-        Book Online
+        {bookLabel}
       </a>
     </div>
   );

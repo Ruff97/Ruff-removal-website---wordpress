@@ -209,7 +209,7 @@
       },
       {
         "type": "p",
-        "text": "We’re a dog-loving family with two pups, a Vizsla and a Black Lab, so the name “Ruff” is a fun nod to them and a big part of who we are outside of work. At the same time, it represents the type of jobs we handle every day."
+        "text": "We’re a dog-loving family with two pups, Tunder the Vizsla and Rocky the Black Lab, so the name “Ruff” is a fun nod to them and a big part of who we are outside of work. At the same time, it represents the type of jobs we handle every day."
       },
       {
         "type": "p",
@@ -560,7 +560,7 @@
       },
       {
         "type": "h2",
-        "text": "$325"
+        "text": "$300"
       },
       {
         "type": "h2",
@@ -623,11 +623,11 @@
       },
       {
         "type": "h2",
-        "text": "$800"
+        "text": "$825"
       },
       {
         "type": "p",
-        "text": "*Please note: Minimum pickup pricing starts at $150 depending on load size and location."
+        "text": "*Please note: Minimum pickup pricing starts at $125 depending on load size and location."
       },
       {
         "type": "p",
@@ -671,7 +671,7 @@
       },
       {
         "type": "p",
-        "text": "SURCHARGE NOTE Freon Removal Passenger Vehicle Any Kind Weight Per Item Per Seat COST $75 $25 $5/gal $300 $50 $100"
+        "text": "SURCHARGE NOTE Per Tire Any Kind Weight Per Item Per Seat COST $10 $3/gal $300 $50 $100"
       },
       {
         "type": "p",
@@ -975,7 +975,7 @@
           },
           {
             "q": "Can you remove appliances and furniture?",
-            "a": "Yes! We remove couches, dressers, beds, refrigerators, washers, dryers, dining tables, office furniture, and more. Items with Freon require an extra fee so we have to charge more for those items."
+            "a": "Yes! We remove couches, dressers, beds, refrigerators, washers, dryers, dining tables, office furniture, and more. There is no extra charge for appliances."
           },
           {
             "q": "Do you recycle or donate items?",
@@ -1023,7 +1023,7 @@
           },
           {
             "q": "What forms of payment do you accept?",
-            "a": "We accept most forms of payment, including tap to pay, Venmo, Zelle, cash, and check, and we can also send you an invoice so you can pay with any card."
+            "a": "We accept most forms of payment, including credit and debit cards via Stripe, tap to pay, Venmo, Zelle, and check, and we can also send you an invoice so you can pay with any card."
           },
           {
             "q": "Do I need to be home for my pickup?",
@@ -1051,7 +1051,7 @@
           },
           {
             "q": "Can you take specific household items like old paint, tires, TVs, electronics, or yard waste?",
-            "a": "Yes, we can take old paint and tires, though there are extra fees involved, and we recycle electronics and TVs safely. For yard waste, we cannot mix it with normal household junk, so we have to separate it and it may require a second trip."
+            "a": "Yes, we can take old paint ($3 per gallon, by container size) and tires ($10 per tire), and we recycle electronics and TVs safely. For yard waste, we cannot mix it with normal household junk, so we have to separate it and it may require a second trip."
           }
         ]
       }
@@ -1059,12 +1059,112 @@
     "photoCredit": null,
     "faqs": [
       {
-        "q": "What types of junk do you remove?",
-        "a": "We remove almost anything non-hazardous, including furniture, appliances, mattresses, yard debris, construction debris, household clutter, office junk, hot tubs, sheds, and more. If you’re unsure whether we can take something, just ask!"
+        "q": "How much does junk removal cost in Bothell and Snohomish County?",
+        "a": "Pricing is based on how much of our 12 × 8 × 4 ft dump truck your junk fills. The minimum pickup is $125. A quarter load is $300, a half load is $500, a three-quarter load is $675 and a full load is $825. Loads in between are priced fairly on-site, and you always get your exact price before we start. Military and first responders get 10% off.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
       },
       {
-        "q": "How much does junk removal cost?",
-        "a": "Pricing depends on how much space your items take up in our dump truck, the type of material, weight, and how much labor is involved. We provide upfront pricing before any work begins so there are no surprises."
+        "q": "What does junk removal include?",
+        "a": "Everything after you point. We do all the lifting from anywhere on the property, including inside the house, garages, basements, stairs and backyards. We load the truck, donate usable items to local partners like Habitat for Humanity, Goodwill and Helping Hands, recycle what we can, dispose of the rest properly, and sweep or blow the area clean before we leave.",
+        "link": {
+          "href": "https://app.autopilotapp.io/booking/ruff-removal-co/c8c43568-4b32-44cd-aecf-082203716cd5",
+          "label": "Book your pickup online"
+        }
+      },
+      {
+        "q": "Do junk removal companies take appliances?",
+        "a": "We do, and we do not charge an appliance or Freon fee. Fridges, freezers, washers, dryers, stoves, dishwashers and water heaters are all priced by the space they take in the truck, just like everything else.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "Do you haul hot tubs and construction debris?",
+        "a": "Yes. Hot tub removal is $100 per seat, and we can cut it down and haul it away. Construction and remodel debris like drywall, lumber, flooring, concrete and dirt are welcome. Heavy material like concrete and dirt is priced by weight, so a quarter bed of it is priced as a half load.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "Why does donation or recycling pickup still cost money?",
+        "a": "Even when items get donated or recycled, it still takes labor, fuel, truck time and drop-off fees to get them there. Your price covers loading, sorting and driving to the right place, so good stuff gets a second life instead of going to the landfill.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "Do you offer same-day or 24/7 pickup?",
+        "a": "We are open 24 hours a day, 7 days a week, and the owner answers the phone. Same-day and next-day pickups are often available when there is a slot. Text us a photo for the fastest quote or book online.",
+        "link": {
+          "href": "https://app.autopilotapp.io/booking/ruff-removal-co/c8c43568-4b32-44cd-aecf-082203716cd5",
+          "label": "Book your pickup online"
+        }
+      },
+      {
+        "q": "Where can I recycle an old TV near Bothell or Snohomish County?",
+        "a": "County transfer stations do not take TVs, computers or monitors. We recommend PC Recycle in Woodinville (pcrecycle.com, 5817 238th St SE), a local electronics recycler. Call ahead, since some items are free and others have a small fee. Washington's free E-Cycle program also accepts TVs at participating drop-off sites. If you would rather not haul a heavy TV yourself, we pick it up from anywhere in the house and take it to an electronics recycler for you.",
+        "link": {
+          "href": "https://app.autopilotapp.io/booking/ruff-removal-co/c8c43568-4b32-44cd-aecf-082203716cd5",
+          "label": "Book your pickup online"
+        }
+      },
+      {
+        "q": "Where do I recycle old Christmas lights?",
+        "a": "String lights should not go in curbside recycling because the wires tangle the sorting machines. Some stores and scrap metal recyclers collect them, especially after the holidays. We also take holiday lights, artificial trees and decorations along with any other junk and send the metal to recycling.",
+        "link": {
+          "href": "https://app.autopilotapp.io/booking/ruff-removal-co/c8c43568-4b32-44cd-aecf-082203716cd5",
+          "label": "Book your pickup online"
+        }
+      },
+      {
+        "q": "How do I get rid of an old mattress in Snohomish County?",
+        "a": "Your garbage hauler may pick one up for an extra fee by special arrangement, or you can take it to a transfer station and pay the disposal fee. We pick up mattresses and box springs from any room, including upstairs, for a $50 fee per piece plus the space it takes in the truck.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "How do I dispose of old paint in Washington?",
+        "a": "Washington's PaintCare program offers free drop-off for leftover paint at participating stores, and Snohomish County's household hazardous waste station in Everett takes it too. Or we can take it with the rest of your junk for $3 per gallon, based on the container size.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "How do I get rid of propane tanks?",
+        "a": "Snohomish County's household hazardous waste station takes small propane tanks, BBQ size or smaller, with a limit per visit. We can also haul propane tanks, gas and oil for an extra charge, and we tell you the price up front.",
+        "link": {
+          "href": "https://app.autopilotapp.io/booking/ruff-removal-co/c8c43568-4b32-44cd-aecf-082203716cd5",
+          "label": "Book your pickup online"
+        }
+      },
+      {
+        "q": "Who picks up old furniture and couches near me?",
+        "a": "We do, usually same day or next day when there is a slot. One couch is our $125 minimum pickup. Good furniture goes to local donation partners like Habitat for Humanity ReStore and Helping Hands in Bothell instead of the landfill.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "What can I do with old appliances like a fridge or washer?",
+        "a": "Fridges and freezers contain refrigerant, so they need proper handling instead of the curb. We take appliances with no extra appliance or Freon fee, priced only by the space they take in the truck, and make sure they get recycled.",
+        "link": {
+          "href": "/pricing/#estimate",
+          "label": "Try the price estimator"
+        }
+      },
+      {
+        "q": "What types of junk do you remove?",
+        "a": "We remove almost anything non-hazardous, including furniture, appliances, mattresses, yard debris, construction debris, household clutter, office junk, hot tubs, sheds, and more. If you’re unsure whether we can take something, just ask!"
       },
       {
         "q": "Why choose Ruff Removal Co.?",
@@ -1083,16 +1183,8 @@
         "a": "We serve King and Snohomish counties, including Seattle, Shoreline, Lynnwood, Bothell, Everett, Lake Stevens, Bellevue, Redmond, Kirkland, and more. If you don't see your city, call or text us, there's a good chance we can still help."
       },
       {
-        "q": "Can you remove appliances and furniture?",
-        "a": "Yes! We remove couches, dressers, beds, refrigerators, washers, dryers, dining tables, office furniture, and more. Items with Freon require an extra fee so we have to charge more for those items."
-      },
-      {
         "q": "Do you recycle or donate items?",
         "a": "Whenever possible, we recycle and donate usable items to help reduce landfill waste and support the community. We can reduce our waste and it is free but takes more time to drive to all the donation centers so there is not a discount to donate your items."
-      },
-      {
-        "q": "How quickly can you pick up my junk?",
-        "a": "In many cases, we offer same-day or next-day service depending on availability. The best option is to give us a call and we can get you worked into the schedule."
       },
       {
         "q": "Are you licensed and insured?",
@@ -1132,7 +1224,7 @@
       },
       {
         "q": "What forms of payment do you accept?",
-        "a": "We accept most forms of payment, including tap to pay, Venmo, Zelle, cash, and check, and we can also send you an invoice so you can pay with any card."
+        "a": "We accept most forms of payment, including credit and debit cards via Stripe, tap to pay, Venmo, Zelle, and check, and we can also send you an invoice so you can pay with any card."
       },
       {
         "q": "Do I need to be home for my pickup?",
@@ -1160,7 +1252,7 @@
       },
       {
         "q": "Can you take specific household items like old paint, tires, TVs, electronics, or yard waste?",
-        "a": "Yes, we can take old paint and tires, though there are extra fees involved, and we recycle electronics and TVs safely. For yard waste, we cannot mix it with normal household junk, so we have to separate it and it may require a second trip."
+        "a": "Yes, we can take old paint ($3 per gallon, by container size) and tires ($10 per tire), and we recycle electronics and TVs safely. For yard waste, we cannot mix it with normal household junk, so we have to separate it and it may require a second trip."
       }
     ]
   },
@@ -1582,6 +1674,24 @@
       },
       {
         "type": "h3",
+        "text": "Where We Donate"
+      },
+      {
+        "type": "p",
+        "text": "Usable items go to local organizations that put them back to work in the community, including:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Habitat for Humanity ReStore – Lynnwood (Hwy 99)",
+          "Value Village Donation Center – Lynnwood (Hwy 99)",
+          "Goodwill Everett South – Everett Mall Way",
+          "Goodwill Martha Lake Donation Center – 164th St SW, Lynnwood",
+          "Helping Hands Thrift Store – Bothell"
+        ]
+      },
+      {
+        "type": "h3",
         "text": "Why Choose Our Eco-Friendly Services"
       },
       {
@@ -1877,7 +1987,7 @@
       },
       {
         "type": "p",
-        "text": "You hear the price before we start. Some appliances, such as those that need Freon recovery, carry an extra fee, and we tell you that up front. Details are on our pricing page."
+        "text": "You hear the price before we start. Appliances have no extra charge. Details are on our pricing page."
       },
       {
         "type": "h4",
@@ -1923,8 +2033,8 @@
         "type": "faq",
         "items": [
           {
-            "q": "Do you remove refrigerators and freezers with Freon?",
-            "a": "Yes. Refrigerators, freezers, and air conditioners need Freon recovery, which carries an extra fee. We let you know about it when we quote the job."
+            "q": "Do you remove refrigerators and freezers?",
+            "a": "Yes. Refrigerators, freezers, and air conditioners have no extra charge. They are priced as part of your load."
           },
           {
             "q": "Can you take more than one appliance at a time?",
@@ -1944,8 +2054,8 @@
     "photoCredit": null,
     "faqs": [
       {
-        "q": "Do you remove refrigerators and freezers with Freon?",
-        "a": "Yes. Refrigerators, freezers, and air conditioners need Freon recovery, which carries an extra fee. We let you know about it when we quote the job."
+        "q": "Do you remove refrigerators and freezers?",
+        "a": "Yes. Refrigerators, freezers, and air conditioners have no extra charge. They are priced as part of your load."
       },
       {
         "q": "Can you take more than one appliance at a time?",
@@ -2750,7 +2860,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three-quarter load is $675, and a full load is $800. Smaller pickups can start at $150. The full list is on our pricing page."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Smaller pickups can start at $125. The full list is on our pricing page."
       },
       {
         "type": "h4",
@@ -2782,7 +2892,7 @@
       },
       {
         "type": "p",
-        "text": "We remove mattresses, appliances, exercise equipment, and other bulky pieces, plus harder jobs like hot tubs, sheds, and pianos. Some of those items have a surcharge on top of the load price, including $50 per mattress or box spring, $75 for a refrigerator, freezer, or air conditioner that needs Freon recovery, $300 for a piano, and $100 per seat for hot tub removal. Details are on the pricing page."
+        "text": "We remove mattresses, appliances, exercise equipment, and other bulky pieces, plus harder jobs like hot tubs, sheds, and pianos. Some of those items have a surcharge on top of the load price, including $50 per mattress or box spring, $300 for a piano, and $100 per seat for hot tub removal. Details are on the pricing page."
       },
       {
         "type": "h4",
@@ -2841,7 +2951,7 @@
           },
           {
             "q": "How much does junk removal cost in Bothell?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three-quarter load is $675, and a full load is $800. Minimum pickup pricing starts at $150, depending on the load and the location. Some items have a surcharge, such as mattresses, appliances with Freon, pianos, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Minimum pickup pricing starts at $125, depending on the load and the location. Some items have a surcharge, such as mattresses, tires, pianos, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
           },
           {
             "q": "Do I need to bring everything outside?",
@@ -2866,7 +2976,7 @@
       },
       {
         "q": "How much does junk removal cost in Bothell?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three-quarter load is $675, and a full load is $800. Minimum pickup pricing starts at $150, depending on the load and the location. Some items have a surcharge, such as mattresses, appliances with Freon, pianos, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Minimum pickup pricing starts at $125, depending on the load and the location. Some items have a surcharge, such as mattresses, tires, pianos, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
       },
       {
         "q": "Do I need to bring everything outside?",
@@ -2964,7 +3074,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page."
       },
       {
         "type": "h4",
@@ -3004,7 +3114,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. Hot tub removal is $100 per seat. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
+        "text": "Mattresses and box springs are $50 each. Hot tub removal is $100 per seat. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
       },
       {
         "type": "h4",
@@ -3059,7 +3169,7 @@
           },
           {
             "q": "How much does junk removal cost in Lynnwood?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
           },
           {
             "q": "How soon can you come to a Lynnwood address?",
@@ -3084,7 +3194,7 @@
       },
       {
         "q": "How much does junk removal cost in Lynnwood?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
       },
       {
         "q": "How soon can you come to a Lynnwood address?",
@@ -3175,7 +3285,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page."
       },
       {
         "type": "h4",
@@ -3231,7 +3341,7 @@
       },
       {
         "type": "p",
-        "text": "We remove mattresses, appliances, exercise equipment, and other bulky pieces, plus harder jobs like pianos. Some items have a surcharge on top of the load price, including $50 per mattress or box spring, $75 for a refrigerator, freezer, or air conditioner that needs Freon recovery, $300 for a piano, and $100 per seat for hot tub removal. Details are on the pricing page."
+        "text": "We remove mattresses, appliances, exercise equipment, and other bulky pieces, plus harder jobs like pianos. Some items have a surcharge on top of the load price, including $50 per mattress or box spring, $300 for a piano, and $100 per seat for hot tub removal. Details are on the pricing page."
       },
       {
         "type": "h4",
@@ -3274,7 +3384,7 @@
           },
           {
             "q": "How much does junk removal cost in Woodinville?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, pianos, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, pianos, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
           },
           {
             "q": "Can you take down and haul away a shed, deck, or hot tub?",
@@ -3303,7 +3413,7 @@
       },
       {
         "q": "How much does junk removal cost in Woodinville?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, pianos, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, pianos, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
       },
       {
         "q": "Can you take down and haul away a shed, deck, or hot tub?",
@@ -3402,7 +3512,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page."
       },
       {
         "type": "h4",
@@ -3450,7 +3560,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
       },
       {
         "type": "h4",
@@ -3497,7 +3607,7 @@
           },
           {
             "q": "How much does junk removal cost in Mill Creek?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
           },
           {
             "q": "How soon can you come to a Mill Creek address?",
@@ -3522,7 +3632,7 @@
       },
       {
         "q": "How much does junk removal cost in Mill Creek?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
       },
       {
         "q": "How soon can you come to a Mill Creek address?",
@@ -3617,7 +3727,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page."
       },
       {
         "type": "h4",
@@ -3665,7 +3775,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take exercise equipment and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take exercise equipment and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
       },
       {
         "type": "h4",
@@ -3712,7 +3822,7 @@
           },
           {
             "q": "How much does junk removal cost in Redmond?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
           },
           {
             "q": "How soon can you come to a Redmond address?",
@@ -3737,7 +3847,7 @@
       },
       {
         "q": "How much does junk removal cost in Redmond?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
       },
       {
         "q": "How soon can you come to a Redmond address?",
@@ -3832,7 +3942,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page."
       },
       {
         "type": "h4",
@@ -3864,7 +3974,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. We also take washers, dryers, dishwashers, and ranges. These charges are added to the load price, and the details are on our pricing page."
+        "text": "Mattresses and box springs are $50 each. We also take washers, dryers, dishwashers, and ranges. These charges are added to the load price, and the details are on our pricing page."
       },
       {
         "type": "h4",
@@ -3927,7 +4037,7 @@
           },
           {
             "q": "How much does junk removal cost in Bellevue?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
           },
           {
             "q": "How soon can you come to a Bellevue address?",
@@ -3952,7 +4062,7 @@
       },
       {
         "q": "How much does junk removal cost in Bellevue?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
       },
       {
         "q": "How soon can you come to a Bellevue address?",
@@ -4050,7 +4160,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page."
       },
       {
         "type": "h4",
@@ -4098,7 +4208,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
       },
       {
         "type": "h4",
@@ -4145,7 +4255,7 @@
           },
           {
             "q": "How much does junk removal cost in Everett?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
           },
           {
             "q": "How soon can you come to a Everett address?",
@@ -4170,7 +4280,7 @@
       },
       {
         "q": "How much does junk removal cost in Everett?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
       },
       {
         "q": "How soon can you come to a Everett address?",
@@ -4266,7 +4376,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page."
       },
       {
         "type": "h4",
@@ -4314,7 +4424,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take old appliances, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take old appliances, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
       },
       {
         "type": "h4",
@@ -4361,7 +4471,7 @@
           },
           {
             "q": "How much does junk removal cost in Kirkland?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
           },
           {
             "q": "How soon can you come to a Kirkland address?",
@@ -4386,7 +4496,7 @@
       },
       {
         "q": "How much does junk removal cost in Kirkland?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
       },
       {
         "q": "How soon can you come to a Kirkland address?",
@@ -4480,7 +4590,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page."
       },
       {
         "type": "h4",
@@ -4528,7 +4638,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page."
       },
       {
         "type": "h4",
@@ -4575,7 +4685,7 @@
           },
           {
             "q": "How much does junk removal cost in Kenmore?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
           },
           {
             "q": "How soon can you come to a Kenmore address?",
@@ -4600,7 +4710,7 @@
       },
       {
         "q": "How much does junk removal cost in Kenmore?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
       },
       {
         "q": "How soon can you come to a Kenmore address?",
@@ -4681,7 +4791,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -4729,7 +4839,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -4784,7 +4894,7 @@
           },
           {
             "q": "How much does junk removal cost in Edmonds?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Edmonds address?",
@@ -4813,7 +4923,7 @@
       },
       {
         "q": "How much does junk removal cost in Edmonds?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Edmonds address?",
@@ -4892,7 +5002,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -4908,7 +5018,7 @@
       },
       {
         "type": "p",
-        "text": "These need Freon recovery, which is $75 per unit. We haul them out for you. Please empty and defrost a fridge or freezer if you can, but we can help if you cannot."
+        "text": "There is no extra charge for appliances. We haul them out for you. Please empty and defrost a fridge or freezer if you can, but we can help if you cannot."
       },
       {
         "type": "h4",
@@ -4940,7 +5050,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -4987,7 +5097,7 @@
           },
           {
             "q": "Do you haul refrigerators and freezers?",
-            "a": "Yes. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. If it is full of food, please empty it before the crew arrives. Tell us when you call if the unit is hard to reach, such as in a basement or on a second floor."
+            "a": "Yes. If it is full of food, please empty it before the crew arrives. Tell us when you call if the unit is hard to reach, such as in a basement or on a second floor."
           },
           {
             "q": "Can you take appliances from an apartment or condo?",
@@ -4995,7 +5105,7 @@
           },
           {
             "q": "How much does junk removal cost in Mountlake Terrace?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Mountlake Terrace address?",
@@ -5016,7 +5126,7 @@
       },
       {
         "q": "Do you haul refrigerators and freezers?",
-        "a": "Yes. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. If it is full of food, please empty it before the crew arrives. Tell us when you call if the unit is hard to reach, such as in a basement or on a second floor."
+        "a": "Yes. If it is full of food, please empty it before the crew arrives. Tell us when you call if the unit is hard to reach, such as in a basement or on a second floor."
       },
       {
         "q": "Can you take appliances from an apartment or condo?",
@@ -5024,7 +5134,7 @@
       },
       {
         "q": "How much does junk removal cost in Mountlake Terrace?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Mountlake Terrace address?",
@@ -5103,7 +5213,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -5151,7 +5261,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -5206,7 +5316,7 @@
           },
           {
             "q": "How much does junk removal cost in Mukilteo?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Mukilteo address?",
@@ -5235,7 +5345,7 @@
       },
       {
         "q": "How much does junk removal cost in Mukilteo?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Mukilteo address?",
@@ -5313,7 +5423,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -5361,7 +5471,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -5416,7 +5526,7 @@
           },
           {
             "q": "How much does junk removal cost in Snohomish?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Snohomish address?",
@@ -5445,7 +5555,7 @@
       },
       {
         "q": "How much does junk removal cost in Snohomish?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Snohomish address?",
@@ -5524,7 +5634,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -5572,7 +5682,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -5627,7 +5737,7 @@
           },
           {
             "q": "How much does junk removal cost in Lake Stevens?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Lake Stevens address?",
@@ -5656,7 +5766,7 @@
       },
       {
         "q": "How much does junk removal cost in Lake Stevens?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Lake Stevens address?",
@@ -5736,7 +5846,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -5784,7 +5894,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -5839,7 +5949,7 @@
           },
           {
             "q": "How much does junk removal cost in Seattle?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Seattle address?",
@@ -5868,7 +5978,7 @@
       },
       {
         "q": "How much does junk removal cost in Seattle?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Seattle address?",
@@ -5951,7 +6061,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -5999,7 +6109,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -6054,7 +6164,7 @@
           },
           {
             "q": "How much does junk removal cost in Marysville?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Marysville address?",
@@ -6083,7 +6193,7 @@
       },
       {
         "q": "How much does junk removal cost in Marysville?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Marysville address?",
@@ -6163,7 +6273,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -6211,7 +6321,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -6266,7 +6376,7 @@
           },
           {
             "q": "How much does junk removal cost in Arlington?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to an Arlington address?",
@@ -6295,7 +6405,7 @@
       },
       {
         "q": "How much does junk removal cost in Arlington?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to an Arlington address?",
@@ -6374,7 +6484,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -6422,7 +6532,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -6477,7 +6587,7 @@
           },
           {
             "q": "How much does junk removal cost in Monroe?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Monroe address?",
@@ -6506,7 +6616,7 @@
       },
       {
         "q": "How much does junk removal cost in Monroe?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Monroe address?",
@@ -6586,7 +6696,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -6634,7 +6744,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -6689,7 +6799,7 @@
           },
           {
             "q": "How much does junk removal cost in Shoreline?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Shoreline address?",
@@ -6718,7 +6828,7 @@
       },
       {
         "q": "How much does junk removal cost in Shoreline?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Shoreline address?",
@@ -6795,7 +6905,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -6843,7 +6953,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -6898,7 +7008,7 @@
           },
           {
             "q": "How much does junk removal cost in Brier?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Brier address?",
@@ -6927,7 +7037,7 @@
       },
       {
         "q": "How much does junk removal cost in Brier?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Brier address?",
@@ -7004,7 +7114,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -7052,7 +7162,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -7107,7 +7217,7 @@
           },
           {
             "q": "How much does junk removal cost in Stanwood?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Stanwood address?",
@@ -7136,7 +7246,7 @@
       },
       {
         "q": "How much does junk removal cost in Stanwood?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Stanwood address?",
@@ -7215,7 +7325,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -7263,7 +7373,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -7318,7 +7428,7 @@
           },
           {
             "q": "How much does junk removal cost in Lake Forest Park?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Lake Forest Park address?",
@@ -7347,7 +7457,7 @@
       },
       {
         "q": "How much does junk removal cost in Lake Forest Park?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Lake Forest Park address?",
@@ -7424,7 +7534,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -7472,7 +7582,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -7527,7 +7637,7 @@
           },
           {
             "q": "How much does junk removal cost in Duvall?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Duvall address?",
@@ -7556,7 +7666,7 @@
       },
       {
         "q": "How much does junk removal cost in Duvall?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Duvall address?",
@@ -7633,7 +7743,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -7681,7 +7791,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -7736,7 +7846,7 @@
           },
           {
             "q": "How much does junk removal cost in Sultan?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Sultan address?",
@@ -7765,7 +7875,7 @@
       },
       {
         "q": "How much does junk removal cost in Sultan?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Sultan address?",
@@ -7841,7 +7951,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -7889,7 +7999,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -7944,7 +8054,7 @@
           },
           {
             "q": "How much does junk removal cost in Granite Falls?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Granite Falls address?",
@@ -7973,7 +8083,7 @@
       },
       {
         "q": "How much does junk removal cost in Granite Falls?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Granite Falls address?",
@@ -8049,7 +8159,7 @@
       },
       {
         "type": "p",
-        "text": "You get a price before we start. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. The full list is on our pricing page ."
+        "text": "You get a price before we start. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. The full list is on our pricing page ."
       },
       {
         "type": "h4",
@@ -8097,7 +8207,7 @@
       },
       {
         "type": "p",
-        "text": "Mattresses and box springs are $50 each. A refrigerator, freezer, or air conditioner that needs Freon recovery is $75. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
+        "text": "Mattresses and box springs are $50 each. A piano is $300. We also take washers, dryers, exercise equipment, and other bulky pieces. These charges are added to the load price, and the details are on our pricing page ."
       },
       {
         "type": "h4",
@@ -8152,7 +8262,7 @@
           },
           {
             "q": "How much does junk removal cost in Maltby?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
           },
           {
             "q": "How soon can you come to a Maltby address?",
@@ -8181,7 +8291,7 @@
       },
       {
         "q": "How much does junk removal cost in Maltby?",
-        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three quarter load is $675, and a full load is $800. Some items have a surcharge, such as mattresses, appliances with Freon, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
+        "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $300, a half load is $500, a three-quarter load is $675, and a full load is $825. Some items have a surcharge, such as mattresses, tires, and pianos. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page ."
       },
       {
         "q": "How soon can you come to a Maltby address?",
