@@ -169,7 +169,8 @@ export function PricingModule({ inFirstView = false }: { inFirstView?: boolean }
       </div>
 
       {/* On wide screens the scene's height follows the window, so the truck and the first items fit on screen together. */}
-      <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-start lg:[--pm-scene:clamp(280px,46vh,480px)]">
+      {/* Stretch the left column to the estimate panel so the truck can stay pinned while a long load list is on screen. */}
+      <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-stretch lg:[--pm-scene:clamp(280px,46vh,480px)]">
         <div className="min-w-0 space-y-4">
           {/* The truck (and on phones the running total) stays in view while the customer picks items. */}
           <div className={step === 1 ? PINNED : "space-y-2"}>
