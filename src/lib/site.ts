@@ -255,8 +255,8 @@ export const PRICING = LOAD_SIZES;
 
 export const MINIMUM_PRICE = 125;
 
-// The dump bed is 12 ft x 8 ft x 4 ft.
-export const TRUCK_CUBIC_FEET = 12 * 8 * 4;
+// The dump bed is 12 ft x 8 ft x 4.5 ft.
+export const TRUCK_CUBIC_FEET = 12 * 8 * 4.5;
 
 export const ADDONS = [
   {

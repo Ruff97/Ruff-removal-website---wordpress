@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { ItemIcon } from "@/components/pricing-module/art";
+import { TRUCK_CUBIC_FEET } from "@/lib/site";
 import {
   BUTTON_PRIMARY,
   DISPLAY,
@@ -402,7 +403,7 @@ export function EstimatePanel({
                               ))}
                             </div>
                             <p className="mt-1.5 text-xs text-ink/80">
-                              About {piece.units} cu ft, {round1((piece.units / 384) * 100)}% of the truck. Our truck bed is 12 × 8 × 4 ft.
+                              About {piece.units} cu ft, {round1((piece.units / TRUCK_CUBIC_FEET) * 100)}% of the truck. Our truck bed is 12 × 8 × 4.5 ft.
                             </p>
                           </div>
                         );

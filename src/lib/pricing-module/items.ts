@@ -57,7 +57,7 @@ const def = <T extends string>(items: readonly (ItemDef & { id: T })[]) => items
 
 export const ITEMS = def([
   // Furniture
-  { id: "junkPile", name: "Pile of junk", plural: "Piles of junk", category: "furniture", cuft: 1, w: 246, h: 120, max: 4, measure: { l: 4, w: 4, h: 3 }, units: { label: "cu ft", plural: "cu ft", min: 1, max: 384, default: 48 } },
+  { id: "junkPile", name: "Pile of junk", plural: "Piles of junk", category: "furniture", cuft: 1, w: 246, h: 120, max: 4, measure: { l: 4, w: 4, h: 3 }, units: { label: "cu ft", plural: "cu ft", min: 1, max: 432, default: 48 } },
   { id: "couch", name: "Couch", plural: "Couches", category: "furniture", cuft: 50, stairs: true, w: 276, h: 131, max: 7 },
   { id: "sectional", name: "Sectional", plural: "Sectionals", category: "furniture", cuft: 85, stairs: true, w: 380, h: 131, max: 4 },
   { id: "loveseat", name: "Loveseat", plural: "Loveseats", category: "furniture", cuft: 35, stairs: true, w: 197, h: 123, max: 6 },
@@ -86,7 +86,7 @@ export const ITEMS = def([
   { id: "tire", name: "Tire", plural: "Tires", category: "outdoor", cuft: 5, w: 72, h: 72, shape: "circle", surcharge: "tire", max: 12 },
   // Debris
   { id: "box", name: "Box or bag", plural: "Boxes or bags", category: "debris", cuft: 4, w: 55, h: 55, max: 40 },
-  { id: "yardWaste", name: "Yard waste pile", plural: "Yard waste piles", category: "debris", cuft: 1, w: 174, h: 116, notice: "yard", max: 4, measure: { l: 5, w: 4, h: 2 }, units: { label: "cu ft", plural: "cu ft", min: 1, max: 384, default: 40 } },
+  { id: "yardWaste", name: "Yard waste pile", plural: "Yard waste piles", category: "debris", cuft: 1, w: 174, h: 116, notice: "yard", max: 4, measure: { l: 5, w: 4, h: 2 }, units: { label: "cu ft", plural: "cu ft", min: 1, max: 432, default: 40 } },
   { id: "lumber", name: "Lumber or drywall", plural: "Lumber or drywall piles", category: "debris", cuft: 30, w: 246, h: 82, max: 8 },
   { id: "concrete", name: "Concrete or dirt (wheelbarrow)", plural: "Wheelbarrows of concrete or dirt", category: "debris", cuft: 12, w: 160, h: 100, drawScale: 0.6, notice: "heavy", max: 8 },
   { id: "shedDeck", name: "Old shed or deck", plural: "Old sheds or decks", category: "debris", cuft: 190, w: 440, h: 200, demo: true, max: 2 },
