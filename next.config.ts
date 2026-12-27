@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   cacheComponents: true,
   partialPrefetching: true,
+  // 60 is for the small job photos on the service and town pages, so they load faster.
+  images: { qualities: [60, 75] },
   turbopack: {
     rules: {
       "*.css": {

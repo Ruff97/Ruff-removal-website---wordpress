@@ -8,6 +8,8 @@ import { BAND_ACCENT, BAND_HEADING, CallBand, ContentBlocks } from "@/components
 import { CtaButtons } from "@/components/CtaButtons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { JsonLd } from "@/components/JsonLd";
+import { LocalPage } from "@/components/local/LocalPage";
+import { CityServiceTiles, TownTiles } from "@/components/local/Tiles";
 import { MeetThePack } from "@/components/MeetThePack";
 import { PageHero } from "@/components/PageHero";
 import {
@@ -28,25 +30,31 @@ import { PricingModule } from "@/components/pricing-module/PricingModule";
 import { ServiceAreaFinder } from "@/components/ServiceAreaFinder";
 import { ServiceCards } from "@/components/ServiceCards";
 import { TrustBar } from "@/components/TrustBar";
+import { LOCAL_SERVICES, serviceBySlug } from "@/content/local";
 import { getAllPages, getPageBySlug, type PageContent } from "@/lib/content";
+import { descriptionFor, titleFor } from "@/lib/local-pages";
 import { cityJsonLd, faqJsonLd } from "@/lib/schema";
-import { GALLERY_ALBUMS, SITE, SPECIALTY_SERVICES, SURCHARGES } from "@/lib/site";
+import { GALLERY_ALBUMS, SERVICES, SITE, SPECIALTY_SERVICES, SURCHARGES } from "@/lib/site";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return getAllPages()
-    .filter((page) => page.slug)
-    .map((page) => ({ slug: page.slug }));
+  const slugs = getAllPages().map((page) => page.slug).filter(Boolean);
+  // Five of the 30 local services already had a page here. The rest get theirs from LocalPage.
+  return [...new Set([...slugs, ...LOCAL_SERVICES.map((service) => service.slug)])].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = getPageBySlug(slug);
   if (!page) {
-    return { title: "Page not found | Ruff Removal Co." };
+    const service = serviceBySlug(slug);
+    if (!service) return { title: "Page not found | Ruff Removal Co." };
+    const title = titleFor(service);
+    const description = descriptionFor(service);
+    return { title, description, alternates: { canonical: `/${slug}/` }, openGraph: { title, description, url: `/${slug}/` } };
   }
   return {
     title: page.seoTitle,
@@ -169,7 +177,12 @@ function ServicesView() {
             Need help with one specific job? These pages explain how we handle each one.
           </p>
           <ul className="mx-auto mt-10 grid max-w-5xl grid-cols-2 gap-3 lg:grid-cols-3">
-            {SPECIALTY_SERVICES.map((item) => (
+            {[
+              ...SPECIALTY_SERVICES,
+              ...LOCAL_SERVICES.map((item) => ({ href: `/${item.slug}/`, label: item.name })).filter(
+                (item) => ![...SPECIALTY_SERVICES, ...SERVICES].some((listed) => listed.href === item.href),
+              ),
+            ].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={`${LINK_TILE} min-h-20 sm:text-lg`}>
                   {item.label}
@@ -418,7 +431,11 @@ const NO_WRITTEN = ["services", "pricing", "junk-gallery", "before-after-transfo
 export default async function SlugPage({ params }: Props) {
   const { slug } = await params;
   const page = getPageBySlug(slug);
-  if (!page) notFound();
+  const service = serviceBySlug(slug);
+  if (!page) {
+    if (!service) notFound();
+    return <LocalPage service={service} />;
+  }
 
   const faqs = page.faqs ?? [];
   const blocks = NO_WRITTEN.includes(slug)
@@ -466,6 +483,8 @@ export default async function SlugPage({ params }: Props) {
       <TrustBar />
       <PageView page={page} />
       <ContentBlocks blocks={blocks} />
+      {service ? <TownTiles service={service} /> : null}
+      {page.kind === "city" ? <CityServiceTiles cityPage={page.path} /> : null}
 
       {page.kind === "city" && page.city ? (
         <div className="bg-white">
