@@ -185,6 +185,16 @@ export function PricingModule({ inFirstView = false }: { inFirstView?: boolean }
               onStartOver={step === 1 ? startOver : undefined}
               className={`lg:aspect-auto lg:h-[var(--pm-scene)] ${step === 1 ? "aspect-[3/2]" : "aspect-[16/9] sm:aspect-[3/2]"}`}
             />
+            {step === 1 && pieces.length > 0 ? (
+              <button
+                type="button"
+                onClick={startOver}
+                disabled={pickingOff}
+                className="w-full rounded-full bg-rust px-6 py-3 text-lg font-bold uppercase tracking-wide text-paper shadow transition hover:bg-[#c4652f] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                Dump it!
+              </button>
+            ) : null}
             <div className={step === 1 ? "lg:hidden" : undefined}>
               <EstimateStrip estimate={current} />
             </div>
