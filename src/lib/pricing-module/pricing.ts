@@ -33,6 +33,7 @@ export const SURCHARGES = [
   { key: "piano", amount: 300, unit: "each" },
   { key: "mattress", amount: 50, unit: "each" },
   { key: "hotTub", amount: 100, unit: "seat" },
+  { key: "freon", amount: 75, unit: "each" },
 ] as const;
 
 /**

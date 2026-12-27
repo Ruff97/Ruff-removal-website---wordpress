@@ -274,7 +274,8 @@ export const SURCHARGES = [
   { item: "Piano", note: "Weight", cost: "$300" },
   { item: "Mattress / Box Spring / Futon", note: "Per item", cost: "$50" },
   { item: "Hot tub removal", note: "Per seat", cost: "$100" },
-  { item: "Oil, gas, Freon & other hazardous items", note: "We let you know up front", cost: "Ask us" },
+  { item: "Fridge, freezer or AC unit", note: "Freon recycling", cost: "$75 each" },
+  { item: "Oil, gas & other hazardous items", note: "We let you know up front", cost: "Ask us" },
 ] as const;
 
 export const HAUL_CATEGORIES = [
@@ -291,7 +292,7 @@ export const HAUL_ITEMS = [
   { name: "Mattress and box spring", category: "Furniture", take: true, aliases: ["mattress", "box spring", "futon"], note: "Mattress fees may apply. See pricing." },
   { name: "Dresser, bed frame, table", category: "Furniture", take: true, aliases: ["dresser", "bed", "table"], note: "Bedroom and dining furniture is everyday work for us." },
   { name: "Office furniture", category: "Furniture", take: true, aliases: ["desk", "chair", "cubicle"], note: "Desks, chairs, cubicles, and filing cabinets." },
-  { name: "Refrigerator", category: "Appliances", take: true, aliases: ["fridge", "freezer", "refrigerator"], note: "Please disconnect it first. No extra charge for appliances." },
+  { name: "Refrigerator", category: "Appliances", take: true, aliases: ["fridge", "freezer", "refrigerator"], note: "Please disconnect it first. $75 Freon recycling fee for fridges, freezers and AC units." },
   { name: "Washer and dryer", category: "Appliances", take: true, aliases: ["washer", "dryer", "laundry"], note: "We haul laundry pairs from homes and rentals." },
   { name: "Oven, stove, dishwasher", category: "Appliances", take: true, aliases: ["oven", "stove", "dishwasher", "range"], note: "Please disconnect gas or water before we arrive." },
   { name: "TV and electronics", category: "Appliances", take: true, aliases: ["tv", "television", "electronics"], note: "We recycle TVs and electronics safely." },

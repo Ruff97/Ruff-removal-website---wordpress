@@ -37,6 +37,7 @@ const SURCHARGE_LABEL: Record<SurchargeKey, { one: string; many: string }> = {
   piano: { one: "Piano", many: "Pianos" },
   mattress: { one: "Mattress, box spring or futon", many: "Mattresses, box springs or futons" },
   hotTub: { one: "Hot tub", many: "Hot tub" },
+  freon: { one: "Freon recycling (fridge, freezer or AC)", many: "Freon recycling (fridges, freezers or AC units)" },
 };
 
 export function fillOf(pieces: readonly LoadPiece[]): number {

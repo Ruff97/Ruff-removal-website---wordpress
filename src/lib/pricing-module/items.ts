@@ -14,7 +14,7 @@ import { TRUCK_CUBIC_FEET } from "@/lib/site";
  * drawing in src/components/pricing-module/art. Keep the two in step.
  */
 
-export type SurchargeKey = "tire" | "paint" | "piano" | "mattress" | "hotTub";
+export type SurchargeKey = "tire" | "paint" | "piano" | "mattress" | "hotTub" | "freon";
 export type NoticeKey = "heavy" | "yard";
 
 export const CATEGORIES = [
@@ -65,13 +65,13 @@ export const ITEMS = def([
   { id: "boxSpring", name: "Box spring", plural: "Box springs", category: "furniture", cuft: 25, stairs: true, w: 284, h: 57, surcharge: "mattress", max: 10 },
   { id: "futon", name: "Futon", plural: "Futons", category: "furniture", cuft: 35, stairs: true, w: 200, h: 100, surcharge: "mattress", max: 6 },
   // Appliances
-  { id: "fridge", name: "Fridge", plural: "Fridges", category: "appliances", cuft: 30, stairs: true, w: 110, h: 220, max: 6 },
-  { id: "freezer", name: "Freezer", plural: "Freezers", category: "appliances", cuft: 30, stairs: true, w: 190, h: 127, max: 6 },
+  { id: "fridge", name: "Fridge", plural: "Fridges", category: "appliances", cuft: 30, stairs: true, w: 110, h: 220, surcharge: "freon", max: 6 },
+  { id: "freezer", name: "Freezer", plural: "Freezers", category: "appliances", cuft: 30, stairs: true, w: 190, h: 127, surcharge: "freon", max: 6 },
   { id: "washer", name: "Washer", plural: "Washers", category: "appliances", cuft: 18, stairs: true, w: 106, h: 133, max: 6 },
   { id: "dryer", name: "Dryer", plural: "Dryers", category: "appliances", cuft: 18, stairs: true, w: 109, h: 129, max: 6 },
   { id: "stove", name: "Stove", plural: "Stoves", category: "appliances", cuft: 18, stairs: true, w: 106, h: 133, max: 6 },
   { id: "dishwasher", name: "Dishwasher", plural: "Dishwashers", category: "appliances", cuft: 14, stairs: true, w: 87, h: 116, max: 6 },
-  { id: "acUnit", name: "AC unit", plural: "AC units", category: "appliances", cuft: 6, w: 75, h: 54, max: 8 },
+  { id: "acUnit", name: "AC unit", plural: "AC units", category: "appliances", cuft: 6, w: 75, h: 54, surcharge: "freon", max: 8 },
   { id: "tv", name: "TV", plural: "TVs", category: "appliances", cuft: 8, w: 80, h: 50, max: 10 },
   // Outdoor and garage
   { id: "grill", name: "Grill", plural: "Grills", category: "outdoor", cuft: 16, w: 104, h: 116, max: 6 },
