@@ -5,7 +5,7 @@ import { PhoneIcon } from "@/components/Header";
 import { ScriptLine } from "@/components/ScriptLine";
 import { SITE } from "@/lib/site";
 
-/** Things people ask us to haul. All of them are on the "yes" list in HAUL_ITEMS. */
+/** Things people ask us to haul. */
 const TICKER = [
   "Couches",
   "Mattresses",
@@ -41,6 +41,34 @@ const WIDE = "(min-width: 48rem)";
  * with the header lying over it. A still of the first frame shows until the
  * video runs, and stays for anyone who has asked their device for less motion.
  */
+/** Three trips by the truck, as [center x, center y, radius]. Each one leaves two tire tracks. */
+const TRIPS = [
+  [1590, -150, 610],
+  [1980, -560, 1190],
+  [330, 800, 900],
+];
+
+/** Faint tire tracks that curve in from the top right and fade out before the middle of the video. Small screens push them over, clear of the logo and words. */
+function TireTracks() {
+  return (
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMin slice" fill="none" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full overflow-visible max-lg:translate-x-[45%] max-sm:translate-x-[90%]">
+      <linearGradient id="track-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="520">
+        <stop stopColor="#e3d7ad" stopOpacity="0.24" />
+        <stop offset="0.5" stopColor="#e3d7ad" stopOpacity="0.15" />
+        <stop offset="1" stopColor="#e3d7ad" stopOpacity="0" />
+      </linearGradient>
+      <g stroke="url(#track-fade)" strokeWidth="11" strokeDasharray="6 8">
+        {TRIPS.flatMap(([cx, cy, r]) =>
+          // Two tires, each with two rows of tread. The second row is set half a step ahead.
+          [0, 118].flatMap((tire) =>
+            [0, 14].map((row) => <circle key={`${cx}-${tire}-${row}`} cx={cx} cy={cy} r={r + tire + row} strokeDashoffset={row / 2} />),
+          ),
+        )}
+      </g>
+    </svg>
+  );
+}
+
 export function HomeHero() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
@@ -81,6 +109,7 @@ export function HomeHero() {
         className="absolute inset-0 -z-20 h-full w-full object-cover md:object-[50%_22%]"
       />
       <div className="hero-tint absolute inset-0 -z-10" aria-hidden="true" />
+      <TireTracks />
 
       <p
         aria-hidden="true"
