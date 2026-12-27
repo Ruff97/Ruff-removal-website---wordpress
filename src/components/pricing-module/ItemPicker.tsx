@@ -21,7 +21,7 @@ function priceHint(item: ItemDef): string {
 }
 
 /**
- * How much of the picture area a drawing may use, 0.5 to 1. Big things fill
+ * How much of the picture area a photo may use, 0.8 to 1. Big things fill
  * the area, small things stay small, but nothing shrinks to a dot.
  */
 function pictureShare(item: ItemDef): number {
@@ -36,9 +36,9 @@ export function ItemPicker({ pieces, onAdd, disabled = false }: ItemPickerProps)
   const panelId = (id: CategoryId) => `${uid}-panel-${id}`;
 
   const [active, setActive] = useState<CategoryId>(CATEGORIES[0].id);
-  // The last add that was turned away. `nonce` makes a repeat tap read out again.
   // The last item tapped. `nonce` plays its hop again on a repeat tap.
   const [tapped, setTapped] = useState<{ id: ItemId; nonce: number } | null>(null);
+  // The last add that was turned away. `nonce` makes a repeat tap read out again.
   const [blocked, setBlocked] = useState<{ id: ItemId; nonce: number } | null>(null);
 
   // Which edges of the tab row have more tabs out of sight. The right edge is assumed until the first scroll.
@@ -176,7 +176,7 @@ export function ItemPicker({ pieces, onAdd, disabled = false }: ItemPickerProps)
                         >
                           <span
                             key={tapped?.id === item.id ? tapped.nonce : 0}
-                            className={`flex items-end justify-center ${count > 0 ? "[--cut:var(--cream)]" : ""} ${tapped?.id === item.id ? "art-hop" : ""}`}
+                            className={`flex items-end justify-center ${tapped?.id === item.id ? "art-hop" : ""}`}
                             style={{ width: share, height: share }}
                           >
                             <ItemIcon id={item.id} floor className="h-full w-full" />

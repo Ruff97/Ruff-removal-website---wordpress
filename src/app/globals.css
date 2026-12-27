@@ -143,47 +143,14 @@ body:has([data-photo-top]) .site-header:not([data-solid]) {
   50% { transform: translateY(6px); }
 }
 
-/* A tapped item in the truck tool hops, and its one worn detail moves with it. */
+/* A tapped item in the truck tool hops. */
 @keyframes art-hop {
   25% { transform: scale(1.1, 0.84); }
   60% { transform: translateY(-4px) scale(0.97, 1.03); }
 }
 
-@keyframes art-boing {
-  25% { transform: scaleY(0.45); }
-  55% { transform: scaleY(1.5) skewX(8deg); }
-  80% { transform: scaleY(0.85) skewX(-5deg); }
-}
-
-@keyframes art-swing {
-  45% { transform: scaleX(0.55); }
-  80% { transform: scaleX(1.06); }
-}
-
-@keyframes art-squash {
-  30% { transform: scaleY(0.6); }
-  65% { transform: scaleY(1.18); }
-}
-
-@keyframes art-wobble {
-  30% { transform: rotate(-9deg); }
-  65% { transform: rotate(7deg); }
-}
-
-@keyframes art-peek {
-  25% { transform: translateY(26px); }
-  65% { transform: translateY(-5px); }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .art-hop { animation: art-hop 0.45s ease-out; transform-origin: 50% 100%; }
-  .art-hop :is(.art-boing, .art-swing, .art-squash, .art-wobble, .art-bob, .art-peek) { transform-box: fill-box; transform-origin: 50% 100%; }
-  .art-hop .art-boing { animation: art-boing 0.48s ease-out; }
-  .art-hop .art-swing { animation: art-swing 0.48s ease-out; transform-origin: 0 50%; }
-  .art-hop .art-squash { animation: art-squash 0.45s ease-out; }
-  .art-hop .art-wobble { animation: art-wobble 0.45s ease-out; }
-  .art-hop .art-bob { animation: art-wobble 0.48s ease-out; }
-  .art-hop .art-peek { animation: art-peek 0.48s ease-out; }
 }
 
 /* Sections float up as they scroll into view, and a headline's rust words slide in from the left. */
