@@ -43,7 +43,7 @@ export type TruckPose = { tilt: number; gate: number; panel: number };
 type Rect = { x: number; y: number; w: number; h: number };
 
 /** Side panel opacity once the bed is see-through. */
-export const PANEL_SEE_THROUGH = 0.15;
+export const PANEL_SEE_THROUGH = 0.45;
 
 const DUMP_TILT = 48;
 /** The tailgate hangs plumb from its top hinge as the bed tips. The load shoves it this many degrees further open on its way out. */

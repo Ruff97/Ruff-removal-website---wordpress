@@ -14,7 +14,7 @@ import { TRUCK_CUBIC_FEET } from "@/lib/site";
  * drawing in src/components/pricing-module/art. Keep the two in step.
  */
 
-export type SurchargeKey = "tire" | "paint" | "piano" | "mattress" | "hotTub";
+export type SurchargeKey = "tire" | "paint" | "piano" | "mattress" | "hotTub" | "freon";
 export type NoticeKey = "heavy" | "yard";
 
 export const CATEGORIES = [
@@ -35,6 +35,10 @@ export type ItemDef = {
   cuft: number;
   /** Ask how many flights of stairs it comes down. */
   stairs?: boolean;
+  /** Ask whether it needs demolition first (labor quoted on site). */
+  demo?: boolean;
+  /** Sized by the customer: units are cubic feet from length x width x height. */
+  measure?: { l: number; w: number; h: number };
   /** Size in scene units, and the drawing's viewBox. */
   w: number;
   h: number;
@@ -53,6 +57,7 @@ const def = <T extends string>(items: readonly (ItemDef & { id: T })[]) => items
 
 export const ITEMS = def([
   // Furniture
+  { id: "junkPile", name: "Pile of junk", plural: "Piles of junk", category: "furniture", cuft: 1, w: 246, h: 120, max: 4, measure: { l: 4, w: 4, h: 3 }, units: { label: "cu ft", plural: "cu ft", min: 1, max: 432, default: 48 } },
   { id: "couch", name: "Couch", plural: "Couches", category: "furniture", cuft: 50, stairs: true, w: 276, h: 131, max: 7 },
   { id: "sectional", name: "Sectional", plural: "Sectionals", category: "furniture", cuft: 85, stairs: true, w: 380, h: 131, max: 4 },
   { id: "loveseat", name: "Loveseat", plural: "Loveseats", category: "furniture", cuft: 35, stairs: true, w: 197, h: 123, max: 6 },
@@ -65,26 +70,26 @@ export const ITEMS = def([
   { id: "boxSpring", name: "Box spring", plural: "Box springs", category: "furniture", cuft: 25, stairs: true, w: 284, h: 57, surcharge: "mattress", max: 10 },
   { id: "futon", name: "Futon", plural: "Futons", category: "furniture", cuft: 35, stairs: true, w: 200, h: 100, surcharge: "mattress", max: 6 },
   // Appliances
-  { id: "fridge", name: "Fridge", plural: "Fridges", category: "appliances", cuft: 30, stairs: true, w: 110, h: 220, max: 6 },
-  { id: "freezer", name: "Freezer", plural: "Freezers", category: "appliances", cuft: 30, stairs: true, w: 190, h: 127, max: 6 },
+  { id: "fridge", name: "Fridge", plural: "Fridges", category: "appliances", cuft: 30, stairs: true, w: 110, h: 220, surcharge: "freon", max: 6 },
+  { id: "freezer", name: "Freezer", plural: "Freezers", category: "appliances", cuft: 30, stairs: true, w: 190, h: 127, surcharge: "freon", max: 6 },
   { id: "washer", name: "Washer", plural: "Washers", category: "appliances", cuft: 18, stairs: true, w: 106, h: 133, max: 6 },
   { id: "dryer", name: "Dryer", plural: "Dryers", category: "appliances", cuft: 18, stairs: true, w: 109, h: 129, max: 6 },
   { id: "stove", name: "Stove", plural: "Stoves", category: "appliances", cuft: 18, stairs: true, w: 106, h: 133, max: 6 },
   { id: "dishwasher", name: "Dishwasher", plural: "Dishwashers", category: "appliances", cuft: 14, stairs: true, w: 87, h: 116, max: 6 },
-  { id: "acUnit", name: "AC unit", plural: "AC units", category: "appliances", cuft: 6, w: 75, h: 54, max: 8 },
+  { id: "acUnit", name: "AC unit", plural: "AC units", category: "appliances", cuft: 6, w: 75, h: 54, surcharge: "freon", max: 8 },
   { id: "tv", name: "TV", plural: "TVs", category: "appliances", cuft: 8, w: 80, h: 50, max: 10 },
   // Outdoor and garage
   { id: "grill", name: "Grill", plural: "Grills", category: "outdoor", cuft: 16, w: 104, h: 116, max: 6 },
   { id: "bike", name: "Bike", plural: "Bikes", category: "outdoor", cuft: 11, w: 113, h: 71, max: 10 },
-  { id: "trampoline", name: "Trampoline", plural: "Trampolines", category: "outdoor", cuft: 60, w: 311, h: 97, max: 3 },
+  { id: "trampoline", name: "Trampoline", plural: "Trampolines", category: "outdoor", cuft: 60, w: 311, h: 97, demo: true, max: 3 },
   { id: "treadmill", name: "Treadmill", plural: "Treadmills", category: "outdoor", cuft: 22, stairs: true, w: 145, h: 111, max: 6 },
   { id: "tire", name: "Tire", plural: "Tires", category: "outdoor", cuft: 5, w: 72, h: 72, shape: "circle", surcharge: "tire", max: 12 },
   // Debris
   { id: "box", name: "Box or bag", plural: "Boxes or bags", category: "debris", cuft: 4, w: 55, h: 55, max: 40 },
-  { id: "yardWaste", name: "Yard waste", plural: "Yard waste piles", category: "debris", cuft: 40, w: 174, h: 116, notice: "yard", max: 8 },
+  { id: "yardWaste", name: "Yard waste pile", plural: "Yard waste piles", category: "debris", cuft: 1, w: 174, h: 116, notice: "yard", max: 4, measure: { l: 5, w: 4, h: 2 }, units: { label: "cu ft", plural: "cu ft", min: 1, max: 432, default: 40 } },
   { id: "lumber", name: "Lumber or drywall", plural: "Lumber or drywall piles", category: "debris", cuft: 30, w: 246, h: 82, max: 8 },
-  { id: "concrete", name: "Concrete or dirt (wheelbarrow)", plural: "Wheelbarrows of concrete or dirt", category: "debris", cuft: 12, w: 160, h: 100, drawScale: 0.6, notice: "heavy", max: 8 },
-  { id: "shedDeck", name: "Old shed or deck", plural: "Old sheds or decks", category: "debris", cuft: 190, w: 440, h: 200, max: 2 },
+  { id: "concrete", name: "Concrete or dirt pile", plural: "Concrete or dirt piles", category: "debris", cuft: 2, w: 160, h: 100, drawScale: 0.6, measure: { l: 3, w: 2, h: 2 }, units: { label: "cu ft", plural: "cu ft", min: 1, max: 216, default: 12 }, notice: "heavy", max: 8 },
+  { id: "shedDeck", name: "Old shed or deck", plural: "Old sheds or decks", category: "debris", cuft: 190, w: 440, h: 200, demo: true, max: 2 },
   // Special items
   { id: "piano", name: "Piano", plural: "Pianos", category: "special", cuft: 40, stairs: true, w: 194, h: 155, surcharge: "piano", max: 2 },
   {
@@ -115,7 +120,7 @@ export const sizePctOf = (itemId: ItemId) => (ITEM_BY_ID[itemId].cuft / TRUCK_CU
 /** Size of a piece in scene units. Only the hot tub changes with its units. */
 export function pieceSize(itemId: ItemId, units = 1): { w: number; h: number } {
   const item = ITEM_BY_ID[itemId];
-  const scale = (item.drawScale ?? DRAW_SCALE) * (item.units ? Math.sqrt(units / HOT_TUB_ART_SEATS) : 1);
+  const scale = (item.drawScale ?? DRAW_SCALE) * (item.units ? Math.sqrt(units / item.units.default) : 1);
   return { w: Math.round(item.w * scale), h: Math.round(item.h * scale) };
 }
 

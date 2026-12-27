@@ -8,12 +8,14 @@ export type EstimateLine = { key: string; label: string; detail?: string; amount
 export type Extras = {
   /** Flights of stairs for every piece of an item. */
   stairs: Partial<Record<ItemId, number>>;
+  /** Items the customer says need taking apart first. Labor is quoted on site. */
+  demo: Partial<Record<ItemId, boolean>>;
   /** Cut the hot tub down first. Counts only with a hot tub in the truck. */
   hotTubDemo: boolean;
   /** Military and first responder discount. */
   discount: boolean;
 };
-export const NO_EXTRAS: Extras = { stairs: {}, hotTubDemo: false, discount: false };
+export const NO_EXTRAS: Extras = { stairs: {}, demo: {}, hotTubDemo: false, discount: false };
 
 export type Estimate = {
   /** 0 to 100. */
@@ -37,6 +39,7 @@ const SURCHARGE_LABEL: Record<SurchargeKey, { one: string; many: string }> = {
   piano: { one: "Piano", many: "Pianos" },
   mattress: { one: "Mattress, box spring or futon", many: "Mattresses, box springs or futons" },
   hotTub: { one: "Hot tub", many: "Hot tub" },
+  freon: { one: "Freon recycling (fridge, freezer or AC)", many: "Freon recycling (fridges, freezers or AC units)" },
 };
 
 export function fillOf(pieces: readonly LoadPiece[]): number {

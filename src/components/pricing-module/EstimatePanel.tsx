@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type ReactNode } from "react";
 import { ItemIcon } from "@/components/pricing-module/art";
+import { TRUCK_CUBIC_FEET } from "@/lib/site";
 import {
   BUTTON_PRIMARY,
   DISPLAY,
@@ -192,6 +193,8 @@ export function EstimatePanel({
 
   // The last "more" press that was turned away, shown under its row.
   const [blocked, setBlocked] = useState<{ row: string; message: string; nonce: number } | null>(null);
+  // Pile sizes the customer typed, in feet, by piece.
+  const [dims, setDims] = useState<Record<string, { l: number; w: number; h: number }>>({});
   const blockedRow = busy ? null : rows.find((row) => row.key === blocked?.row);
   const blockedMessage = blocked && blockedRow && moreCheck(blockedRow) ? blocked.message : "";
 
@@ -330,7 +333,7 @@ export function EstimatePanel({
                     <div
                       role="group"
                       aria-label={units ? `${item.name} ${units.plural}` : `How many ${lowerFirst(item.plural)}`}
-                      className="col-start-2 flex items-center @[17rem]:col-start-auto"
+                      className={`${item.measure ? "hidden" : "col-start-2 flex items-center @[17rem]:col-start-auto"}`}
                     >
                       <StepButton label={units ? `One ${units.label} fewer on the ${thing}` : `Remove one ${thing}`} blocked={fewerOff} onPress={() => fewer(row)}>
                         <MinusIcon />
@@ -362,6 +365,75 @@ export function EstimatePanel({
                         ))}
                       </select>
                     </label>
+                  ) : null}
+                  {item.measure && row.piece
+                    ? (() => {
+                        const piece = row.piece;
+                        const size = dims[piece.uid] ?? item.measure;
+                        const setSide = (side: "l" | "w" | "h", value: number) => {
+                          const next = { ...size, [side]: Math.max(0, value) };
+                          setDims((all) => ({ ...all, [piece.uid]: next }));
+                          const cuft = Math.round(next.l * next.w * next.h);
+                          if (cuft > 0) onSetUnits(piece.uid, cuft);
+                        };
+                        const sides = [
+                          ["l", "Length"],
+                          ["w", "Width"],
+                          ["h", "Height"],
+                        ] as const;
+                        return (
+                          <div className="mt-2 border-t-2 border-charcoal/15 pt-2">
+                            <p className="text-[0.8125rem] font-medium leading-4 text-charcoal">Measure the pile, in feet</p>
+                            <div className="mt-1.5 grid grid-cols-3 gap-2">
+                              {sides.map(([side, label]) => (
+                                <label key={side} className="text-xs font-semibold text-ink/80">
+                                  {label}
+                                  <input
+                                    type="number"
+                                    inputMode="decimal"
+                                    min={0}
+                                    max={40}
+                                    step={0.5}
+                                    value={size[side]}
+                                    disabled={busy}
+                                    onChange={(event) => setSide(side, Number(event.target.value))}
+                                    className={`mt-0.5 h-11 w-full rounded-lg border-2 border-charcoal/45 bg-white px-2 text-base font-bold text-charcoal ${FOCUS_RING}`}
+                                  />
+                                </label>
+                              ))}
+                            </div>
+                            <p className="mt-1.5 text-xs text-ink/80">
+                              About {piece.units} cu ft, {round1(((piece.units * item.cuft) / TRUCK_CUBIC_FEET) * 100)}% of the truck{item.cuft > 1 ? ", counted double for weight" : ""}. Our truck bed is 12 × 8 × 4.5 ft.
+                            </p>
+                          </div>
+                        );
+                      })()
+                    : null}
+                  {item.demo ? (
+                    <div className="mt-2 border-t-2 border-charcoal/15 pt-2">
+                      <label className="flex items-center justify-between gap-2 text-[0.8125rem] font-medium leading-4 text-charcoal">
+                        <span>
+                          Needs demo?
+                          <span className="sr-only"> for the {row.count > 1 ? lowerFirst(item.plural) : thing}</span>
+                        </span>
+                        <select
+                          value={extras.demo?.[row.itemId] ? "yes" : "no"}
+                          disabled={busy}
+                          onChange={(event) =>
+                            onExtras({ ...extras, demo: { ...(extras.demo ?? {}), [row.itemId]: event.target.value === "yes" } })
+                          }
+                          className={`h-11 shrink-0 rounded-lg border-2 border-charcoal/45 bg-white px-2 text-base font-bold ${FOCUS_RING}`}
+                        >
+                          <option value="no">No</option>
+                          <option value="yes">Yes</option>
+                        </select>
+                      </label>
+                      {extras.demo?.[row.itemId] ? (
+                        <p className="mt-2 border-l-4 border-rust bg-white px-3 py-2 text-sm font-semibold leading-5 text-charcoal">
+                          Demolition adds labor fees. We&apos;ll quote them on site before any work begins.
+                        </p>
+                      ) : null}
+                    </div>
                   ) : null}
                   {blockedMessage && blocked?.row === row.key ? (
                     <p className="mt-2 border-l-4 border-rust bg-white px-3 py-2 text-sm font-semibold leading-5 text-charcoal">{blockedMessage}</p>

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { canAdd, estimate, fillOf, NO_EXTRAS, round1, type Extras } from "@/lib/pricing-module/estimate";
 import { ITEM_BY_ID, type ItemId, type LoadPiece } from "@/lib/pricing-module/items";
-import { DISPLAY, NOTE } from "./brand";
+import { BUTTON_PRIMARY, DISPLAY, NOTE } from "./brand";
 import { DetailsStep } from "./DetailsStep";
 import { EstimatePanel, EstimateStrip } from "./EstimatePanel";
 import { ItemPicker } from "./ItemPicker";
@@ -26,19 +26,6 @@ const kept: {
   contact: ContactValue;
   lastUid: number;
 } = { load: [], extras: NO_EXTRAS, address: EMPTY_ADDRESS, contact: EMPTY_CONTACT, lastUid: 0 };
-
-/*
- * The truck stays pinned under the site header (88px) while items are picked:
- * on phones and tablets at least 700px tall, on wider screens at least 640px
- * tall. PICKER_CLEAR is the room a focused picker button keeps above itself so
- * the keyboard never lands underneath the pinned block; it allows for the
- * page's own scroll padding of 6rem. The pinned block is white like the backdrop,
- * out to the page's 1rem side padding, so items scrolling under it stay hidden.
- */
-const PINNED =
-  "z-20 -mx-4 space-y-2 bg-white px-4 pb-2 lg:mx-0 lg:-mt-4 lg:space-y-0 lg:px-0 lg:pt-4 [@media(min-height:700px)]:max-lg:sticky [@media(min-height:700px)]:max-lg:top-[88px] lg:[@media(min-height:640px)]:sticky lg:[@media(min-height:640px)]:top-[88px]";
-const PICKER_CLEAR =
-  "[@media(min-height:700px)]:max-sm:[&_button]:scroll-mt-[calc(62.5vw+4.75rem)] [@media(min-height:700px)]:sm:max-lg:[&_button]:scroll-mt-[calc(50vw+4.75rem)] lg:[@media(min-height:640px)]:[&_button]:scroll-mt-[calc(var(--pm-scene)+1.75rem)]";
 
 /**
  * The pricing module, made to sit on a white section: a truck you load with what you need hauled, a live
@@ -169,11 +156,10 @@ export function PricingModule({ inFirstView = false }: { inFirstView?: boolean }
       </div>
 
       {/* On wide screens the scene's height follows the window, so the truck and the first items fit on screen together. */}
-      {/* Stretch the left column to the estimate panel so the truck can stay pinned while a long load list is on screen. */}
       <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_23.5rem] lg:items-stretch lg:[--pm-scene:clamp(280px,50vh,540px)]">
         <div className="min-w-0 space-y-4">
-          {/* The truck (and on phones the running total) stays in view while the customer picks items. */}
-          <div className={step === 1 ? PINNED : "space-y-2"}>
+          {/* The truck, and on phones the running total under it. */}
+          <div className="space-y-2 pb-2 lg:space-y-3 lg:pb-0">
             <Scene
               ref={sceneRef}
               inFirstView={inFirstView}
@@ -185,6 +171,16 @@ export function PricingModule({ inFirstView = false }: { inFirstView?: boolean }
               onStartOver={step === 1 ? startOver : undefined}
               className={`max-lg:-mx-4 lg:h-[var(--pm-scene)] ${step === 1 ? "max-sm:aspect-[8/5]" : "max-sm:aspect-[16/9]"} sm:max-lg:aspect-[2/1]`}
             />
+            {step === 1 && pieces.length > 0 ? (
+              <button
+                type="button"
+                onClick={startOver}
+                disabled={pickingOff}
+                className={`w-full disabled:cursor-not-allowed disabled:opacity-60 ${BUTTON_PRIMARY}`}
+              >
+                Dump it!
+              </button>
+            ) : null}
             <div className={step === 1 ? "lg:hidden" : undefined}>
               <EstimateStrip estimate={current} />
             </div>
@@ -196,7 +192,7 @@ export function PricingModule({ inFirstView = false }: { inFirstView?: boolean }
                   ? "Tap an item in the truck to take it out."
                   : "Tap an item below and watch it drop into the truck."}
               </p>
-              <div ref={pickerRef} className={PICKER_CLEAR}>
+              <div ref={pickerRef}>
                 <ItemPicker pieces={pieces} onAdd={addItem} disabled={pickingOff} />
               </div>
             </>

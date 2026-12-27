@@ -1078,7 +1078,7 @@
     "faqs": [
       {
         "q": "How much does junk removal cost in Bothell and Snohomish County?",
-        "a": "Pricing is based on how much of our 12 × 8 × 4 ft dump truck your junk fills. The minimum pickup is $125. A quarter load is $300, a half load is $500, a three-quarter load is $675 and a full load is $825. Loads in between are priced fairly on-site, and you always get your exact price before we start. Military and first responders get 10% off.",
+        "a": "Pricing is based on how much of our 12 × 8 × 4.5 ft dump truck your junk fills. The minimum pickup is $125. A quarter load is $300, a half load is $500, a three-quarter load is $675 and a full load is $825. Loads in between are priced fairly on-site, and you always get your exact price before we start. Military and first responders get 10% off.",
         "link": {
           "href": "/pricing/#estimate",
           "label": "Try the price estimator"
@@ -1094,7 +1094,7 @@
       },
       {
         "q": "Do junk removal companies take appliances?",
-        "a": "We do, and we do not charge an appliance or Freon fee. Fridges, freezers, washers, dryers, stoves, dishwashers and water heaters are all priced by the space they take in the truck, just like everything else.",
+        "a": "We do. Appliances are priced by the space they take in the truck, and fridges, freezers and AC units have a $75 Freon recycling fee. Fridges, freezers, washers, dryers, stoves, dishwashers and water heaters are all priced by the space they take in the truck, just like everything else.",
         "link": {
           "href": "/pricing/#estimate",
           "label": "Try the price estimator"
@@ -1174,7 +1174,7 @@
       },
       {
         "q": "What can I do with old appliances like a fridge or washer?",
-        "a": "Fridges and freezers contain refrigerant, so they need proper handling instead of the curb. We take appliances with no extra appliance or Freon fee, priced only by the space they take in the truck, and make sure they get recycled.",
+        "a": "Fridges and freezers contain refrigerant, so they need proper handling instead of the curb. We take appliances, priced by the space they take in the truck, with a $75 Freon recycling fee for fridges, freezers and AC units, and make sure they get recycled.",
         "link": {
           "href": "/pricing/#estimate",
           "label": "Try the price estimator"

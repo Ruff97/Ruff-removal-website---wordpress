@@ -320,8 +320,8 @@ export function BedBackLayer() {
       <rect x={BED_FRONT_X - 26} y={BED.y} width={26} height={BED.h} fill={WALL_SHADE} />
       <rect x={BED.x} y={BED.y - 8} width={BED.w} height={10} fill={WALL_DARK} />
 
-      {/* level marks; their labels are in BedFrontLayer */}
-      {LEVELS.map(({ label, y }) => (
+      {/* level marks are hidden; the wrap panel shows instead */}
+      {LEVELS.slice(0, 0).map(({ label, y }) => (
         <line
           key={label}
           x1={BED.x + 26}
@@ -445,7 +445,7 @@ export function BedFrontLayer({ panelOpacity }: { panelOpacity: number }) {
       <rect x={BED.x} y={BED.y} width={BED.w} height={BED.h} fill="none" stroke={C.black} strokeWidth={3} opacity={0.35} />
 
       {/* Level labels sit on the near panel so the load cannot hide them. They show as the panel turns see-through. */}
-      <g opacity={r2(1 - panelOpacity)}>
+      <g opacity={0} aria-hidden="true">
         {LEVELS.map(({ part, label, y }) => (
           <text
             key={label}
