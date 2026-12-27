@@ -403,7 +403,7 @@ export function EstimatePanel({
                               ))}
                             </div>
                             <p className="mt-1.5 text-xs text-ink/80">
-                              About {piece.units} cu ft, {round1((piece.units / TRUCK_CUBIC_FEET) * 100)}% of the truck. Our truck bed is 12 × 8 × 4.5 ft.
+                              About {piece.units} cu ft, {round1(((piece.units * item.cuft) / TRUCK_CUBIC_FEET) * 100)}% of the truck{item.cuft > 1 ? ", counted double for weight" : ""}. Our truck bed is 12 × 8 × 4.5 ft.
                             </p>
                           </div>
                         );
