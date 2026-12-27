@@ -264,6 +264,14 @@ function GalleryView() {
             <PhotoGrid images={album.images} />
           </section>
         ))}
+        <div className="mt-14 flex flex-wrap justify-center gap-2.5 lg:mt-20">
+          <Link href="/before-after-transformations/" className={BUTTON_PILL_QUIET}>
+            More before and after photos
+          </Link>
+          <Link href="/video-transformations/" className={BUTTON_PILL_QUIET}>
+            Job transformations
+          </Link>
+        </div>
       </div>
     </section>
   );

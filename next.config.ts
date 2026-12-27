@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
         destination: "/sitemap.xml",
         permanent: true,
       },
-      // An old copy of the page that Google still lists.
+      // Old copies of two pages that Google still lists.
       {
         source: "/property-cleanouts-2",
         destination: "/property-cleanouts/",
@@ -33,6 +33,16 @@ const nextConfig: NextConfig = {
       {
         source: "/property-cleanouts-2/",
         destination: "/property-cleanouts/",
+        permanent: true,
+      },
+      {
+        source: "/outdoor-yard-cleanup-2",
+        destination: "/outdoor-yard-cleanup/",
+        permanent: true,
+      },
+      {
+        source: "/outdoor-yard-cleanup-2/",
+        destination: "/outdoor-yard-cleanup/",
         permanent: true,
       },
       {
