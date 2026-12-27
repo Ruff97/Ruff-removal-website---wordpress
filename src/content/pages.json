@@ -993,7 +993,7 @@
           },
           {
             "q": "Can you remove appliances and furniture?",
-            "a": "Yes! We remove couches, dressers, beds, refrigerators, washers, dryers, dining tables, office furniture, and more. There is no extra charge for appliances."
+            "a": "Yes! We remove couches, dressers, beds, refrigerators, washers, dryers, dining tables, office furniture, and more. Fridges, freezers and AC units have a $75 Freon recycling fee each. Other appliances have no extra fee."
           },
           {
             "q": "Do you recycle or donate items?",
@@ -2005,7 +2005,7 @@
       },
       {
         "type": "p",
-        "text": "You hear the price before we start. Appliances have no extra charge. Details are on our pricing page."
+        "text": "You hear the price before we start. Fridges, freezers and AC units have a $75 Freon recycling fee each. Other appliances have no extra fee. Details are on our pricing page."
       },
       {
         "type": "h4",
@@ -2052,7 +2052,7 @@
         "items": [
           {
             "q": "Do you remove refrigerators and freezers?",
-            "a": "Yes. Refrigerators, freezers, and air conditioners have no extra charge. They are priced as part of your load."
+            "a": "Yes. Refrigerators, freezers, and air conditioners are priced as part of your load, plus a $75 Freon recycling fee for each one."
           },
           {
             "q": "Can you take more than one appliance at a time?",
@@ -2073,7 +2073,7 @@
     "faqs": [
       {
         "q": "Do you remove refrigerators and freezers?",
-        "a": "Yes. Refrigerators, freezers, and air conditioners have no extra charge. They are priced as part of your load."
+        "a": "Yes. Refrigerators, freezers, and air conditioners are priced as part of your load, plus a $75 Freon recycling fee for each one."
       },
       {
         "q": "Can you take more than one appliance at a time?",
@@ -5036,7 +5036,7 @@
       },
       {
         "type": "p",
-        "text": "There is no extra charge for appliances. We haul them out for you. Please empty and defrost a fridge or freezer if you can, but we can help if you cannot."
+        "text": "Fridges, freezers and AC units have a $75 Freon recycling fee each. Other appliances have no extra fee. We haul them out for you. Please empty and defrost a fridge or freezer if you can, but we can help if you cannot."
       },
       {
         "type": "h4",
