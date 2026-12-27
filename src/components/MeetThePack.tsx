@@ -40,7 +40,7 @@ export function MeetThePack() {
             major credit and debit cards. Just ask if you need another option.
           </p>
           <Link
-            href="/about-us/#our-story"
+            href="/about-us/"
             className={`mt-7 ${BUTTON_PILL_QUIET}`}
           >
             Read our story
