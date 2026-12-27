@@ -278,45 +278,6 @@ export const SURCHARGES = [
   { item: "Oil, gas & other hazardous items", note: "We let you know up front", cost: "Ask us" },
 ] as const;
 
-export const HAUL_CATEGORIES = [
-  "Furniture",
-  "Appliances",
-  "Yard & Construction Debris",
-  "Hot Tubs & Pianos",
-  "Cleanouts",
-  "What We Can't Take",
-] as const;
-
-export const HAUL_ITEMS = [
-  { name: "Couch / sofa", category: "Furniture", take: true, aliases: ["couch", "sofa", "loveseat"], note: "We lift, load, and haul it. Tight corners are fine." },
-  { name: "Mattress and box spring", category: "Furniture", take: true, aliases: ["mattress", "box spring", "futon"], note: "Mattress fees may apply. See pricing." },
-  { name: "Dresser, bed frame, table", category: "Furniture", take: true, aliases: ["dresser", "bed", "table"], note: "Bedroom and dining furniture is everyday work for us." },
-  { name: "Office furniture", category: "Furniture", take: true, aliases: ["desk", "chair", "cubicle"], note: "Desks, chairs, cubicles, and filing cabinets." },
-  { name: "Refrigerator", category: "Appliances", take: true, aliases: ["fridge", "freezer", "refrigerator"], note: "Please disconnect it first. $75 Freon recycling fee for fridges, freezers and AC units." },
-  { name: "Washer and dryer", category: "Appliances", take: true, aliases: ["washer", "dryer", "laundry"], note: "We haul laundry pairs from homes and rentals." },
-  { name: "Oven, stove, dishwasher", category: "Appliances", take: true, aliases: ["oven", "stove", "dishwasher", "range"], note: "Please disconnect gas or water before we arrive." },
-  { name: "TV and electronics", category: "Appliances", take: true, aliases: ["tv", "television", "electronics"], note: "We recycle TVs and electronics safely." },
-  { name: "Tires", category: "Appliances", take: true, aliases: ["tire", "tires"], note: "$10 per tire." },
-  { name: "Paint", category: "Cleanouts", take: true, aliases: ["paint", "paint cans", "latex", "stain"], note: "Yes, we take paint. $3 per gallon, based on the container size." },
-  { name: "Yard debris and branches", category: "Yard & Construction Debris", take: true, aliases: ["yard", "branches", "brush"], note: "Yard waste may need a separate trip from household junk." },
-  { name: "Drywall, wood, flooring", category: "Yard & Construction Debris", take: true, aliases: ["drywall", "wood", "flooring"], note: "Construction debris is welcome. Heavy loads can cost more." },
-  { name: "Concrete, dirt, rock", category: "Yard & Construction Debris", take: true, aliases: ["concrete", "dirt", "rock"], note: "We can haul it. Dense material adds dump cost." },
-  { name: "Roofing and tile", category: "Yard & Construction Debris", take: true, aliases: ["roof", "tile", "shingles"], note: "Renovation debris from homes and job sites." },
-  { name: "Shed or deck debris", category: "Yard & Construction Debris", take: true, aliases: ["shed", "deck", "fence"], note: "We tear down and haul sheds, decks, and fences." },
-  { name: "Hot tub", category: "Hot Tubs & Pianos", take: true, aliases: ["hot tub", "hottub", "spa"], note: "Please drain most of the water. Demo and haul available." },
-  { name: "Piano", category: "Hot Tubs & Pianos", take: true, aliases: ["piano"], note: "Pianos have a weight surcharge. Call for a free estimate." },
-  { name: "Trampoline", category: "Hot Tubs & Pianos", take: true, aliases: ["trampoline"], note: "We take down and haul trampolines and other bulky backyard items." },
-  { name: "Garage cleanout", category: "Cleanouts", take: true, aliases: ["garage"], note: "From a few boxes to a packed two-car garage." },
-  { name: "Estate or attic cleanout", category: "Cleanouts", take: true, aliases: ["estate", "attic", "basement"], note: "We work patiently and leave the space swept." },
-  { name: "Storage unit", category: "Cleanouts", take: true, aliases: ["storage"], note: "We empty units and haul what you no longer need." },
-  { name: "Foreclosure or eviction", category: "Cleanouts", take: true, aliases: ["eviction", "foreclosure"], note: "Property managers and owners call us for turnovers." },
-  { name: "Hazardous chemicals", category: "What We Can't Take", take: false, aliases: ["chemicals", "hazardous"], note: "Paint is the exception, at $3 per gallon of container size. Other chemicals need a hazardous waste facility." },
-  { name: "Dead animals", category: "What We Can't Take", take: false, aliases: ["animal"], note: "We cannot haul animal remains. Call us and we will point you to the right help." },
-  { name: "Feces or biohazard waste", category: "What We Can't Take", take: false, aliases: ["feces", "biohazard"], note: "This needs a specialty cleanup crew. We can still help with the rest of the junk." },
-  { name: "Asbestos", category: "What We Can't Take", take: false, aliases: ["asbestos"], note: "Asbestos requires licensed abatement. We can haul after it is cleared." },
-  { name: "Fuel, oil, propane tanks", category: "Yard & Construction Debris", take: true, aliases: ["fuel", "oil", "propane", "gas", "gasoline"], note: "Extra charge applies, and we will tell you up front." },
-] as const;
-
 export const HOME_FAQS = [
   {
     q: "How much does junk removal cost?",

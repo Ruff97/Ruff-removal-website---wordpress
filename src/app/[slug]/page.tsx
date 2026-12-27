@@ -7,7 +7,6 @@ import { CityLinks } from "@/components/CityLinks";
 import { BAND_ACCENT, BAND_HEADING, CallBand, ContentBlocks } from "@/components/ContentBlocks";
 import { CtaButtons } from "@/components/CtaButtons";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { ItemChecker } from "@/components/ItemChecker";
 import { JsonLd } from "@/components/JsonLd";
 import { MeetThePack } from "@/components/MeetThePack";
 import { PageHero } from "@/components/PageHero";
@@ -180,11 +179,6 @@ function ServicesView() {
           </ul>
         </div>
       </section>
-      <div className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 pb-16 pt-4 lg:pb-24">
-          <ItemChecker />
-        </div>
-      </div>
     </>
   );
 }
