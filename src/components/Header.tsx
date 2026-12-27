@@ -25,12 +25,12 @@ export function Header() {
       <div className="mx-auto flex h-[88px] max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-6 xl:px-10">
         <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
           <Image
-            src="/images/brand/logo-light.webp"
+            src="/images/brand/logo-black-dog.webp"
             alt="Ruff Removal Co. logo"
-            width={934}
-            height={409}
+            width={958}
+            height={433}
             sizes="140px"
-            className="h-[52px] w-auto sm:h-[60px]"
+            className="h-[55px] w-auto sm:h-16"
             priority
           />
         </Link>

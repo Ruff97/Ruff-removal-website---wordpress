@@ -10,11 +10,11 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
         <div className="md:col-span-1">
           <Image
-            src="/images/brand/logo-light.webp"
+            src="/images/brand/logo-black-dog.webp"
             alt="Ruff Removal Co."
-            width={168}
-            height={74}
-            className="h-16 w-auto"
+            width={151}
+            height={68}
+            className="h-[68px] w-auto"
           />
           <p className="mt-4 font-display text-2xl text-sand">We Haul the Ruff Stuff</p>
           <div className="mt-3">
