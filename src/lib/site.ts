@@ -272,7 +272,7 @@ export const SURCHARGES = [
   { item: "Tires", note: "Per tire", cost: "$10" },
   { item: "Paint", note: "Per gallon, by container size", cost: "$3/gal" },
   { item: "Piano", note: "Weight", cost: "$300" },
-  { item: "Mattress / Box Spring / Futon", note: "Per item", cost: "$50" },
+  { item: "Mattress / Box Spring / Couch with mattress", note: "Per item", cost: "$50" },
   { item: "Hot tub removal", note: "Per seat", cost: "$100" },
   { item: "Fridge, freezer or AC unit", note: "Freon recycling", cost: "$75 each" },
   { item: "Oil, gas & other hazardous items", note: "We let you know up front", cost: "Ask us" },
@@ -350,8 +350,7 @@ export const GALLERY_ALBUMS = [
     title: "Property Cleanouts",
     href: "/property-cleanouts/",
     images: [
-      { src: "/images/gallery/property-before.webp", alt: "Before a property cleanout" },
-      { src: "/images/gallery/property-after.webp", alt: "After a property cleanout" },
+      { src: "/images/gallery/property-before-after.jpg", alt: "Before and after a living room property cleanout" },
       { src: "/images/before-after/06.webp", alt: "Before and after property cleanout" },
       { src: "/images/services/property-cleanouts.webp", alt: "Property cleanout in progress" },
     ],
@@ -361,7 +360,6 @@ export const GALLERY_ALBUMS = [
     title: "Shed Removals",
     href: "/shed-and-deck-removal/",
     images: [
-      { src: "/images/before-after/07.webp", alt: "Before and after shed removal" },
       { src: "/images/gallery/shed.webp", alt: "Shed removal" },
     ],
   },
@@ -397,8 +395,7 @@ export const GALLERY_ALBUMS = [
     title: "Storage Units & More",
     href: "",
     images: [
-      { src: "/images/gallery/storage-before.webp", alt: "Before storage unit removal" },
-      { src: "/images/gallery/storage-after.webp", alt: "After storage unit removal" },
+      { src: "/images/gallery/storage-before-after.jpg", alt: "Before and after a storage unit removal" },
       { src: "/images/before-after/01.webp", alt: "Before and after storage unit cleanout" },
       { src: "/images/before-after/02.webp", alt: "Before and after junk removal" },
       { src: "/images/before-after/03.webp", alt: "Before and after junk removal" },

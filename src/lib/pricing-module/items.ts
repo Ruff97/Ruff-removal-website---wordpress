@@ -37,6 +37,8 @@ export type ItemDef = {
   stairs?: boolean;
   /** Ask whether it needs demolition first (labor quoted on site). */
   demo?: boolean;
+  /** Reuse another item's photo when this one has none of its own. */
+  photo?: string;
   /** Sized by the customer: units are cubic feet from length x width x height. */
   measure?: { l: number; w: number; h: number };
   /** Size in scene units, and the drawing's viewBox. */
@@ -57,7 +59,6 @@ const def = <T extends string>(items: readonly (ItemDef & { id: T })[]) => items
 
 export const ITEMS = def([
   // Furniture
-  { id: "junkPile", name: "Pile of junk", plural: "Piles of junk", category: "furniture", cuft: 1, w: 246, h: 120, max: 4, measure: { l: 4, w: 4, h: 3 }, units: { label: "cu ft", plural: "cu ft", min: 1, max: 432, default: 48 } },
   { id: "couch", name: "Couch", plural: "Couches", category: "furniture", cuft: 50, stairs: true, w: 276, h: 131, max: 7 },
   { id: "sectional", name: "Sectional", plural: "Sectionals", category: "furniture", cuft: 85, stairs: true, w: 380, h: 131, max: 4 },
   { id: "loveseat", name: "Loveseat", plural: "Loveseats", category: "furniture", cuft: 35, stairs: true, w: 197, h: 123, max: 6 },
@@ -68,7 +69,10 @@ export const ITEMS = def([
   { id: "desk", name: "Desk", plural: "Desks", category: "furniture", cuft: 25, stairs: true, w: 160, h: 100, max: 8 },
   { id: "mattress", name: "Mattress", plural: "Mattresses", category: "furniture", cuft: 25, stairs: true, w: 284, h: 57, surcharge: "mattress", max: 10 },
   { id: "boxSpring", name: "Box spring", plural: "Box springs", category: "furniture", cuft: 25, stairs: true, w: 284, h: 57, surcharge: "mattress", max: 10 },
-  { id: "futon", name: "Futon", plural: "Futons", category: "furniture", cuft: 35, stairs: true, w: 200, h: 100, surcharge: "mattress", max: 6 },
+  { id: "futon", name: "Couch with mattress", plural: "Couches with mattresses", category: "furniture", cuft: 35, stairs: true, w: 200, h: 100, surcharge: "mattress", max: 6 },
+  { id: "crib", name: "Crib", plural: "Cribs", category: "furniture", cuft: 20, stairs: true, w: 160, h: 100, photo: "crib.png", max: 6 },
+  { id: "carpet", name: "Carpet or rug (one room)", plural: "Carpets or rugs", category: "furniture", cuft: 20, stairs: true, w: 240, h: 75, photo: "carpet.png", max: 10 },
+  { id: "toys", name: "Kids' toys (bin)", plural: "Kids' toy bins", category: "furniture", cuft: 6, w: 55, h: 55, photo: "box", max: 20 },
   // Appliances
   { id: "fridge", name: "Fridge", plural: "Fridges", category: "appliances", cuft: 30, stairs: true, w: 110, h: 220, surcharge: "freon", max: 6 },
   { id: "freezer", name: "Freezer", plural: "Freezers", category: "appliances", cuft: 30, stairs: true, w: 190, h: 127, surcharge: "freon", max: 6 },
@@ -78,13 +82,20 @@ export const ITEMS = def([
   { id: "dishwasher", name: "Dishwasher", plural: "Dishwashers", category: "appliances", cuft: 14, stairs: true, w: 87, h: 116, max: 6 },
   { id: "acUnit", name: "AC unit", plural: "AC units", category: "appliances", cuft: 6, w: 75, h: 54, surcharge: "freon", max: 8 },
   { id: "tv", name: "TV", plural: "TVs", category: "appliances", cuft: 8, w: 80, h: 50, max: 10 },
+  { id: "waterHeater", name: "Water heater", plural: "Water heaters", category: "appliances", cuft: 15, stairs: true, w: 106, h: 133, photo: "washer", max: 4 },
+  { id: "electronics", name: "Computer or printer", plural: "Computers or printers", category: "appliances", cuft: 6, w: 80, h: 50, photo: "tv", max: 15 },
   // Outdoor and garage
   { id: "grill", name: "Grill", plural: "Grills", category: "outdoor", cuft: 16, w: 104, h: 116, max: 6 },
   { id: "bike", name: "Bike", plural: "Bikes", category: "outdoor", cuft: 11, w: 113, h: 71, max: 10 },
   { id: "trampoline", name: "Trampoline", plural: "Trampolines", category: "outdoor", cuft: 60, w: 311, h: 97, demo: true, max: 3 },
   { id: "treadmill", name: "Treadmill", plural: "Treadmills", category: "outdoor", cuft: 22, stairs: true, w: 145, h: 111, max: 6 },
+  { id: "exercise", name: "Exercise machine", plural: "Exercise machines", category: "outdoor", cuft: 25, stairs: true, w: 145, h: 111, photo: "treadmill", max: 6 },
+  { id: "lawnMower", name: "Lawn mower", plural: "Lawn mowers", category: "outdoor", cuft: 12, w: 104, h: 116, photo: "grill", max: 6 },
+  { id: "patioSet", name: "Patio furniture set", plural: "Patio furniture sets", category: "outdoor", cuft: 35, w: 197, h: 123, photo: "diningSet", max: 4 },
+  { id: "playset", name: "Swing set or playset", plural: "Swing sets or playsets", category: "outdoor", cuft: 80, w: 240, h: 160, demo: true, photo: "playset.png", max: 3 },
   { id: "tire", name: "Tire", plural: "Tires", category: "outdoor", cuft: 5, w: 72, h: 72, shape: "circle", surcharge: "tire", max: 12 },
   // Debris
+  { id: "junkPile", name: "Pile of junk", plural: "Piles of junk", category: "debris", cuft: 1, w: 246, h: 120, max: 4, measure: { l: 4, w: 4, h: 3 }, units: { label: "cu ft", plural: "cu ft", min: 1, max: 432, default: 48 } },
   { id: "box", name: "Box or bag", plural: "Boxes or bags", category: "debris", cuft: 4, w: 55, h: 55, max: 40 },
   { id: "yardWaste", name: "Yard waste pile", plural: "Yard waste piles", category: "debris", cuft: 1, w: 174, h: 116, notice: "yard", max: 4, measure: { l: 5, w: 4, h: 2 }, units: { label: "cu ft", plural: "cu ft", min: 1, max: 432, default: 40 } },
   { id: "lumber", name: "Lumber or drywall", plural: "Lumber or drywall piles", category: "debris", cuft: 30, w: 246, h: 82, max: 8 },

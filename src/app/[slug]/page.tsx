@@ -1,3 +1,4 @@
+import { PageSplatter } from "@/components/CamoSplatter";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -102,6 +103,7 @@ function written(page: PageContent) {
 function PricingView() {
   return (
     <section className="dog-left">
+      <PageSplatter side="left" />
       <div className={BAND}>
         <h2 className={HEADING}>
           Additional <span className={ACCENT}>surcharge items</span>
@@ -169,6 +171,7 @@ function ServicesView() {
         </div>
       </section>
       <section className="dog-right">
+        <PageSplatter />
         <div className={BAND}>
           <h2 className={HEADING}>
             Specialty <span className={ACCENT}>Removal Services</span>
@@ -507,7 +510,7 @@ export default async function SlugPage({ params }: Props) {
           <a href={`tel:${SITE.phoneTel}`} className="whitespace-nowrap font-bold underline">
             {SITE.phoneDisplay}
           </a>
-          , or book online. We are open 24 hours, 7 days a week.
+          , or book online.
         </p>
       </CallBand>
     </>

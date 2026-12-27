@@ -1,3 +1,4 @@
+import { PageSplatter } from "@/components/CamoSplatter";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,6 +16,7 @@ import { CITIES, HOME_FAQS, MORE_AREAS, SITE, SPECIALTY_SERVICES } from "@/lib/s
 
 /** A tile for every city and town. The few without a page of their own go to the nearest one that has. */
 const TOWNS = [...CITIES, ...MORE_AREAS.filter((area) => area.kind !== "Neighborhood")].sort((a, b) => a.name.localeCompare(b.name));
+const NEAR_TOWNS = ["Bothell", "Kenmore", "Woodinville", "Mill Creek", "Lynnwood", "Kirkland", "Brier", "Maltby"].map((name) => TOWNS.find((town) => town.name === name)!).filter(Boolean);
 
 const STATS = [
   { label: "Google rating", value: "5.0 ★" },
@@ -40,6 +42,73 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+
+      <section className="dog-right">
+        <PageSplatter />
+        <div className="mx-auto max-w-7xl px-4 py-16 lg:py-24">
+          <h2 className={HEADING}>
+            Junk gone in <span className="slide-in text-rust">3 easy steps</span>
+          </h2>
+          <ol className="mt-10 grid gap-5 md:grid-cols-3 lg:gap-6">
+            <li className={`reveal flex flex-col p-6 sm:p-8 ${SOFT_CARD}`}>
+              <span className="font-display text-6xl leading-none text-rust">1</span>
+              <div className="mt-5 self-start rounded-full bg-rust px-5 py-2 text-center text-white">
+                <span className="block text-xs font-semibold">Call, text or book</span>
+                <span className="block font-display text-lg uppercase leading-tight">Talk to the owner</span>
+              </div>
+              <ul className="mt-5 list-disc space-y-2 pl-5 leading-7 text-ink/75">
+                <li>No call centers. Brent answers, day or night.</li>
+                <li>When he&apos;s on a job, our AI receptionist picks up so you&apos;re never left waiting.</li>
+                <li>Text a photo of the pile for the fastest answer, or grab a time online.</li>
+              </ul>
+              <div className="mt-auto flex flex-col gap-2.5 pt-6">
+                <a href={`tel:${SITE.phoneTel}`} className={BUTTON_PILL_DARK}>
+                  Call {SITE.phoneDisplay}
+                </a>
+                <a href={`sms:${SITE.phoneTel}`} className={BUTTON_PILL_QUIET}>
+                  Text us a photo
+                </a>
+                <a href={SITE.bookingUrl} className={`btn-shine ${BUTTON_PILL}`}>
+                  Book online
+                </a>
+              </div>
+            </li>
+            <li className={`reveal flex flex-col p-6 sm:p-8 ${SOFT_CARD}`}>
+              <span className="font-display text-6xl leading-none text-rust">2</span>
+              <div className="mt-5 self-start rounded-full bg-rust px-5 py-2 text-center text-white">
+                <span className="block text-xs font-semibold">Free, no pressure</span>
+                <span className="block font-display text-lg uppercase leading-tight">Know your price first</span>
+              </div>
+              <ul className="mt-5 list-disc space-y-2 pl-5 leading-7 text-ink/75">
+                <li>Get a ballpark on our website in seconds, or have us give you a quote on site.</li>
+                <li>Quotes are free, with no obligation.</li>
+                <li>One clear price up front, with no surprise fees at the end.</li>
+                <li>Say yes and we get to work right away to clear up your space.</li>
+              </ul>
+              <div className="mt-auto flex flex-col pt-6">
+                <a href="#estimate" className={`btn-shine ${BUTTON_PILL}`}>
+                  Try the estimator
+                </a>
+              </div>
+            </li>
+            <li className={`reveal flex flex-col p-6 sm:p-8 ${SOFT_CARD}`}>
+              <span className="font-display text-6xl leading-none text-rust">3</span>
+              <div className="mt-5 self-start rounded-full bg-rust px-5 py-2 text-center text-white">
+                <span className="block text-xs font-semibold">Same-day pickups available</span>
+                <span className="block font-display text-lg uppercase leading-tight">We haul, you relax</span>
+              </div>
+              <ul className="mt-5 list-disc space-y-2 pl-5 leading-7 text-ink/75">
+                <li>Show us what needs to be removed. We lift from anywhere, including stairs, basements and backyards.</li>
+                <li>We load carefully so we can donate usable items, recycle what we can, and lastly dispose of the junk.</li>
+                <li>Satisfaction guaranteed. We don&apos;t leave until you&apos;re pleased.</li>
+              </ul>
+              <p className="mt-auto pt-6 text-center font-bold text-charcoal">
+                <span className="text-amber-500">★★★★★</span> Google 5.0 · 193 reviews
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
 
       {/* Cut off at the sides only, so the truck can drive in from the edge of the window. */}
       <section id="estimate" className="-scroll-mt-2 overflow-x-clip bg-white">
@@ -81,6 +150,7 @@ export default function HomePage() {
       <TrustBar />
 
       <section className="dog-left">
+        <PageSplatter side="left" />
         <div className="mx-auto max-w-7xl px-4 py-16 lg:py-24">
           <h2 className={HEADING}>
             Real Google <span className="slide-in text-rust">reviews</span>
@@ -105,58 +175,6 @@ export default function HomePage() {
         </div>
       </div>
 
-      <section className="dog-right">
-        <div className="mx-auto max-w-7xl px-4 py-16 lg:py-24">
-          <h2 className={HEADING}>
-            Junk gone in <span className="slide-in text-rust">3 easy steps</span>
-          </h2>
-          <ol className="mt-10 grid gap-5 md:grid-cols-3 lg:gap-6">
-            <li className={`reveal flex flex-col p-6 sm:p-8 ${SOFT_CARD}`}>
-              <span className="font-display text-6xl leading-none text-rust">1</span>
-              <h3 className="mt-5 font-display text-2xl text-charcoal">Reach the owner directly</h3>
-              <p className="mt-3 leading-7 text-ink/75">
-                No call centers. Brent picks up the phone, day or night, and when he&apos;s busy on a job our AI receptionist answers so you&apos;re never left hanging. Text a photo of the pile for the
-                fastest quote, or grab a time online.
-              </p>
-              <div className="mt-auto flex flex-col gap-2.5 pt-6">
-                <a href={`tel:${SITE.phoneTel}`} className={BUTTON_PILL_DARK}>
-                  Call {SITE.phoneDisplay}
-                </a>
-                <a href={`sms:${SITE.phoneTel}`} className={BUTTON_PILL_QUIET}>
-                  Text us a photo
-                </a>
-                <a href={SITE.bookingUrl} className={BUTTON_PILL_QUIET}>
-                  Book online
-                </a>
-              </div>
-            </li>
-            <li className={`reveal flex flex-col p-6 sm:p-8 ${SOFT_CARD}`}>
-              <span className="font-display text-6xl leading-none text-rust">2</span>
-              <h3 className="mt-5 font-display text-2xl text-charcoal">Know your price first</h3>
-              <p className="mt-3 leading-7 text-ink/75">
-                Tap your items into our truck estimator and see a ballpark in seconds. Single items start at
-                $125 and a full 12-ft truck is $825. You get the exact price on-site before we lift a thing.
-              </p>
-              <div className="mt-auto flex flex-col pt-6">
-                <a href="#estimate" className={`btn-shine ${BUTTON_PILL}`}>
-                  Try the estimator
-                </a>
-              </div>
-            </li>
-            <li className={`reveal flex flex-col p-6 sm:p-8 ${SOFT_CARD}`}>
-              <span className="font-display text-6xl leading-none text-rust">3</span>
-              <h3 className="mt-5 font-display text-2xl text-charcoal">We haul it, you relax</h3>
-              <p className="mt-3 leading-7 text-ink/75">
-                Point to what goes. We do all the lifting from anywhere on the property, including stairs,
-                basements and backyards. Usable items get donated, the rest is recycled or disposed of
-                properly, and we sweep or blow the space clean before we leave.
-              </p>
-              <p className="mt-auto pt-6 font-bold text-charcoal">Same-day pickups available!</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
       <section className="pinstripe bg-charcoal text-white">
         <div className="reveal mx-auto max-w-4xl px-4 py-16 text-center lg:py-24">
           <ScriptLine as="h2" className="text-4xl text-sand sm:text-5xl lg:text-6xl">
@@ -172,6 +190,7 @@ export default function HomePage() {
       </section>
 
       <section className="dog-left">
+        <PageSplatter />
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 md:grid-cols-2 lg:gap-14 lg:py-24">
           <Image
             src="/images/badges/angi-super-service-2026.jpg"
@@ -205,13 +224,13 @@ export default function HomePage() {
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 pb-16 pt-4 lg:pb-24">
           <h2 className={HEADING}>
-            Junk removal <span className="slide-in text-rust">near you</span>
+            Junk Removal <span className="slide-in text-rust">near you</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-balance text-center text-lg font-semibold leading-7 text-charcoal sm:text-xl">
-            {TOWNS.length} cities and towns in Snohomish and King County. Tap yours.
+            Our closest towns to Bothell. Don&apos;t see yours? We serve {TOWNS.length} cities across Snohomish and King County.
           </p>
-          <ul className="reveal mt-10 grid grid-cols-3 gap-2 sm:grid-cols-5 xl:grid-cols-10">
-            {TOWNS.map((town) => (
+          <ul className="reveal mt-10 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {NEAR_TOWNS.map((town) => (
               <li key={town.name}>
                 <Link
                   href={town.href}
@@ -224,7 +243,7 @@ export default function HomePage() {
           </ul>
           <p className="mt-8 text-center">
             <Link href="/service-areas/" className={ARROW_LINK}>
-              Search by ZIP or neighborhood <span aria-hidden="true">→</span>
+              Search all cities, ZIPs and neighborhoods <span aria-hidden="true">→</span>
             </Link>
           </p>
         </div>
@@ -247,34 +266,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* The page closes the way it opens: a full-width photo with the words over it. */}
-      <section className="relative isolate overflow-hidden bg-charcoal text-white">
-        {/* The truck has its own lettering, so it stands beside the words: above them on a phone, to the right on a computer. */}
-        <div className="absolute inset-x-0 top-0 -z-10 h-80 sm:h-[26rem] lg:left-[34%] lg:h-full" aria-hidden="true">
-          <Image src="/images/team/ruff-truck-hero.webp" alt="" fill sizes="(min-width: 64rem) 66vw, 100vw" className="object-cover object-[70%_50%]" />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/10 to-charcoal/20 lg:bg-gradient-to-r lg:from-charcoal lg:via-charcoal/20 lg:to-charcoal/10" />
-        </div>
-        <div className="mx-auto flex max-w-[90rem] flex-col justify-center px-4 pb-16 pt-72 sm:px-6 sm:pt-96 lg:min-h-[42rem] lg:py-20 xl:px-24">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-sand">Open 24/7 · Free estimates</p>
-          <h2 className="mt-3 max-w-xl font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
-            Book your removal <span className="slide-in text-sand">today</span>
-          </h2>
-          <p className="mt-5 max-w-md text-lg leading-7 text-white/90 sm:text-xl sm:leading-8">
-            Whether you’re clearing out a home, job site, or business, we handle
-            the heavy lifting, loading, and hauling from start to finish.
-          </p>
-          <div className="mt-7">
-            <CtaButtons tone="dark" />
-          </div>
-          <p className="mt-5 text-sm leading-6 text-white/85">
-            Prefer a written quote?{" "}
-            <Link href="/contact-us/" className="font-bold underline">
-              Contact us
-            </Link>{" "}
-            or email {SITE.email}.
-          </p>
-        </div>
-      </section>
     </>
   );
 }

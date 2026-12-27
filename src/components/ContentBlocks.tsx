@@ -1,3 +1,4 @@
+import { PageSplatter } from "@/components/CamoSplatter";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Accented } from "@/components/Accented";
@@ -127,6 +128,7 @@ function Title({ item, className, accent = ACCENT }: { item: Group; className: s
 function TextRows({ items, dog }: { items: Group[]; dog: boolean }) {
   return (
     <section className={dog ? "dog-left" : "bg-white"}>
+      {dog ? <PageSplatter side="left" /> : null}
       <div className="mx-auto max-w-7xl divide-y divide-charcoal/15 px-4 py-6 lg:py-10">
         {items.map((item, index) =>
           item.heading ? (
@@ -153,6 +155,7 @@ function Cards({ item, dog }: { item: Group; dog: boolean }) {
   const columns = item.cards.length % 3 === 1 ? "" : "lg:*:w-[calc((100%-3rem)/3)]";
   return (
     <section className={dog ? "dog-right" : "bg-white"}>
+      {dog ? <PageSplatter /> : null}
       <div className="mx-auto max-w-7xl px-4 py-16 lg:py-24">
         <Title item={item} className={HEADING} />
         {item.body.length ? (

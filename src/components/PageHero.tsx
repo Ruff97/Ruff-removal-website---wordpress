@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Accented } from "@/components/Accented";
 import { CtaButtons } from "@/components/CtaButtons";
-import { FlagBadge } from "@/components/FlagBadge";
 import { ScriptLine } from "@/components/ScriptLine";
 import { SITE } from "@/lib/site";
 
@@ -85,7 +84,6 @@ export function PageHero({
 
       <div className="mx-auto flex max-w-[90rem] flex-col justify-center px-4 pb-12 pt-60 sm:px-6 sm:pt-[22rem] lg:min-h-[42rem] lg:pb-16 lg:pt-36 xl:px-24">
         <div className="hero-rise">
-          <FlagBadge />
         </div>
         <ScriptLine className="hero-rise mt-4 text-3xl text-sand sm:text-4xl">{eyebrow}</ScriptLine>
         <h1

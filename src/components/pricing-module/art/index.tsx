@@ -8,10 +8,13 @@ import { ITEM_BY_ID, type ItemId } from "@/lib/pricing-module/items";
  */
 const PHOTOS = "/images/pricing/items";
 
+/** An item's own photo, or a borrowed one. A name with a dot is a full file name. */
+const photoFile = (photo: string | undefined, id: string) => (photo?.includes(".") ? photo : `${photo ?? id}.webp`);
+
 /** The item's photo, for use inside the truck's SVG. Fills the box from (0, 0) to (w, h). */
 export function ItemGlyph({ id }: { id: ItemId }) {
   const item = ITEM_BY_ID[id];
-  return <image href={`${PHOTOS}/truck/${id}.webp`} width={item.w} height={item.h} preserveAspectRatio="none" />;
+  return <image href={`${PHOTOS}/truck/${photoFile(item.photo, id)}`} width={item.w} height={item.h} preserveAspectRatio="none" />;
 }
 
 /** The item as a small standalone picture, for buttons and lists. `floor` stands it on the bottom edge. Decorative. */
@@ -19,7 +22,7 @@ export function ItemIcon({ id, className = "", floor = false }: { id: ItemId; cl
   const item = ITEM_BY_ID[id];
   return (
     <Image
-      src={`${PHOTOS}/${id}.webp`}
+      src={`${PHOTOS}/${photoFile(item.photo, id)}`}
       alt=""
       width={item.w}
       height={item.h}

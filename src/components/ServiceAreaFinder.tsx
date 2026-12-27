@@ -35,7 +35,7 @@ const CITY_COUNT = MAIN.length + TOWNS.length;
 
 // Shown before anyone searches; every other city page is still a real,
 // indexable page, reached by search, the sitemap and nearby-city links.
-const FEATURED = ["Bothell", "Lynnwood", "Woodinville"];
+const FEATURED = ["Bothell", "Kenmore", "Woodinville", "Mill Creek", "Lynnwood", "Kirkland", "Brier", "Maltby"];
 
 function matches(area: Area, needle: string) {
   return (

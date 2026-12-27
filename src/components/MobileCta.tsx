@@ -14,7 +14,7 @@ export function MobileCta() {
           href={SITE.bookingUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 rounded-full bg-khaki px-4 py-3 text-center text-base font-bold text-charcoal"
+          className="btn-orange flex-1 rounded-full px-4 py-3 text-center text-base font-bold"
         >
           Book Online
         </a>

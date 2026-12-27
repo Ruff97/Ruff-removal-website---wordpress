@@ -33,8 +33,7 @@ export function CityLinks({ slug, city }: { slug: string; city: string }) {
       <div className={CARD}>
         <h2 className={TITLE}>What will it cost in {city}?</h2>
         <p className="mt-3 leading-7 text-ink/75">
-          Tap your items into our dump truck estimator and see a price in seconds. Single items
-          start at $125.
+          Tap your items into our dump truck estimator and see a price in seconds.
         </p>
         <div className="mt-auto flex flex-col gap-2 pt-6">
           <Link href="/pricing/#estimate" className={`btn-shine ${BUTTON_PILL}`}>

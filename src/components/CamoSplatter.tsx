@@ -136,7 +136,7 @@ const REACH_BRUSH = [
 ];
 const REACH_BEADS = [{ x: 150, y: 196, len: 120, size: 7, seed: 77, fill: BLACK }];
 
-function Corner({ className, reach = false }: { className: string; reach?: boolean }) {
+function Corner({ className, reach = false, stretch = false }: { className: string; reach?: boolean; stretch?: boolean }) {
   const sp = rng(101);
   const specks = Array.from({ length: 110 }, () => ({
     cx: 20 + sp() * 300,
@@ -145,7 +145,7 @@ function Corner({ className, reach = false }: { className: string; reach?: boole
     tone: sp(),
   }));
   return (
-    <svg viewBox="0 0 380 300" className={`pointer-events-none absolute ${className}`} aria-hidden="true">
+    <svg viewBox="0 0 380 300" preserveAspectRatio={stretch ? "none" : undefined} className={`pointer-events-none absolute ${className}`} aria-hidden="true">
       {reach && (
         <defs>
           <filter id="phone-splatter-soften" x="-25%" y="-25%" width="150%" height="150%">
@@ -233,6 +233,34 @@ export function CamoSplatter({ className = "" }: { className?: string }) {
       >
         <Corner className="-bottom-24 -left-24 w-[38rem] rotate-180" />
       </div>
+    </div>
+  );
+}
+
+/**
+ * Splatter for the plain page sections. It only fills the empty margin beside the
+ * 80rem content column, stretched long and thin, so it never sits on text or photos.
+ * Narrow screens have no margin, so it is hidden there.
+ */
+export function PageSplatter({ side = "right" }: { side?: "left" | "right" }) {
+  const edge = side === "right" ? "right-0" : "left-0";
+  const fade =
+    side === "right"
+      ? "linear-gradient(to left, black 55%, transparent), linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)"
+      : "linear-gradient(to right, black 55%, transparent), linear-gradient(to bottom, transparent, black 12%, black 88%, transparent)";
+  return (
+    <div
+      className={`pointer-events-none absolute inset-y-0 ${edge} -z-0 hidden overflow-hidden opacity-80 xl:block`}
+      style={{
+        width: "calc((100% - 80rem) / 2)",
+        maskImage: fade,
+        WebkitMaskImage: fade,
+        maskComposite: "intersect",
+        WebkitMaskComposite: "source-in",
+      }}
+      aria-hidden="true"
+    >
+      <Corner stretch className={`inset-0 h-full w-full ${side === "left" ? "rotate-180" : ""}`} />
     </div>
   );
 }

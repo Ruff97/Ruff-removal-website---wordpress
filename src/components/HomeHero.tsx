@@ -109,7 +109,6 @@ export function HomeHero() {
         className="absolute inset-0 -z-20 h-full w-full object-cover md:object-[50%_22%]"
       />
       <div className="hero-tint absolute inset-0 -z-10" aria-hidden="true" />
-      <TireTracks />
 
       <p
         aria-hidden="true"
@@ -119,10 +118,10 @@ export function HomeHero() {
       </p>
 
       <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col justify-center px-4 pb-5 pt-24 sm:px-6 sm:pb-8 sm:pt-28 xl:px-24">
-        <ScriptLine className="hero-rise text-3xl text-sand sm:text-4xl lg:text-5xl">We haul the ruff stuff</ScriptLine>
+        <ScriptLine className="hero-rise text-3xl text-sand sm:text-4xl lg:text-5xl">We Haul the Ruff Stuff</ScriptLine>
         <h1 className="mt-3 font-display text-[clamp(2.875rem,13.2vw,4.5rem)] leading-[0.98] sm:text-7xl lg:text-8xl xl:text-[7rem]">
           <span className="-mb-[0.12em] block overflow-hidden pb-[0.22em]">
-            <span className="hero-line block">Junk removal</span>
+            <span className="hero-line block">Junk Removal</span>
           </span>{" "}
           <span className="block">
             <span className="inline-block overflow-hidden pb-[0.22em] align-top">
@@ -130,17 +129,19 @@ export function HomeHero() {
             </span>
             <span className="relative inline-block align-top">
               <span className="block overflow-hidden pb-[0.22em]">
-                <span className="hero-line block text-sand [animation-delay:120ms]">Bothell.</span>
+                <span className="hero-line block text-sand [animation-delay:120ms]">Bothell</span>
               </span>
               <svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true" className="absolute bottom-0 left-0 h-[0.2em] w-[94%] overflow-visible">
                 <path d="M4 12C60 4 120 3 170 7s86 5 126-1" pathLength={1} className="hero-underline" fill="none" stroke="#c8642f" strokeWidth="7" strokeLinecap="round" />
               </svg>
             </span>
           </span>
+          {" "}
+          <span className="hero-line mt-1 block text-[0.42em] leading-tight text-white/90 [animation-delay:200ms]">&amp; Snohomish County</span>
         </h1>
         <p className="hero-rise mt-3 max-w-xl text-lg leading-7 text-white/90 [animation-delay:350ms] sm:text-xl sm:leading-8">
-          Point at the pile. We carry it out, load it and sweep up.{" "}
-          <strong className="font-bold text-white">You see your price before we lift a thing.</strong>
+          Veteran-owned and family-run.{" "}
+          <strong className="font-bold text-white">We do the heavy lifting, you reclaim your space.</strong>
         </p>
         <div className="hero-rise mt-6 flex flex-col gap-3 [animation-delay:480ms] sm:mt-7 sm:flex-row">
           <a

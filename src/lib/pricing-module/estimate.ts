@@ -37,7 +37,7 @@ const SURCHARGE_LABEL: Record<SurchargeKey, { one: string; many: string }> = {
   tire: { one: "Tire", many: "Tires" },
   paint: { one: "Paint", many: "Paint" },
   piano: { one: "Piano", many: "Pianos" },
-  mattress: { one: "Mattress, box spring or futon", many: "Mattresses, box springs or futons" },
+  mattress: { one: "Mattress, box spring or couch with mattress", many: "Mattresses, box springs or couches with mattresses" },
   hotTub: { one: "Hot tub", many: "Hot tub" },
   freon: { one: "Freon recycling (fridge, freezer or AC)", many: "Freon recycling (fridges, freezers or AC units)" },
 };

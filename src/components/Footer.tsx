@@ -10,7 +10,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-4">
         <div className="md:col-span-1">
           <Image
-            src="/images/brand/logo-black-dog.webp"
+            src="/images/brand/logo-ruff-dogs.png"
             alt="Ruff Removal Co."
             width={151}
             height={68}
@@ -44,6 +44,14 @@ export function Footer() {
             <li>{SITE.hours}</li>
             <li>Credit and debit cards via Stripe</li>
           </ul>
+          <a
+            href={SITE.bookingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-orange btn-shine mt-5 inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-bold"
+          >
+            Book Online
+          </a>
           <SocialLinks />
         </div>
         <div>

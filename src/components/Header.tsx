@@ -25,10 +25,10 @@ export function Header() {
       <div className="mx-auto flex h-[88px] max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-6 xl:px-10">
         <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
           <Image
-            src="/images/brand/logo-black-dog.webp"
+            src="/images/brand/logo-ruff-dogs.png"
             alt="Ruff Removal Co. logo"
-            width={958}
-            height={433}
+            width={990}
+            height={489}
             sizes="140px"
             className="h-[55px] w-auto sm:h-16"
             priority
@@ -91,7 +91,7 @@ export function Header() {
               href={SITE.bookingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-white/40 px-4 py-3 text-center font-bold"
+              className="btn-orange rounded-full px-4 py-3 text-center font-bold"
             >
               Book Online
             </a>
