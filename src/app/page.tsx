@@ -4,7 +4,6 @@ import Link from "next/link";
 import { CtaButtons } from "@/components/CtaButtons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { HomeHero } from "@/components/HomeHero";
-import { ItemChecker } from "@/components/ItemChecker";
 import { MeetThePack } from "@/components/MeetThePack";
 import { PricingModule } from "@/components/pricing-module/PricingModule";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
@@ -157,12 +156,6 @@ export default function HomePage() {
           </ol>
         </div>
       </section>
-
-      <div className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 pb-16 pt-4 lg:pb-24">
-          <ItemChecker />
-        </div>
-      </div>
 
       <section className="pinstripe bg-charcoal text-white">
         <div className="reveal mx-auto max-w-4xl px-4 py-16 text-center lg:py-24">
