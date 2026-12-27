@@ -36,9 +36,9 @@ const kept: {
  * khaki so items scrolling under it stay hidden.
  */
 const PINNED =
-  "z-20 -mx-4 space-y-2 bg-khaki px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:-mt-4 lg:space-y-0 lg:px-0 lg:pt-4 [@media(min-height:700px)]:max-lg:sticky [@media(min-height:700px)]:max-lg:top-[88px] lg:[@media(min-height:640px)]:sticky lg:[@media(min-height:640px)]:top-[88px]";
+  "z-20 -mx-4 space-y-2 bg-khaki px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:-mt-4 lg:space-y-0 lg:px-0 lg:pt-4";
 const PICKER_CLEAR =
-  "[@media(min-height:700px)]:max-lg:[&_button]:scroll-mt-[calc(66.67vw+2rem)] lg:[@media(min-height:640px)]:[&_button]:scroll-mt-[calc(var(--pm-scene)+1.75rem)]";
+  "";
 
 /**
  * The pricing module: a truck you load with what you need hauled, a live

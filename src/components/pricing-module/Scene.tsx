@@ -313,7 +313,7 @@ export function Scene({ pieces, onPhase, onDumped, onRemovePiece, onSkipFocus, o
               <ItemsLayer pieces={pieces} onRemovePiece={onRemovePiece} />
             </g>
             <g ref={bedFrontRef} style={{ pointerEvents: "none" }}>
-              <BedFrontLayer panelOpacity={pose.panel} />
+              <BedFrontLayer panelOpacity={1} />
               {phase === "dumping" ? null : <TailgateLayer gate={pose.gate} />}
             </g>
           </g>
