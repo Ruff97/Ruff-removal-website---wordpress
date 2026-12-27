@@ -393,6 +393,7 @@ export const OUTDOOR_ART: ArtMap = {
   tire: Tire,
   box: Box,
   yardWaste: YardWaste,
+  junkPile: Lumber,
   lumber: Lumber,
   concrete: Concrete,
   shedDeck: ShedDeck,

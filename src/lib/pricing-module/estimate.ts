@@ -8,12 +8,14 @@ export type EstimateLine = { key: string; label: string; detail?: string; amount
 export type Extras = {
   /** Flights of stairs for every piece of an item. */
   stairs: Partial<Record<ItemId, number>>;
+  /** Items the customer says need taking apart first. Labor is quoted on site. */
+  demo: Partial<Record<ItemId, boolean>>;
   /** Cut the hot tub down first. Counts only with a hot tub in the truck. */
   hotTubDemo: boolean;
   /** Military and first responder discount. */
   discount: boolean;
 };
-export const NO_EXTRAS: Extras = { stairs: {}, hotTubDemo: false, discount: false };
+export const NO_EXTRAS: Extras = { stairs: {}, demo: {}, hotTubDemo: false, discount: false };
 
 export type Estimate = {
   /** 0 to 100. */
