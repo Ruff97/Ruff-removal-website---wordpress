@@ -168,7 +168,7 @@ const ItemsLayer = memo(function ItemsLayer({
             key={`${piece.uid}:${piece.units}`}
             data-uid={piece.uid}
             transform="translate(-99999 0)"
-            className={onRemovePiece ? "pm-piece cursor-pointer" : "pm-piece"}
+            className={`pm-piece [--cut:var(--cream)] ${onRemovePiece ? "cursor-pointer" : ""}`}
             onClick={onRemovePiece ? () => onRemovePiece(piece.uid) : undefined}
           >
             <g transform={`scale(${scale}) translate(${-item.w / 2} ${-item.h / 2})`}>

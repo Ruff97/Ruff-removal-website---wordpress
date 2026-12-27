@@ -26,7 +26,7 @@ function priceHint(item: ItemDef): string {
  */
 function pictureShare(item: ItemDef): number {
   const share = Math.sqrt(Math.sqrt(item.w * item.h) / 170);
-  return Math.min(1, Math.max(0.5, share));
+  return Math.min(1, Math.max(0.8, share));
 }
 
 export function ItemPicker({ pieces, onAdd, disabled = false }: ItemPickerProps) {
@@ -37,6 +37,8 @@ export function ItemPicker({ pieces, onAdd, disabled = false }: ItemPickerProps)
 
   const [active, setActive] = useState<CategoryId>(CATEGORIES[0].id);
   // The last add that was turned away. `nonce` makes a repeat tap read out again.
+  // The last item tapped. `nonce` plays its hop again on a repeat tap.
+  const [tapped, setTapped] = useState<{ id: ItemId; nonce: number } | null>(null);
   const [blocked, setBlocked] = useState<{ id: ItemId; nonce: number } | null>(null);
 
   // Which edges of the tab row have more tabs out of sight. The right edge is assumed until the first scroll.
@@ -81,6 +83,7 @@ export function ItemPicker({ pieces, onAdd, disabled = false }: ItemPickerProps)
   })`;
 
   function onItem(id: ItemId) {
+    setTapped((last) => ({ id, nonce: (last?.nonce ?? 0) + 1 }));
     if (disabled) return;
     const check = canAdd(pieces, id);
     if (check.ok) {
@@ -167,12 +170,16 @@ export function ItemPicker({ pieces, onAdd, disabled = false }: ItemPickerProps)
                         }`}
                       >
                         <span
-                          className={`flex h-14 w-full items-center justify-center transition-[opacity,filter] duration-300 motion-reduce:transition-none ${
+                          className={`flex h-14 w-full items-end justify-center transition-[opacity,filter] duration-300 motion-reduce:transition-none ${
                             full ? "opacity-45 grayscale" : disabled ? "opacity-50" : ""
                           }`}
                         >
-                          <span className="flex items-center justify-center" style={{ width: share, height: share }}>
-                            <ItemIcon id={item.id} className="h-full w-full" />
+                          <span
+                            key={tapped?.id === item.id ? tapped.nonce : 0}
+                            className={`flex items-end justify-center ${count > 0 ? "[--cut:var(--cream)]" : ""} ${tapped?.id === item.id ? "art-hop" : ""}`}
+                            style={{ width: share, height: share }}
+                          >
+                            <ItemIcon id={item.id} floor className="h-full w-full" />
                           </span>
                         </span>
                         <span className="mt-1.5 text-xs font-semibold @[16rem]:text-[0.8125rem] leading-tight">{item.name}</span>
