@@ -4,7 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { FlagBadge } from "@/components/FlagBadge";
-import { NAV, SITE } from "@/lib/site";
+import { CITIES, NAV, SERVICES, SITE, SPECIALTY_SERVICES } from "@/lib/site";
+
+const MENUS: Record<string, { href: string; label: string }[]> = {
+  "/services/": [
+    ...SERVICES.map((service) => ({ href: service.href, label: service.title })),
+    ...SPECIALTY_SERVICES,
+  ],
+  "/service-areas/": CITIES.map((city) => ({ href: city.href, label: city.name })),
+};
 
 function onScroll(changed: () => void) {
   window.addEventListener("scroll", changed, { passive: true });
@@ -23,7 +31,7 @@ export function Header() {
   return (
     <header data-solid={scrolled || open ? "" : undefined} className="site-header sticky top-0 z-40 text-white">
       <div className="mx-auto flex h-[88px] max-w-[90rem] items-center justify-between gap-4 px-4 sm:px-6 xl:px-10">
-        <Link href="/" className="shrink-0" onClick={() => setOpen(false)}>
+        <Link href="/" className="shrink-0" onClick={() => { setOpen(false); if (window.location.pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" }); }}>
           <Image
             src="/images/brand/logo-ruff-dogs.png"
             alt="Ruff Removal Co. logo"
@@ -35,11 +43,35 @@ export function Header() {
           />
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-6 text-[0.9375rem] font-semibold xl:flex">
-          {NAV.map((item) => (
-            <Link key={item.href} href={item.href} className="whitespace-nowrap py-2 transition-colors hover:text-sand">
-              {item.label}
-            </Link>
-          ))}
+          {NAV.map((item) =>
+            MENUS[item.href] ? (
+              <div key={item.href} className="group relative">
+                <Link href={item.href} className="flex items-center gap-1 whitespace-nowrap py-2 transition-colors hover:text-sand">
+                  {item.label}
+                  <span aria-hidden="true" className="text-xs">▾</span>
+                </Link>
+                <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3 opacity-0 transition-opacity group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul
+                    className={`max-h-[70vh] overflow-y-auto rounded-2xl bg-charcoal p-3 shadow-xl ring-1 ring-white/10 ${
+                      MENUS[item.href].length > 12 ? "grid w-[34rem] grid-cols-3 gap-x-2" : "w-72"
+                    }`}
+                  >
+                    {MENUS[item.href].map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} className="block rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/10 hover:text-sand">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : (
+              <Link key={item.href} href={item.href} className="whitespace-nowrap py-2 transition-colors hover:text-sand">
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
         <div className="hidden items-center gap-5 xl:flex">
           <a
@@ -77,11 +109,30 @@ export function Header() {
             <FlagBadge />
           </div>
           <nav aria-label="Main" className="flex flex-col text-lg font-semibold">
-            {NAV.map((item) => (
-              <Link key={item.href} href={item.href} className="py-2.5" onClick={() => setOpen(false)}>
-                {item.label}
-              </Link>
-            ))}
+            {NAV.map((item) =>
+              MENUS[item.href] ? (
+                <details key={item.href} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between py-2.5">
+                    {item.label}
+                    <span aria-hidden="true" className="text-sm transition-transform group-open:rotate-180">▾</span>
+                  </summary>
+                  <div className="grid grid-cols-2 gap-x-3 pb-2 pl-3 text-base font-normal">
+                    <Link href={item.href} className="col-span-2 py-1.5 font-semibold text-sand" onClick={() => setOpen(false)}>
+                      All {item.label.toLowerCase()}
+                    </Link>
+                    {MENUS[item.href].map((link) => (
+                      <Link key={link.href} href={link.href} className="py-1.5" onClick={() => setOpen(false)}>
+                        {link.label}
+                      </Link>
+                    ))}
+                  </div>
+                </details>
+              ) : (
+                <Link key={item.href} href={item.href} className="py-2.5" onClick={() => setOpen(false)}>
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
           <div className="mt-4 flex flex-col gap-2">
             <a href={`tel:${SITE.phoneTel}`} className="btn-orange rounded-full px-4 py-3 text-center font-bold">

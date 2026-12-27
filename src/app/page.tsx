@@ -158,6 +158,16 @@ export default function HomePage() {
           <div className="reveal mt-8 lg:mt-12">
             <ReviewCarousel />
           </div>
+          <p className="mt-8 text-center">
+            <a
+              href="https://g.page/r/CTevxve_mOUFEAI"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`btn-shine ${BUTTON_PILL}`}
+            >
+              Read all our reviews
+            </a>
+          </p>
           <dl className="mt-8 grid grid-cols-3 gap-3 border-y border-charcoal/15 py-8 text-center lg:mt-12 lg:py-10">
             {STATS.map((stat) => (
               <div key={stat.label} className="flex flex-col justify-between">

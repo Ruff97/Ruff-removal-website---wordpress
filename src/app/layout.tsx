@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { MobileCta } from "@/components/MobileCta";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { localBusinessJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-white text-ink">
         <JsonLd data={localBusinessJsonLd()} />
+        <ScrollToTop />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

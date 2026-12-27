@@ -35,7 +35,7 @@ import { LOCAL_SERVICES, serviceBySlug } from "@/content/local";
 import { getAllPages, getPageBySlug, type PageContent } from "@/lib/content";
 import { descriptionFor, titleFor } from "@/lib/local-pages";
 import { cityJsonLd, faqJsonLd } from "@/lib/schema";
-import { GALLERY_ALBUMS, SERVICES, SITE, SPECIALTY_SERVICES, SURCHARGES } from "@/lib/site";
+import { GALLERY_ALBUMS, LOAD_SIZES, MINIMUM_PRICE, SERVICES, SITE, SPECIALTY_SERVICES, SURCHARGES } from "@/lib/site";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -105,6 +105,33 @@ function PricingView() {
     <section className="dog-left">
       <PageSplatter side="left" />
       <div className={BAND}>
+        <h2 className={HEADING}>
+          Truck <span className={ACCENT}>load prices</span>
+        </h2>
+        <p className={INTRO}>
+          Priced by how much of our 12 × 8 × 4.5 ft truck your junk fills. You get the exact price on site before we start.
+        </p>
+        <div className={`mx-auto mb-16 mt-10 max-w-5xl px-5 py-3 sm:px-8 sm:py-5 lg:mb-24 ${PANEL}`}>
+          <table className="w-full text-left text-base sm:text-lg">
+            <thead className="text-xs uppercase tracking-[0.12em] text-ink/70 sm:text-sm">
+              <tr>
+                <th className="py-4 pr-3 font-bold">Load</th>
+                <th className="py-4 text-right font-bold">Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { load: "Minimum", price: `\$${MINIMUM_PRICE}` },
+                ...LOAD_SIZES.map((size) => ({ load: `${size.short} Load`, price: size.price })),
+              ].map((row) => (
+                <tr key={row.load} className="border-t border-charcoal/15 align-baseline">
+                  <td className="py-4 pr-3 font-bold text-charcoal">{row.load}</td>
+                  <td className="whitespace-nowrap py-4 text-right font-display text-xl text-rust sm:text-2xl">{row.price}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <h2 className={HEADING}>
           Additional <span className={ACCENT}>surcharge items</span>
         </h2>
@@ -275,12 +302,9 @@ function GalleryView() {
           </section>
         ))}
         <div className="mt-14 flex flex-wrap justify-center gap-2.5 lg:mt-20">
-          <Link href="/before-after-transformations/" className={BUTTON_PILL_QUIET}>
-            More before and after photos
-          </Link>
-          <Link href="/video-transformations/" className={BUTTON_PILL_QUIET}>
-            Job transformations
-          </Link>
+          <a href="https://www.instagram.com/ruffremovalco" target="_blank" rel="noopener noreferrer" className={`btn-shine ${BUTTON_PILL}`}>
+            View our Instagram for more job transformations
+          </a>
         </div>
       </div>
     </section>
