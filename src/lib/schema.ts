@@ -1,4 +1,36 @@
+import type { PageContent } from "@/lib/content";
 import { CITIES, MORE_AREAS, SERVICES, SITE } from "@/lib/site";
+
+type Crumb = { name: string; item: string };
+
+const HOME_CRUMB: Crumb = { name: "Home", item: `${SITE.url}/` };
+
+/** Same ListItem shape the newer local pages already emit. */
+export function breadcrumbJsonLd(crumbs: Crumb[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, at) => ({ "@type": "ListItem", position: at + 1, ...crumb })),
+  };
+}
+
+/** Breadcrumbs for the original WordPress routes. Newer local pages keep their own graph. */
+export function originalPageBreadcrumbJsonLd(page: Pick<PageContent, "slug" | "path" | "kind" | "wpTitle" | "city">) {
+  if (page.path === "/") return breadcrumbJsonLd([HOME_CRUMB]);
+
+  const crumbs: Crumb[] = [HOME_CRUMB];
+  const current = { name: page.kind === "city" ? (page.city ?? page.wpTitle) : page.wpTitle, item: `${SITE.url}${page.path}` };
+
+  if (page.kind === "city") {
+    crumbs.push({ name: "Service Areas", item: `${SITE.url}/service-areas/` }, current);
+  } else if (page.kind === "service" && page.slug !== "services") {
+    crumbs.push({ name: "Services", item: `${SITE.url}/services/` }, current);
+  } else {
+    crumbs.push(current);
+  }
+
+  return breadcrumbJsonLd(crumbs);
+}
 
 export function localBusinessJsonLd() {
   return {

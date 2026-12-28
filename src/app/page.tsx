@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CtaButtons } from "@/components/CtaButtons";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { HomeHero } from "@/components/HomeHero";
+import { JsonLd } from "@/components/JsonLd";
 import { MeetThePack } from "@/components/MeetThePack";
 import { PricingModule } from "@/components/pricing-module/PricingModule";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
@@ -12,6 +13,8 @@ import { ScriptLine } from "@/components/ScriptLine";
 import { ServicePanels } from "@/components/ServicePanels";
 import { TrustBar } from "@/components/TrustBar";
 import { ARROW_LINK, BUTTON_PILL, BUTTON_PILL_DARK, BUTTON_PILL_QUIET, EYEBROW, HEADING, LINK_TILE, SOFT_CARD } from "@/components/pricing-module/brand";
+import { getHomePage } from "@/lib/content";
+import { originalPageBreadcrumbJsonLd } from "@/lib/schema";
 import { CITIES, HOME_FAQS, MORE_AREAS, SITE, SPECIALTY_SERVICES } from "@/lib/site";
 
 /** A tile for every city and town. The few without a page of their own go to the nearest one that has. */
@@ -39,8 +42,10 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const home = getHomePage();
   return (
     <>
+      {home ? <JsonLd data={originalPageBreadcrumbJsonLd(home)} /> : null}
       <HomeHero />
 
       <section className="dog-right">
