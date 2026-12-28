@@ -34,7 +34,7 @@ import { TrustBar } from "@/components/TrustBar";
 import { LOCAL_SERVICES, serviceBySlug } from "@/content/local";
 import { getAllPages, getPageBySlug, type PageContent } from "@/lib/content";
 import { descriptionFor, titleFor } from "@/lib/local-pages";
-import { cityJsonLd, faqJsonLd } from "@/lib/schema";
+import { cityJsonLd, faqJsonLd, originalPageBreadcrumbJsonLd } from "@/lib/schema";
 import { GALLERY_ALBUMS, LOAD_SIZES, MINIMUM_PRICE, SERVICES, SITE, SPECIALTY_SERVICES, SURCHARGES } from "@/lib/site";
 
 type Props = {
@@ -475,6 +475,7 @@ export default async function SlugPage({ params }: Props) {
     <>
       {faqs.length ? <JsonLd data={faqJsonLd(faqs)} /> : null}
       {page.kind === "city" && page.city ? <JsonLd data={cityJsonLd(page.city, page.path)} /> : null}
+      <JsonLd data={originalPageBreadcrumbJsonLd(page)} />
       {slug === "pricing" ? (
         <>
           {/* A short hero here, so the truck pulls up in view as the page opens. */}
