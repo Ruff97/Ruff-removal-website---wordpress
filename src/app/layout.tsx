@@ -3,6 +3,7 @@ import { Figtree } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { ClosedBanner } from "@/components/ClosedBanner";
 import { MobileCta } from "@/components/MobileCta";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { localBusinessJsonLd } from "@/lib/schema";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-white text-ink">
         <JsonLd data={localBusinessJsonLd()} />
         <ScrollToTop />
+        <ClosedBanner />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
