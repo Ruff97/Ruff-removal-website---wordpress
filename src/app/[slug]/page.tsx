@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Accented } from "@/components/Accented";
+import { CityJobPhotos } from "@/components/CityJobPhotos";
 import { CityLinks } from "@/components/CityLinks";
 import { BAND_ACCENT, BAND_HEADING, CallBand, ContentBlocks } from "@/components/ContentBlocks";
 import { CtaButtons } from "@/components/CtaButtons";
@@ -31,6 +32,7 @@ import { PricingModule } from "@/components/pricing-module/PricingModule";
 import { ServiceAreaFinder } from "@/components/ServiceAreaFinder";
 import { ServiceCards } from "@/components/ServiceCards";
 import { TrustBar } from "@/components/TrustBar";
+import { cityJobPhotosFor } from "@/content/city-job-photos";
 import { LOCAL_SERVICES, serviceBySlug } from "@/content/local";
 import { getAllPages, getPageBySlug, type PageContent } from "@/lib/content";
 import { descriptionFor, titleFor } from "@/lib/local-pages";
@@ -470,6 +472,7 @@ export default async function SlugPage({ params }: Props) {
     : slug === "faqs"
       ? page.blocks.filter((block) => block.type !== "faq")
       : written(page);
+  const jobPhotos = page.kind === "city" ? cityJobPhotosFor(slug) : undefined;
 
   return (
     <>
@@ -510,7 +513,10 @@ export default async function SlugPage({ params }: Props) {
       )}
       <TrustBar />
       <PageView page={page} />
-      <ContentBlocks blocks={blocks} />
+      <ContentBlocks
+        blocks={blocks}
+        afterIntro={jobPhotos ? <CityJobPhotos key="city-job-photos" {...jobPhotos} /> : undefined}
+      />
       {service ? <TownTiles service={service} /> : null}
       {page.kind === "city" ? <CityServiceTiles cityPage={page.path} /> : null}
 

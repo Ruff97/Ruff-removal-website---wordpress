@@ -197,7 +197,7 @@ export const BAND_HEADING = "font-display text-4xl leading-[1.1] text-white sm:t
 export const BAND_ACCENT = "slide-in text-sand";
 
 /** A page's written content, laid out as full-width sections. */
-export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
+export function ContentBlocks({ blocks, afterIntro }: { blocks: ContentBlock[]; afterIntro?: ReactNode }) {
   // Rows of text that follow each other share one section.
   const sections: { kind: ReturnType<typeof kindOf>; items: Group[] }[] = [];
   for (const item of group(blocks)) {
@@ -208,7 +208,7 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
   }
   const firstText = sections.findIndex((section) => section.kind === "text");
 
-  return sections.map(({ kind, items }, index) => {
+  const rendered = sections.map(({ kind, items }, index) => {
     const [item] = items;
     if (kind === "text") return <TextRows key={index} items={items} dog={index === firstText && items.length > 1} />;
     if (kind === "cards") return <Cards key={index} item={item} dog={firstText < 0} />;
@@ -235,4 +235,10 @@ export function ContentBlocks({ blocks }: { blocks: ContentBlock[] }) {
       </section>
     );
   });
+
+  if (!afterIntro) return rendered;
+
+  // City pages open with the intro and the first written section; photos sit after that.
+  const insertAt = (firstText >= 0 ? firstText : -1) + 1;
+  return [...rendered.slice(0, insertAt), afterIntro, ...rendered.slice(insertAt)];
 }
