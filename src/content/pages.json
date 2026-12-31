@@ -1074,7 +1074,13 @@
         "link": {
           "href": "/pricing/#estimate",
           "label": "Try the price estimator"
-        }
+        },
+        "extraLinks": [
+          {
+            "href": "/junk-removal-cost-bothell/",
+            "label": "See junk removal cost in Bothell"
+          }
+        ]
       },
       {
         "q": "What does junk removal include?",
@@ -2877,7 +2883,11 @@
           },
           {
             "q": "How much does junk removal cost in Bothell?",
-            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three-quarter load is $625, and a full load is $800. Minimum pickup pricing starts at $125, depending on the load and the location. Some items have a surcharge, such as mattresses, tires, pianos, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page."
+            "a": "We charge by the volume of the load, the type of material, the weight, and the labor, not by the hour. A quarter load is $325, a half load is $500, a three-quarter load is $625, and a full load is $800. Minimum pickup pricing starts at $125, depending on the load and the location. Some items have a surcharge, such as mattresses, tires, pianos, and hot tubs. Final pricing can change with weight, access, or special disposal needs. We give you an upfront price before we start. The full breakdown is on our pricing page.",
+            "link": {
+              "href": "/junk-removal-cost-bothell/",
+              "label": "See junk removal cost in Bothell"
+            }
           },
           {
             "q": "Do I need to bring everything outside?",

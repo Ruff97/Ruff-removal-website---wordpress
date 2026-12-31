@@ -2,7 +2,12 @@
 export function FaqAccordion({
   items,
 }: {
-  items: readonly { q: string; a: string; link?: { href: string; label: string } }[];
+  items: readonly {
+    q: string;
+    a: string;
+    link?: { href: string; label: string };
+    extraLinks?: { href: string; label: string }[];
+  }[];
 }) {
   return (
     <div className="space-y-3">
@@ -25,14 +30,16 @@ export function FaqAccordion({
           </summary>
           <p className="max-w-3xl px-5 pb-5 text-base leading-7 text-ink/75 sm:px-6">
             {item.a}
-            {item.link ? (
-              <>
-                {" "}
-                <a href={item.link.href} className="font-bold text-rust underline">
-                  {item.link.label} →
-                </a>
-              </>
-            ) : null}
+            {[item.link, ...(item.extraLinks ?? [])]
+              .filter((link): link is { href: string; label: string } => Boolean(link))
+              .map((link) => (
+                <span key={link.href}>
+                  {" "}
+                  <a href={link.href} className="font-bold text-rust underline">
+                    {link.label} →
+                  </a>
+                </span>
+              ))}
           </p>
         </details>
       ))}

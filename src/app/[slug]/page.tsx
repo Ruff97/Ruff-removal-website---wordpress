@@ -22,6 +22,7 @@ import {
   FIELD,
   HEADING,
   LABEL,
+  LINK,
   LINK_TILE,
   PANEL,
   PHOTO,
@@ -177,6 +178,13 @@ function PricingView() {
             and hauling time. We accept all major credit and debit cards via Stripe.
           </p>
         </div>
+        <p className={`mx-auto mt-10 max-w-3xl text-pretty text-center ${PROSE}`}>
+          For the Bothell price sheet and what can change the quote, see{" "}
+          <Link href="/junk-removal-cost-bothell/" className={LINK}>
+            junk removal cost in Bothell
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
