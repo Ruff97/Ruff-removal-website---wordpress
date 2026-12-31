@@ -3,7 +3,7 @@ import pages from "@/content/pages.json";
 export type ContentBlock =
   | { type: "h2" | "h3" | "h4" | "p"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "faq"; items: { q: string; a: string }[] }
+  | { type: "faq"; items: { q: string; a: string; link?: { href: string; label: string } }[] }
   | { type: "nap"; lines: string[] };
 
 export type PageContent = {
@@ -17,7 +17,7 @@ export type PageContent = {
   lede: string;
   blocks: ContentBlock[];
   photoCredit?: string | null;
-  faqs?: { q: string; a: string; link?: { href: string; label: string } }[];
+  faqs?: { q: string; a: string; link?: { href: string; label: string }; extraLinks?: { href: string; label: string }[] }[];
   city?: string;
   image?: string;
   imageAlt?: string;

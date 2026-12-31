@@ -16,6 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return [
     ...pages,
+    {
+      url: `${SITE.url}/junk-removal-cost-bothell/`,
+      lastModified: "2026-12-31",
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    },
     ...local.map(({ path, priority }) => ({
       url: `${SITE.url}${path}`,
       lastModified: "2026-12-27",
